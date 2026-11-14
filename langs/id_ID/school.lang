@@ -350,3 +350,6 @@ SchoolInvoiceModuleOff=Modul Tagihan harus aktif untuk membuat tagihan.
 SchoolSearchCourses=Ketik judul atau kode untuk mencari kursus
 SchoolSearchCoursesHelp=Ketik sebagian judul atau kode untuk menyaring daftar, klik kursus untuk menambahkannya, dan klik silangnya untuk menghapus.
 SchoolContinue=Lanjutkan
+SchoolPeople=People
+SchoolParentsListHelp=Chamilo users with the Human Resources Manager role, which stands for a student's parent. Read-only: Chamilo is the source.
+SchoolNoParent=No parent in Chamilo.

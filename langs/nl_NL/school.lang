@@ -359,3 +359,6 @@ SchoolInvoiceModuleOff=De module Facturen moet ingeschakeld zijn om facturen aan
 SchoolSearchCourses=Typ een titel of een code om een cursus te vinden
 SchoolSearchCoursesHelp=Typ een deel van de titel of van de code om de lijst te filteren, klik op een cursus om hem toe te voegen en op het kruisje om hem te verwijderen.
 SchoolContinue=Doorgaan
+SchoolPeople=People
+SchoolParentsListHelp=Chamilo users with the Human Resources Manager role, which stands for a student's parent. Read-only: Chamilo is the source.
+SchoolNoParent=No parent in Chamilo.

@@ -350,3 +350,6 @@ SchoolInvoiceModuleOff=Η ενότητα Τιμολόγια πρέπει να ε
 SchoolSearchCourses=Πληκτρολογήστε τίτλο ή κωδικό για να βρείτε μάθημα
 SchoolSearchCoursesHelp=Πληκτρολογήστε μέρος του τίτλου ή του κωδικού για να φιλτράρετε τη λίστα, κάντε κλικ σε ένα μάθημα για να το προσθέσετε και στον σταυρό του για να το αφαιρέσετε.
 SchoolContinue=Συνέχεια
+SchoolPeople=People
+SchoolParentsListHelp=Chamilo users with the Human Resources Manager role, which stands for a student's parent. Read-only: Chamilo is the source.
+SchoolNoParent=No parent in Chamilo.

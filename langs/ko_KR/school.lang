@@ -350,3 +350,6 @@ SchoolInvoiceModuleOff=청구서를 만들려면 청구서 모듈을 활성화�
 SchoolSearchCourses=제목이나 코드를 입력하여 과정 찾기
 SchoolSearchCoursesHelp=제목이나 코드의 일부를 입력해 목록을 필터링하고, 과정을 클릭해 추가하고, X를 클릭해 제거하세요.
 SchoolContinue=계속
+SchoolPeople=People
+SchoolParentsListHelp=Chamilo users with the Human Resources Manager role, which stands for a student's parent. Read-only: Chamilo is the source.
+SchoolNoParent=No parent in Chamilo.

@@ -359,3 +359,6 @@ SchoolInvoiceModuleOff=O módulo Faturas deve estar ativado para criar faturas.
 SchoolSearchCourses=Escreva um título ou um código para encontrar um curso
 SchoolSearchCoursesHelp=Escreva parte do título ou do código para filtrar a lista, clique num curso para o adicionar e na sua cruz para o remover.
 SchoolContinue=Continuar
+SchoolPeople=People
+SchoolParentsListHelp=Chamilo users with the Human Resources Manager role, which stands for a student's parent. Read-only: Chamilo is the source.
+SchoolNoParent=No parent in Chamilo.

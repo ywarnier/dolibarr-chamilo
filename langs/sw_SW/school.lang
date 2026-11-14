@@ -359,3 +359,6 @@ SchoolInvoiceModuleOff=Moduli ya Ankara lazima iwezeshwe ili kuunda ankara.
 SchoolSearchCourses=Andika kichwa au msimbo ili kupata kozi
 SchoolSearchCoursesHelp=Andika sehemu ya kichwa au ya msimbo ili kuchuja orodha, bofya kozi ili kuiongeza, na bofya alama yake ya msalaba ili kuiondoa.
 SchoolContinue=Endelea
+SchoolPeople=People
+SchoolParentsListHelp=Chamilo users with the Human Resources Manager role, which stands for a student's parent. Read-only: Chamilo is the source.
+SchoolNoParent=No parent in Chamilo.

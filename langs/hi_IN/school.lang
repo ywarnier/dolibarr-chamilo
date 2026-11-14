@@ -350,3 +350,6 @@ SchoolInvoiceModuleOff=चालान बनाने के लिए चा�
 SchoolSearchCourses=पाठ्यक्रम खोजने के लिए शीर्षक या कोड लिखें
 SchoolSearchCoursesHelp=सूची फ़िल्टर करने के लिए शीर्षक या कोड का कुछ भाग लिखें, जोड़ने के लिए पाठ्यक्रम पर क्लिक करें, और हटाने के लिए उसके क्रॉस पर क्लिक करें।
 SchoolContinue=जारी रखें
+SchoolPeople=People
+SchoolParentsListHelp=Chamilo users with the Human Resources Manager role, which stands for a student's parent. Read-only: Chamilo is the source.
+SchoolNoParent=No parent in Chamilo.

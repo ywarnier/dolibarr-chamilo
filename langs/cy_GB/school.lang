@@ -359,3 +359,6 @@ SchoolInvoiceModuleOff=Rhaid galluogi'r modiwl Anfonebau i greu anfonebau.
 SchoolSearchCourses=Teipiwch deitl neu god i ddod o hyd i gwrs
 SchoolSearchCoursesHelp=Teipiwch ran o'r teitl neu o'r cod i hidlo'r rhestr, cliciwch ar gwrs i'w ychwanegu, a chliciwch ar ei groes i'w dynnu.
 SchoolContinue=Parhau
+SchoolPeople=People
+SchoolParentsListHelp=Chamilo users with the Human Resources Manager role, which stands for a student's parent. Read-only: Chamilo is the source.
+SchoolNoParent=No parent in Chamilo.

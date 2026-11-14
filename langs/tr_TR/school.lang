@@ -350,3 +350,6 @@ SchoolInvoiceModuleOff=Fatura oluşturmak için Faturalar modülü etkin olmalı
 SchoolSearchCourses=Kurs bulmak için bir başlık veya kod yazın
 SchoolSearchCoursesHelp=Listeyi süzmek için başlığın veya kodun bir kısmını yazın, eklemek için bir kursa, kaldırmak için çarpısına tıklayın.
 SchoolContinue=Devam
+SchoolPeople=People
+SchoolParentsListHelp=Chamilo users with the Human Resources Manager role, which stands for a student's parent. Read-only: Chamilo is the source.
+SchoolNoParent=No parent in Chamilo.

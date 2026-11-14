@@ -359,3 +359,6 @@ SchoolInvoiceModuleOff=The Invoices module must be enabled to create invoices.
 SchoolSearchCourses=Type a title or a code to find a course
 SchoolSearchCoursesHelp=Type part of the title or of the code to filter the list, click a course to add it, and click its cross to remove it.
 SchoolContinue=Continue
+SchoolPeople=People
+SchoolParentsListHelp=Chamilo users with the Human Resources Manager role, which stands for a student's parent. Read-only: Chamilo is the source.
+SchoolNoParent=No parent in Chamilo.

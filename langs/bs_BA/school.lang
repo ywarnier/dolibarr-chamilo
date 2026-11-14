@@ -350,3 +350,6 @@ SchoolInvoiceModuleOff=Modul Fakture mora biti omogućen za kreiranje faktura.
 SchoolSearchCourses=Upišite naziv ili šifru da pronađete kurs
 SchoolSearchCoursesHelp=Upišite dio naziva ili šifre da filtrirate listu, kliknite na kurs da ga dodate i kliknite na njegov križić da ga uklonite.
 SchoolContinue=Nastavi
+SchoolPeople=People
+SchoolParentsListHelp=Chamilo users with the Human Resources Manager role, which stands for a student's parent. Read-only: Chamilo is the source.
+SchoolNoParent=No parent in Chamilo.

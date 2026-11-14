@@ -359,3 +359,6 @@ SchoolInvoiceModuleOff=Modulen Fakturor måste vara aktiverad för att skapa fak
 SchoolSearchCourses=Skriv en titel eller en kod för att hitta en kurs
 SchoolSearchCoursesHelp=Skriv en del av titeln eller koden för att filtrera listan, klicka på en kurs för att lägga till den och på dess kryss för att ta bort den.
 SchoolContinue=Fortsätt
+SchoolPeople=People
+SchoolParentsListHelp=Chamilo users with the Human Resources Manager role, which stands for a student's parent. Read-only: Chamilo is the source.
+SchoolNoParent=No parent in Chamilo.

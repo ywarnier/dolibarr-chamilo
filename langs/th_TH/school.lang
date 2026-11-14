@@ -350,3 +350,6 @@ SchoolInvoiceModuleOff=ต้องเปิดใช้โมดูลใบแ
 SchoolSearchCourses=พิมพ์ชื่อหรือรหัสเพื่อค้นหาหลักสูตร
 SchoolSearchCoursesHelp=พิมพ์บางส่วนของชื่อหรือรหัสเพื่อกรองรายการ คลิกหลักสูตรเพื่อเพิ่ม และคลิกกากบาทเพื่อลบออก
 SchoolContinue=ดำเนินการต่อ
+SchoolPeople=People
+SchoolParentsListHelp=Chamilo users with the Human Resources Manager role, which stands for a student's parent. Read-only: Chamilo is the source.
+SchoolNoParent=No parent in Chamilo.

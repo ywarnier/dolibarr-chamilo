@@ -359,3 +359,6 @@ SchoolInvoiceModuleOff=Ar vodulenn Fakturioù a rank bezañ gweredekaet evit kro
 SchoolSearchCourses=Skrivit un titl pe ur c'hod evit kavout ur c'hurs
 SchoolSearchCoursesHelp=Skrivit un tamm eus an titl pe eus ar c'hod evit silañ ar roll, klikit war ur c'hurs evit e ouzhpennañ, ha klikit war e groaz evit e lemel.
 SchoolContinue=Kenderc'hel
+SchoolPeople=People
+SchoolParentsListHelp=Chamilo users with the Human Resources Manager role, which stands for a student's parent. Read-only: Chamilo is the source.
+SchoolNoParent=No parent in Chamilo.

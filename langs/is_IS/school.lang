@@ -350,3 +350,6 @@ SchoolInvoiceModuleOff=Einingin Reikningar verður að vera virk til að búa ti
 SchoolSearchCourses=Sláðu inn heiti eða kóða til að finna námskeið
 SchoolSearchCoursesHelp=Sláðu inn hluta af heiti eða kóða til að sía listann, smelltu á námskeið til að bæta því við og smelltu á krossinn til að fjarlægja það.
 SchoolContinue=Áfram
+SchoolPeople=People
+SchoolParentsListHelp=Chamilo users with the Human Resources Manager role, which stands for a student's parent. Read-only: Chamilo is the source.
+SchoolNoParent=No parent in Chamilo.

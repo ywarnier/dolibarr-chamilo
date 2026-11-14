@@ -359,3 +359,6 @@ SchoolInvoiceModuleOff=Sąskaitoms faktūroms kurti turi būti įjungtas Sąskai
 SchoolSearchCourses=Įveskite pavadinimą arba kodą kursui rasti
 SchoolSearchCoursesHelp=Įveskite pavadinimo arba kodo dalį sąrašui filtruoti, spustelėkite kursą jam pridėti, o jo kryžiuką spustelėkite pašalinti.
 SchoolContinue=Tęsti
+SchoolPeople=People
+SchoolParentsListHelp=Chamilo users with the Human Resources Manager role, which stands for a student's parent. Read-only: Chamilo is the source.
+SchoolNoParent=No parent in Chamilo.

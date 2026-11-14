@@ -350,3 +350,6 @@ SchoolInvoiceModuleOff=Барои эҷоди ҳисобнома-фактураҳ
 SchoolSearchCourses=Барои ёфтани курс ном ё рамзро ворид кунед
 SchoolSearchCoursesHelp=Барои филтр кардани рӯйхат қисми ном ё рамзро ворид кунед, барои илова кардан курсро клик кунед ва барои хориҷ кардан салиби онро клик кунед.
 SchoolContinue=Идома додан
+SchoolPeople=People
+SchoolParentsListHelp=Chamilo users with the Human Resources Manager role, which stands for a student's parent. Read-only: Chamilo is the source.
+SchoolNoParent=No parent in Chamilo.

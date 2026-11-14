@@ -350,3 +350,6 @@ SchoolInvoiceModuleOff=Modulul Facturi trebuie activat pentru a crea facturi.
 SchoolSearchCourses=Scrieți un titlu sau un cod pentru a găsi un curs
 SchoolSearchCoursesHelp=Scrieți o parte din titlu sau din cod pentru a filtra lista, faceți clic pe un curs pentru a-l adăuga și pe crucea lui pentru a-l elimina.
 SchoolContinue=Continuă
+SchoolPeople=People
+SchoolParentsListHelp=Chamilo users with the Human Resources Manager role, which stands for a student's parent. Read-only: Chamilo is the source.
+SchoolNoParent=No parent in Chamilo.

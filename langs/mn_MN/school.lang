@@ -359,3 +359,6 @@ SchoolInvoiceModuleOff=Нэхэмжлэх үүсгэхийн тулд Нэхэм
 SchoolSearchCourses=Хичээл олохын тулд нэр эсвэл код бичнэ үү
 SchoolSearchCoursesHelp=Жагсаалтыг шүүхийн тулд нэр эсвэл кодын нэг хэсгийг бичиж, нэмэхийн тулд хичээл дээр дарж, хасахын тулд хөндлөн дээр нь дарна уу.
 SchoolContinue=Үргэлжлүүлэх
+SchoolPeople=People
+SchoolParentsListHelp=Chamilo users with the Human Resources Manager role, which stands for a student's parent. Read-only: Chamilo is the source.
+SchoolNoParent=No parent in Chamilo.

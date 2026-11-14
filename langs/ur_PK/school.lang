@@ -350,3 +350,6 @@ SchoolInvoiceModuleOff=رسیدیں بنانے کے لیے رسیدیں ماڈی
 SchoolSearchCourses=کورس تلاش کرنے کے لیے عنوان یا کوڈ لکھیں
 SchoolSearchCoursesHelp=فہرست فلٹر کرنے کے لیے عنوان یا کوڈ کا کچھ حصہ لکھیں، شامل کرنے کے لیے کورس پر کلک کریں، اور ہٹانے کے لیے اس کی صلیب پر کلک کریں۔
 SchoolContinue=جاری رکھیں
+SchoolPeople=People
+SchoolParentsListHelp=Chamilo users with the Human Resources Manager role, which stands for a student's parent. Read-only: Chamilo is the source.
+SchoolNoParent=No parent in Chamilo.

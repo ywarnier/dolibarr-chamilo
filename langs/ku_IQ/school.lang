@@ -350,3 +350,6 @@ SchoolInvoiceModuleOff=بۆ دروستکردنی پسوولە مۆدیوڵی پ�
 SchoolSearchCourses=ناونیشان یان کۆدێک بنووسە بۆ دۆزینەوەی کۆرسێک
 SchoolSearchCoursesHelp=بەشێک لە ناونیشان یان کۆد بنووسە بۆ پاڵاوتنی لیستەکە، کلیک لە کۆرسێک بکە بۆ زیادکردنی، و کلیک لە خاچەکەی بکە بۆ لابردنی.
 SchoolContinue=بەردەوامبوون
+SchoolPeople=People
+SchoolParentsListHelp=Chamilo users with the Human Resources Manager role, which stands for a student's parent. Read-only: Chamilo is the source.
+SchoolNoParent=No parent in Chamilo.

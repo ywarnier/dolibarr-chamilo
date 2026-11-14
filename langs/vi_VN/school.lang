@@ -350,3 +350,6 @@ SchoolInvoiceModuleOff=Cần bật mô-đun Hoá đơn để tạo hóa đơn.
 SchoolSearchCourses=Nhập tiêu đề hoặc mã để tìm khóa học
 SchoolSearchCoursesHelp=Nhập một phần tiêu đề hoặc mã để lọc danh sách, nhấp vào một khóa học để thêm, và nhấp vào dấu chéo của nó để gỡ bỏ.
 SchoolContinue=Tiếp tục
+SchoolPeople=People
+SchoolParentsListHelp=Chamilo users with the Human Resources Manager role, which stands for a student's parent. Read-only: Chamilo is the source.
+SchoolNoParent=No parent in Chamilo.

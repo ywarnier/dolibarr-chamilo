@@ -350,3 +350,6 @@ SchoolInvoiceModuleOff=Шот-фактура жасау үшін Шот-факт
 SchoolSearchCourses=Курсты табу үшін атауын немесе кодын енгізіңіз
 SchoolSearchCoursesHelp=Тізімді сүзу үшін атаудың немесе кодтың бір бөлігін енгізіңіз, қосу үшін курсты басыңыз, алып тастау үшін оның айқышын басыңыз.
 SchoolContinue=Жалғастыру
+SchoolPeople=People
+SchoolParentsListHelp=Chamilo users with the Human Resources Manager role, which stands for a student's parent. Read-only: Chamilo is the source.
+SchoolNoParent=No parent in Chamilo.

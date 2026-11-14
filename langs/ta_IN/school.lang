@@ -359,3 +359,6 @@ SchoolInvoiceModuleOff=விலைப்பட்டியல்களை உ�
 SchoolSearchCourses=படிப்பைக் கண்டறிய தலைப்பு அல்லது குறியீட்டைத் தட்டச்சு செய்யவும்
 SchoolSearchCoursesHelp=பட்டியலை வடிகட்ட தலைப்பு அல்லது குறியீட்டின் ஒரு பகுதியைத் தட்டச்சு செய்யவும், சேர்க்க ஒரு படிப்பைக் கிளிக் செய்யவும், நீக்க அதன் சிலுவையைக் கிளிக் செய்யவும்.
 SchoolContinue=தொடர்
+SchoolPeople=People
+SchoolParentsListHelp=Chamilo users with the Human Resources Manager role, which stands for a student's parent. Read-only: Chamilo is the source.
+SchoolNoParent=No parent in Chamilo.

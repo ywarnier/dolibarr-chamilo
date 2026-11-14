@@ -350,3 +350,6 @@ SchoolInvoiceModuleOff=Modul Invois mesti didayakan untuk mencipta invois.
 SchoolSearchCourses=Taip tajuk atau kod untuk mencari kursus
 SchoolSearchCoursesHelp=Taip sebahagian tajuk atau kod untuk menapis senarai, klik kursus untuk menambahnya, dan klik silangnya untuk membuangnya.
 SchoolContinue=Teruskan
+SchoolPeople=People
+SchoolParentsListHelp=Chamilo users with the Human Resources Manager role, which stands for a student's parent. Read-only: Chamilo is the source.
+SchoolNoParent=No parent in Chamilo.

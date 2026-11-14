@@ -350,3 +350,6 @@ SchoolInvoiceModuleOff=Hisob-faktura yaratish uchun Hisob-fakturalar moduli yoqi
 SchoolSearchCourses=Kursni topish uchun nomi yoki kodini kiriting
 SchoolSearchCoursesHelp=Ro'yxatni saralash uchun nom yoki kodning bir qismini kiriting, qo'shish uchun kursni bosing, olib tashlash uchun uning xochini bosing.
 SchoolContinue=Davom etish
+SchoolPeople=People
+SchoolParentsListHelp=Chamilo users with the Human Resources Manager role, which stands for a student's parent. Read-only: Chamilo is the source.
+SchoolNoParent=No parent in Chamilo.

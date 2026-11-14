@@ -359,3 +359,6 @@ SchoolInvoiceModuleOff=Lai izveidotu rēķinus, jāiespējo Rēķinu modulis.
 SchoolSearchCourses=Ievadiet nosaukumu vai kodu, lai atrastu kursu
 SchoolSearchCoursesHelp=Ievadiet nosaukuma vai koda daļu, lai filtrētu sarakstu, noklikšķiniet uz kursa, lai to pievienotu, un uz tā krustiņa, lai noņemtu.
 SchoolContinue=Turpināt
+SchoolPeople=People
+SchoolParentsListHelp=Chamilo users with the Human Resources Manager role, which stands for a student's parent. Read-only: Chamilo is the source.
+SchoolNoParent=No parent in Chamilo.

@@ -359,3 +359,6 @@ SchoolInvoiceModuleOff=ငွေတောင်းခံလွှာများ
 SchoolSearchCourses=သင်တန်းရှာရန် ခေါင်းစဉ် သို့မဟုတ် ကုဒ်ကို ရိုက်ပါ
 SchoolSearchCoursesHelp=စာရင်းကို စစ်ထုတ်ရန် ခေါင်းစဉ် သို့မဟုတ် ကုဒ်၏ တစ်စိတ်တစ်ပိုင်းကို ရိုက်ပါ၊ ထည့်ရန် သင်တန်းကို နှိပ်ပါ၊ ဖယ်ရှားရန် ၎င်း၏ ကြက်ခြေခတ်ကို နှိပ်ပါ။
 SchoolContinue=ဆက်လုပ်ရန်
+SchoolPeople=People
+SchoolParentsListHelp=Chamilo users with the Human Resources Manager role, which stands for a student's parent. Read-only: Chamilo is the source.
+SchoolNoParent=No parent in Chamilo.

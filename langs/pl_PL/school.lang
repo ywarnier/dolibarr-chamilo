@@ -350,3 +350,6 @@ SchoolInvoiceModuleOff=Aby tworzyć faktury, moduł Faktury musi być włączony
 SchoolSearchCourses=Wpisz tytuł lub kod, aby znaleźć kurs
 SchoolSearchCoursesHelp=Wpisz fragment tytułu lub kodu, aby przefiltrować listę, kliknij kurs, aby go dodać, i jego krzyżyk, aby go usunąć.
 SchoolContinue=Dalej
+SchoolPeople=People
+SchoolParentsListHelp=Chamilo users with the Human Resources Manager role, which stands for a student's parent. Read-only: Chamilo is the source.
+SchoolNoParent=No parent in Chamilo.

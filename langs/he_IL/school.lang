@@ -350,3 +350,6 @@ SchoolInvoiceModuleOff=יש להפעיל את מודול החשבוניות כד
 SchoolSearchCourses=הקלידו כותרת או קוד כדי למצוא קורס
 SchoolSearchCoursesHelp=הקלידו חלק מהכותרת או מהקוד כדי לסנן את הרשימה, לחצו על קורס כדי להוסיף אותו, ולחצו על ה-X שלו כדי להסיר אותו.
 SchoolContinue=המשך
+SchoolPeople=People
+SchoolParentsListHelp=Chamilo users with the Human Resources Manager role, which stands for a student's parent. Read-only: Chamilo is the source.
+SchoolNoParent=No parent in Chamilo.

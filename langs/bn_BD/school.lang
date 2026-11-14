@@ -350,3 +350,6 @@ SchoolInvoiceModuleOff=চালান তৈরি করতে চালান
 SchoolSearchCourses=কোর্স খুঁজতে শিরোনাম বা কোড লিখুন
 SchoolSearchCoursesHelp=তালিকা ছাঁকতে শিরোনাম বা কোডের কিছু অংশ লিখুন, যোগ করতে কোর্সে ক্লিক করুন, এবং সরাতে তার ক্রসে ক্লিক করুন।
 SchoolContinue=চালিয়ে যান
+SchoolPeople=People
+SchoolParentsListHelp=Chamilo users with the Human Resources Manager role, which stands for a student's parent. Read-only: Chamilo is the source.
+SchoolNoParent=No parent in Chamilo.

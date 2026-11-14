@@ -350,3 +350,6 @@ SchoolInvoiceModuleOff=A számlák létrehozásához a Számlák modult engedél
 SchoolSearchCourses=Írjon be egy címet vagy kódot a kurzus kereséséhez
 SchoolSearchCoursesHelp=Írja be a cím vagy a kód egy részét a lista szűréséhez, kattintson egy kurzusra a hozzáadáshoz, és a keresztjére az eltávolításhoz.
 SchoolContinue=Folytatás
+SchoolPeople=People
+SchoolParentsListHelp=Chamilo users with the Human Resources Manager role, which stands for a student's parent. Read-only: Chamilo is the source.
+SchoolNoParent=No parent in Chamilo.

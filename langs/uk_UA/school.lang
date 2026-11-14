@@ -350,3 +350,6 @@ SchoolInvoiceModuleOff=Для створення рахунків має бут�
 SchoolSearchCourses=Введіть назву або код, щоб знайти курс
 SchoolSearchCoursesHelp=Введіть частину назви або коду, щоб відфільтрувати список, натисніть на курс, щоб додати його, і на хрестик, щоб вилучити.
 SchoolContinue=Продовжити
+SchoolPeople=People
+SchoolParentsListHelp=Chamilo users with the Human Resources Manager role, which stands for a student's parent. Read-only: Chamilo is the source.
+SchoolNoParent=No parent in Chamilo.

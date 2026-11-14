@@ -359,3 +359,6 @@ SchoolInvoiceModuleOff=Das Modul Rechnungen muss aktiviert sein, um Rechnungen z
 SchoolSearchCourses=Geben Sie einen Titel oder Code ein, um einen Kurs zu finden
 SchoolSearchCoursesHelp=Geben Sie einen Teil des Titels oder des Codes ein, um die Liste zu filtern, klicken Sie auf einen Kurs, um ihn hinzuzufügen, und auf sein Kreuz, um ihn zu entfernen.
 SchoolContinue=Weiter
+SchoolPeople=People
+SchoolParentsListHelp=Chamilo users with the Human Resources Manager role, which stands for a student's parent. Read-only: Chamilo is the source.
+SchoolNoParent=No parent in Chamilo.

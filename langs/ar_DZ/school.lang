@@ -350,3 +350,6 @@ SchoolInvoiceModuleOff=يجب تفعيل وحدة الفواتير لإنشاء 
 SchoolSearchCourses=اكتب عنوانًا أو رمزًا للبحث عن دورة
 SchoolSearchCoursesHelp=اكتب جزءًا من العنوان أو الرمز لتصفية القائمة، وانقر على دورة لإضافتها، وانقر على علامة X الخاصة بها لإزالتها.
 SchoolContinue=متابعة
+SchoolPeople=People
+SchoolParentsListHelp=Chamilo users with the Human Resources Manager role, which stands for a student's parent. Read-only: Chamilo is the source.
+SchoolNoParent=No parent in Chamilo.

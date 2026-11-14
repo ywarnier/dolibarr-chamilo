@@ -359,3 +359,6 @@ SchoolInvoiceModuleOff=Fakturak modulua gaituta egon behar da fakturak sortzeko.
 SchoolSearchCourses=Idatzi izenburu bat edo kode bat ikastaro bat aurkitzeko
 SchoolSearchCoursesHelp=Idatzi izenburuaren edo kodearen zati bat zerrenda iragazteko, egin klik ikastaro batean gehitzeko, eta bere gurutzean kentzeko.
 SchoolContinue=Jarraitu
+SchoolPeople=People
+SchoolParentsListHelp=Chamilo users with the Human Resources Manager role, which stands for a student's parent. Read-only: Chamilo is the source.
+SchoolNoParent=No parent in Chamilo.

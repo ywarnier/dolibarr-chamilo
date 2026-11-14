@@ -350,3 +350,6 @@ SchoolInvoiceModuleOff=Laskut-moduulin on oltava käytössä laskujen luomiseksi
 SchoolSearchCourses=Kirjoita nimi tai koodi löytääksesi kurssin
 SchoolSearchCoursesHelp=Kirjoita osa nimestä tai koodista suodattaaksesi luetteloa, lisää kurssi napsauttamalla sitä ja poista se napsauttamalla sen ruksia.
 SchoolContinue=Jatka
+SchoolPeople=People
+SchoolParentsListHelp=Chamilo users with the Human Resources Manager role, which stands for a student's parent. Read-only: Chamilo is the source.
+SchoolNoParent=No parent in Chamilo.

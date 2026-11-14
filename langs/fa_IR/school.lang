@@ -350,3 +350,6 @@ SchoolInvoiceModuleOff=برای ایجاد صورت‌حساب باید ماژو
 SchoolSearchCourses=برای یافتن دوره، عنوان یا کد را بنویسید
 SchoolSearchCoursesHelp=بخشی از عنوان یا کد را بنویسید تا فهرست فیلتر شود، روی یک دوره کلیک کنید تا اضافه شود، و روی ضربدر آن کلیک کنید تا حذف شود.
 SchoolContinue=ادامه
+SchoolPeople=People
+SchoolParentsListHelp=Chamilo users with the Human Resources Manager role, which stands for a student's parent. Read-only: Chamilo is the source.
+SchoolNoParent=No parent in Chamilo.

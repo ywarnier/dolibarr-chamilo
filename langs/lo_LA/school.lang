@@ -350,3 +350,6 @@ SchoolInvoiceModuleOff=ຕ້ອງເປີດໃຊ້ໂມດູນໃບແ
 SchoolSearchCourses=ພິມຊື່ ຫຼື ລະຫັດເພື່ອຊອກຫາຫຼັກສູດ
 SchoolSearchCoursesHelp=ພິມບາງສ່ວນຂອງຊື່ ຫຼື ລະຫັດເພື່ອກັ່ນຕອງລາຍການ, ຄລິກຫຼັກສູດເພື່ອເພີ່ມ, ແລະ ຄລິກກາກະບາດເພື່ອເອົາອອກ.
 SchoolContinue=ສືບຕໍ່
+SchoolPeople=People
+SchoolParentsListHelp=Chamilo users with the Human Resources Manager role, which stands for a student's parent. Read-only: Chamilo is the source.
+SchoolNoParent=No parent in Chamilo.

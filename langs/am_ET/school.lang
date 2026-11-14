@@ -350,3 +350,6 @@ SchoolInvoiceModuleOff=ደረሰኞችን ለመፍጠር የደረሰኞች ሞ
 SchoolSearchCourses=ኮርስ ለማግኘት ርዕስ ወይም ኮድ ይተይቡ
 SchoolSearchCoursesHelp=ዝርዝሩን ለማጣራት የርዕሱን ወይም የኮዱን ክፍል ይተይቡ፣ ለመጨመር ኮርሱን ጠቅ ያድርጉ፣ ለማስወገድ ደግሞ ምልክቱን ጠቅ ያድርጉ።
 SchoolContinue=ቀጥል
+SchoolPeople=People
+SchoolParentsListHelp=Chamilo users with the Human Resources Manager role, which stands for a student's parent. Read-only: Chamilo is the source.
+SchoolNoParent=No parent in Chamilo.

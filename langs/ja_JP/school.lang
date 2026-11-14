@@ -350,3 +350,6 @@ SchoolInvoiceModuleOff=請求書を作成するには請求書モジュールを
 SchoolSearchCourses=タイトルまたはコードを入力してコースを検索
 SchoolSearchCoursesHelp=タイトルまたはコードの一部を入力して一覧を絞り込み、コースをクリックして追加し、その×をクリックして削除します。
 SchoolContinue=続ける
+SchoolPeople=People
+SchoolParentsListHelp=Chamilo users with the Human Resources Manager role, which stands for a student's parent. Read-only: Chamilo is the source.
+SchoolNoParent=No parent in Chamilo.

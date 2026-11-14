@@ -350,3 +350,6 @@ SchoolInvoiceModuleOff=Za ustvarjanje računov mora biti omogočen modul Računi
 SchoolSearchCourses=Vpišite naslov ali kodo, da najdete tečaj
 SchoolSearchCoursesHelp=Vpišite del naslova ali kode za filtriranje seznama, kliknite tečaj, da ga dodate, in kliknite njegov križec, da ga odstranite.
 SchoolContinue=Nadaljuj
+SchoolPeople=People
+SchoolParentsListHelp=Chamilo users with the Human Resources Manager role, which stands for a student's parent. Read-only: Chamilo is the source.
+SchoolNoParent=No parent in Chamilo.

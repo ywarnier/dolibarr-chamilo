@@ -359,3 +359,6 @@ SchoolInvoiceModuleOff=ಇನ್ವಾಯ್ಸ್ ರಚಿಸಲು ಇನ್�
 SchoolSearchCourses=ಕೋರ್ಸ್ ಹುಡುಕಲು ಶೀರ್ಷಿಕೆ ಅಥವಾ ಕೋಡ್ ಟೈಪ್ ಮಾಡಿ
 SchoolSearchCoursesHelp=ಪಟ್ಟಿಯನ್ನು ಫಿಲ್ಟರ್ ಮಾಡಲು ಶೀರ್ಷಿಕೆ ಅಥವಾ ಕೋಡ್‌ನ ಭಾಗವನ್ನು ಟೈಪ್ ಮಾಡಿ, ಸೇರಿಸಲು ಕೋರ್ಸ್ ಕ್ಲಿಕ್ ಮಾಡಿ, ತೆಗೆದುಹಾಕಲು ಅದರ ಅಡ್ಡ ಕ್ಲಿಕ್ ಮಾಡಿ.
 SchoolContinue=ಮುಂದುವರಿಸಿ
+SchoolPeople=People
+SchoolParentsListHelp=Chamilo users with the Human Resources Manager role, which stands for a student's parent. Read-only: Chamilo is the source.
+SchoolNoParent=No parent in Chamilo.

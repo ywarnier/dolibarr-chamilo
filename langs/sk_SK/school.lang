@@ -350,3 +350,6 @@ SchoolInvoiceModuleOff=Na vytváranie faktúr musí byť povolený modul Faktúr
 SchoolSearchCourses=Zadajte názov alebo kód a nájdite kurz
 SchoolSearchCoursesHelp=Zadajte časť názvu alebo kódu na filtrovanie zoznamu, kliknutím na kurz ho pridáte a kliknutím na krížik odoberiete.
 SchoolContinue=Pokračovať
+SchoolPeople=People
+SchoolParentsListHelp=Chamilo users with the Human Resources Manager role, which stands for a student's parent. Read-only: Chamilo is the source.
+SchoolNoParent=No parent in Chamilo.

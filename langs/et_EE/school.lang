@@ -350,3 +350,6 @@ SchoolInvoiceModuleOff=Arvete loomiseks peab moodul Arved olema lubatud.
 SchoolSearchCourses=Kursuse leidmiseks sisesta pealkiri või kood
 SchoolSearchCoursesHelp=Sisesta osa pealkirjast või koodist loendi filtreerimiseks, klõpsa kursusel selle lisamiseks ja klõpsa ristil selle eemaldamiseks.
 SchoolContinue=Jätka
+SchoolPeople=People
+SchoolParentsListHelp=Chamilo users with the Human Resources Manager role, which stands for a student's parent. Read-only: Chamilo is the source.
+SchoolNoParent=No parent in Chamilo.

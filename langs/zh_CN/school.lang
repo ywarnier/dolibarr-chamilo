@@ -359,3 +359,6 @@ SchoolInvoiceModuleOff=必须启用发票模块才能创建发票。
 SchoolSearchCourses=输入标题或代码以查找课程
 SchoolSearchCoursesHelp=输入标题或代码的一部分来筛选列表，点击课程即可添加，点击其叉号即可移除。
 SchoolContinue=继续
+SchoolPeople=People
+SchoolParentsListHelp=Chamilo users with the Human Resources Manager role, which stands for a student's parent. Read-only: Chamilo is the source.
+SchoolNoParent=No parent in Chamilo.
