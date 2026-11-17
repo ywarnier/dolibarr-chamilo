@@ -1,4 +1,4 @@
-# School for Dolibarr
+# Chamilo for Dolibarr
 
 Manage a school in [Dolibarr](https://www.dolibarr.org) and keep [Chamilo](https://chamilo.org) in sync.
 

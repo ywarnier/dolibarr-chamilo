@@ -1,6 +1,6 @@
 # ChangeLog
 
-All notable changes of the School module. The format follows [Keep a Changelog](https://keepachangelog.com), and the module follows semantic versioning once it reaches 1.0.
+All notable changes of the Chamilo module (technically `school`: the directory, tables, rights and constants keep that identifier). The format follows [Keep a Changelog](https://keepachangelog.com), and the module follows semantic versioning once it reaches 1.0.
 
 ## Unreleased
 
@@ -9,6 +9,7 @@ All notable changes of the School module. The format follows [Keep a Changelog](
 - `test/cli/lang_check.php`: compares every language file with `en_US` (keys, `%s` placeholders, empty values, duplicates, a stray `%` that would break `sprintf`) and checks that every key used by the code exists.
 
 ### Changed
+- The module is now displayed as **Chamilo** (module list, top menu, page titles, setup, documentation). Its technical identifier `school` is unchanged, so nothing needs to be migrated.
 - The rules that were inside three pages now live in classes, so that the pages and the MCP tools share them: `SchoolTeacherSync::assign()` (teachers of a course or coaches of a session), `SchoolClass::prepareAnnouncement()` (the draft campaign for the parents of a class), `SchoolBilling::invoice()` (plan, keep the shares, create the draft invoices) and `SchoolReconcile::queueFixes()`. Adding a student or a session to a class that does not exist is now refused.
 - `llx_school_enrolment` no longer has `fk_commande` and `fk_facture`: an enrolment can give several invoices (one per paying parent), which `llx_school_enrolment_invoice` records. A database created with an earlier build can be updated by hand: `ALTER TABLE llx_school_enrolment DROP COLUMN fk_commande, DROP COLUMN fk_facture;`. Enabling the module again creates the new table.
 - When a student's Chamilo account is created, the classes the student is a member of are updated.

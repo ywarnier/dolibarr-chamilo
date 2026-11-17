@@ -8,7 +8,7 @@ Contents: [The idea](#the-idea) · [Home](#home) · [Courses](#courses) · [Sess
 
 ## The idea
 
-Your school lives in two places: **Chamilo**, where students learn and teachers record attendance, and **Dolibarr**, where you manage customers (the parents), prices, invoices and rooms. The School module keeps them together, and each system keeps what it does best:
+Your school lives in two places: **Chamilo**, where students learn and teachers record attendance, and **Dolibarr**, where you manage customers (the parents), prices, invoices and rooms. The Chamilo module keeps them together, and each system keeps what it does best:
 
 | What | Where it is decided |
 |---|---|

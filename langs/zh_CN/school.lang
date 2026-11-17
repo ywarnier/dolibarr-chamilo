@@ -1,7 +1,7 @@
 # School language file - zh_CN (machine translation of en_US, not reviewed by a native speaker)
-Module104802Name=学校
-ModuleschoolName=学校
-ModuleSchoolName=学校
+Module104802Name=Chamilo
+ModuleschoolName=Chamilo
+ModuleSchoolName=Chamilo
 Module104802Desc=与 Chamilo 同步的学校管理：课程、培训班次、学生、家长、报名和教室
 ModuleschoolDesc=与 Chamilo 同步的学校管理：课程、培训班次、学生、家长、报名和教室
 ModuleSchoolDesc=与 Chamilo 同步的学校管理：课程、培训班次、学生、家长、报名和教室
@@ -15,7 +15,7 @@ Permission10480206=管理教师及其 Chamilo 账号
 Permission10480207=管理班级、通知和班级活动开票
 Permission10480208=向家长开具报名和班级活动发票
 
-School=学校
+School=Chamilo
 SchoolHome=主页
 SchoolSetup=学校设置
 SchoolChamiloConnection=Chamilo 连接
@@ -379,7 +379,7 @@ SchoolErrParentAmbiguous=Several contacts or third parties already have this ema
 SchoolChooseParent=Choose a parent
 SchoolOnlyInChamilo=Only in Chamilo (use Import)
 SchoolJobType_guardian=Parent
-SchoolBranches=Branches
+SchoolBranches=Sites
 SchoolBranchesHelp=A branch is a site of the school (a campus, a building) and the parent of its rooms. Branches are kept in step with the branches of Chamilo: create them here, or bring in the ones Chamilo has with Import.
 SchoolNewBranch=New branch
 SchoolNoBranchYet=No branch yet.

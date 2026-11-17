@@ -1,7 +1,7 @@
 # School language file - de_DE (machine translation of en_US, not reviewed by a native speaker)
-Module104802Name=Schule
-ModuleschoolName=Schule
-ModuleSchoolName=Schule
+Module104802Name=Chamilo
+ModuleschoolName=Chamilo
+ModuleSchoolName=Chamilo
 Module104802Desc=Schulverwaltung, mit Chamilo synchronisiert: Kurse, Sitzungen, Schüler, Eltern, Anmeldungen und Räume
 ModuleschoolDesc=Schulverwaltung, mit Chamilo synchronisiert: Kurse, Sitzungen, Schüler, Eltern, Anmeldungen und Räume
 ModuleSchoolDesc=Schulverwaltung, mit Chamilo synchronisiert: Kurse, Sitzungen, Schüler, Eltern, Anmeldungen und Räume
@@ -15,7 +15,7 @@ Permission10480206=Lehrer und ihre Chamilo-Konten verwalten
 Permission10480207=Klassen, Mitteilungen und die Rechnungsstellung für Klassenaktivitäten verwalten
 Permission10480208=Anmeldungen und Klassenaktivitäten den Eltern in Rechnung stellen
 
-School=Schule
+School=Chamilo
 SchoolHome=Start
 SchoolSetup=Schul-Einstellungen
 SchoolChamiloConnection=Chamilo-Verbindung
@@ -379,7 +379,7 @@ SchoolErrParentAmbiguous=Several contacts or third parties already have this ema
 SchoolChooseParent=Choose a parent
 SchoolOnlyInChamilo=Only in Chamilo (use Import)
 SchoolJobType_guardian=Parent
-SchoolBranches=Branches
+SchoolBranches=Sites
 SchoolBranchesHelp=A branch is a site of the school (a campus, a building) and the parent of its rooms. Branches are kept in step with the branches of Chamilo: create them here, or bring in the ones Chamilo has with Import.
 SchoolNewBranch=New branch
 SchoolNoBranchYet=No branch yet.

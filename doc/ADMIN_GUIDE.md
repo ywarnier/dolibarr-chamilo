@@ -1,6 +1,6 @@
 # Administrator guide
 
-For the person who installs and configures the School module. Installation steps are in [INSTALL.md](../INSTALL.md); this guide explains what is configured, which rights each person needs, what the module does behind the scenes, how to connect an AI assistant (MCP), and what to check when something goes wrong. What staff see and do is in [USER_GUIDE.md](USER_GUIDE.md); the list of MCP tools is in [MCP.md](MCP.md).
+For the person who installs and configures the Chamilo module. Installation steps are in [INSTALL.md](../INSTALL.md); this guide explains what is configured, which rights each person needs, what the module does behind the scenes, how to connect an AI assistant (MCP), and what to check when something goes wrong. What staff see and do is in [USER_GUIDE.md](USER_GUIDE.md); the list of MCP tools is in [MCP.md](MCP.md).
 
 Contents: [Settings](#settings) · [Rights](#rights) · [The Chamilo service account](#the-chamilo-service-account) · [The synchronization queue](#the-synchronization-queue) · [What is created in Chamilo](#what-is-created-in-chamilo) · [Data model](#data-model) · [Billing](#billing) · [MCP tools](#mcp-tools) · [Reconciliation](#reconciliation) · [Rooms and schedule](#rooms-and-schedule) · [Announcements to parents](#announcements-to-parents) · [Security notes](#security-notes) · [Troubleshooting](#troubleshooting)
 
@@ -185,7 +185,7 @@ The module adds 43 tools to Dolibarr's MCP server, so that an AI assistant (an M
 | | |
 |---|---|
 | Dolibarr | 24.0 or later with the **AI** module enabled (**Home > Setup > Modules/Applications**, *AI*). The MCP server and the AI assistant both use the module's tools. |
-| The School module | Enabled, and enabled again once after an update that adds tools (see "Registering the tools"). |
+| The Chamilo module | Enabled, and enabled again once after an update that adds tools (see "Registering the tools"). |
 | A Dolibarr user for the assistant | See "Enable the server and choose who the assistant acts as". |
 | The rights of that user | See "Rights of the assistant". |
 | For some tools | The Invoices module and its create right (invoices), the Emailing module and its create right (announcements), the Resources module (rooms and dates), a configured Chamilo connection (everything that talks to Chamilo). |
@@ -235,7 +235,7 @@ If the Emailing module is off, its right does not exist and the announcement too
 
 ### Registering the tools
 
-Dolibarr reads the hooks of a module when it is enabled. After installing or updating the School module, disable and enable it once (**Home > Setup > Modules/Applications**), so that the hook that registers the tools (`addMcpTools`, context `aimcp`) is known. Nothing is lost by this: tables and data are kept. The tools must then appear in the tool access page.
+Dolibarr reads the hooks of a module when it is enabled. After installing or updating the Chamilo module, disable and enable it once (**Home > Setup > Modules/Applications**), so that the hook that registers the tools (`addMcpTools`, context `aimcp`) is known. Nothing is lost by this: tables and data are kept. The tools must then appear in the tool access page.
 
 ### What the assistant can and cannot do
 
@@ -257,7 +257,7 @@ Dolibarr reads the hooks of a module when it is enabled. After installing or upd
 
 | Message or symptom | Meaning |
 |---|---|
-| No School tool is listed | The School module was not disabled and enabled since the tools were added; or the AI module or the MCP server is off; or the tool access page was saved before and does not list the School tools |
+| No School tool is listed | The Chamilo module was not disabled and enabled since the tools were added; or the AI module or the MCP server is off; or the tool access page was saved before and does not list the School tools |
 | "Tool ... is not available in this tool context" | The tool is not ticked in the tool access page |
 | "Permission denied: the right school/x is required" | The assistant's user lacks that right (see the table above) |
 | "Permission denied: the right facture/creer is required" or "mailing/creer" | The Invoices or Emailing right is missing; for Emailing, the module is probably off |

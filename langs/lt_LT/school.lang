@@ -1,7 +1,7 @@
 # School language file - lt_LT (machine translation of en_US, not reviewed by a native speaker)
-Module104802Name=Mokykla
-ModuleschoolName=Mokykla
-ModuleSchoolName=Mokykla
+Module104802Name=Chamilo
+ModuleschoolName=Chamilo
+ModuleSchoolName=Chamilo
 Module104802Desc=Mokyklos valdymas, sinchronizuotas su Chamilo: kursai, sesijos, mokiniai, tėvai, registracijos ir kabinetai
 ModuleschoolDesc=Mokyklos valdymas, sinchronizuotas su Chamilo: kursai, sesijos, mokiniai, tėvai, registracijos ir kabinetai
 ModuleSchoolDesc=Mokyklos valdymas, sinchronizuotas su Chamilo: kursai, sesijos, mokiniai, tėvai, registracijos ir kabinetai
@@ -15,7 +15,7 @@ Permission10480206=Valdyti mokytojus ir jų Chamilo paskyras
 Permission10480207=Valdyti klases, pranešimus ir klasės veiklų sąskaitas
 Permission10480208=Išrašyti tėvams registracijų ir klasės veiklų sąskaitas
 
-School=Mokykla
+School=Chamilo
 SchoolHome=Pradžia
 SchoolSetup=Mokyklos nustatymai
 SchoolChamiloConnection=Ryšys su Chamilo
@@ -379,7 +379,7 @@ SchoolErrParentAmbiguous=Several contacts or third parties already have this ema
 SchoolChooseParent=Choose a parent
 SchoolOnlyInChamilo=Only in Chamilo (use Import)
 SchoolJobType_guardian=Parent
-SchoolBranches=Branches
+SchoolBranches=Sites
 SchoolBranchesHelp=A branch is a site of the school (a campus, a building) and the parent of its rooms. Branches are kept in step with the branches of Chamilo: create them here, or bring in the ones Chamilo has with Import.
 SchoolNewBranch=New branch
 SchoolNoBranchYet=No branch yet.

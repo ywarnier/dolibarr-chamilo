@@ -1,6 +1,6 @@
 # MCP tools
 
-The School module adds its tools to Dolibarr's MCP server (the hook `addMcpTools` of the context `aimcp`), so that everything the screens do can be done by an AI assistant or any MCP client, with the same rules: the tools call the same classes as the pages, and nothing is done that a screen would refuse.
+The Chamilo module adds its tools to Dolibarr's MCP server (the hook `addMcpTools` of the context `aimcp`), so that everything the screens do can be done by an AI assistant or any MCP client, with the same rules: the tools call the same classes as the pages, and nothing is done that a screen would refuse.
 
 ## Set up
 

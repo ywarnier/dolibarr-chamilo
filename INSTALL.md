@@ -89,7 +89,7 @@ The security key is in **Setup > Scheduled jobs**. Without it, nothing is lost: 
 
 ## 7. Rights and, optionally, the MCP server
 
-Give the users the School rights they need (**Home > Setup > Users and groups**): the guide lists them by screen and gives suggested sets ([doc/ADMIN_GUIDE.md](doc/ADMIN_GUIDE.md), "Rights"). To let an AI assistant use the module, follow "MCP tools" in the same guide: enable the AI module and its MCP server, choose the user the assistant acts as, give that user only the rights it needs, and disable then enable the School module once so that its tools are registered.
+Give the users the School rights they need (**Home > Setup > Users and groups**): the guide lists them by screen and gives suggested sets ([doc/ADMIN_GUIDE.md](doc/ADMIN_GUIDE.md), "Rights"). To let an AI assistant use the module, follow "MCP tools" in the same guide: enable the AI module and its MCP server, choose the user the assistant acts as, give that user only the rights it needs, and disable then enable the Chamilo module once so that its tools are registered.
 
 ## Upgrading
 

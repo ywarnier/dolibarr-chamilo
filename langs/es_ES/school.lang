@@ -1,7 +1,7 @@
 # School language file - es_ES (machine translation of en_US, not reviewed by a native speaker)
-Module104802Name=Escuela
-ModuleschoolName=Escuela
-ModuleSchoolName=Escuela
+Module104802Name=Chamilo
+ModuleschoolName=Chamilo
+ModuleSchoolName=Chamilo
 Module104802Desc=Gestión escolar sincronizada con Chamilo: cursos, sesiones, alumnos, padres, inscripciones y aulas
 ModuleschoolDesc=Gestión escolar sincronizada con Chamilo: cursos, sesiones, alumnos, padres, inscripciones y aulas
 ModuleSchoolDesc=Gestión escolar sincronizada con Chamilo: cursos, sesiones, alumnos, padres, inscripciones y aulas
@@ -15,9 +15,9 @@ Permission10480206=Gestionar los profesores y sus cuentas de Chamilo
 Permission10480207=Gestionar las clases, los avisos y la facturación de las actividades de clase
 Permission10480208=Facturar a los padres las inscripciones y las actividades de clase
 
-School=Escuela
+School=Chamilo
 SchoolHome=Inicio
-SchoolSetup=Configuración de la escuela
+SchoolSetup=Configuración de Chamilo
 SchoolChamiloConnection=Conexión con Chamilo
 SchoolChamiloUrl=URL del portal Chamilo
 SchoolChamiloUrlHelp=Dirección del portal, sin /api
