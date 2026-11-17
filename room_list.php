@@ -59,10 +59,10 @@ if (in_array($action, array('adopt', 'saveroom', 'import', 'syncnow'), true)) {
 		schoolRequireRight('write');
 	}
 	if ($action === 'adopt') {
-		$res = $rooms->adopt(GETPOSTINT('resourceid'), $intOrNull(GETPOST('capacity', 'alphanohtml')), $intOrNull(GETPOST('floor', 'alphanohtml')));
+		$res = $rooms->adopt(GETPOSTINT('resourceid'), $intOrNull(GETPOST('capacity', 'alphanohtml')), $intOrNull(GETPOST('floor', 'alphanohtml')), GETPOSTINT('branchid'));
 		setEventMessages($res['error'] === '' ? $langs->trans('SchoolQueued') : $say($res['error']), null, $res['error'] === '' ? 'mesgs' : 'errors');
 	} elseif ($action === 'saveroom') {
-		$error = $rooms->update(GETPOSTINT('roomid'), $intOrNull(GETPOST('capacity', 'alphanohtml')), $intOrNull(GETPOST('floor', 'alphanohtml')));
+		$error = $rooms->update(GETPOSTINT('roomid'), $intOrNull(GETPOST('capacity', 'alphanohtml')), $intOrNull(GETPOST('floor', 'alphanohtml')), GETPOSTINT('branchid'));
 		setEventMessages($error === '' ? $langs->trans('SchoolQueued') : $say($error), null, $error === '' ? 'mesgs' : 'errors');
 	} elseif ($action === 'import') {
 		$client = schoolGetClient();
@@ -81,6 +81,20 @@ if (in_array($action, array('adopt', 'saveroom', 'import', 'syncnow'), true)) {
 	exit;
 }
 
+$branchOptions = array();
+$bq = $db->query("SELECT rowid, label FROM {$P}school_branch WHERE entity = {$entity} ORDER BY label");
+while ($bq && ($b = $db->fetch_object($bq))) {
+	$branchOptions[(int) $b->rowid] = $b->label;
+}
+$branchSelect = static function (string $name, int $selected, string $form = '') use ($branchOptions, $langs): string {
+	$out = '<select name="'.$name.'"'.($form !== '' ? ' form="'.$form.'"' : '').'><option value="0">'.dol_escape_htmltag($langs->trans('SchoolNoBranch')).'</option>';
+	foreach ($branchOptions as $bid => $label) {
+		$out .= '<option value="'.$bid.'"'.($bid === $selected ? ' selected' : '').'>'.dol_escape_htmltag($label).'</option>';
+	}
+	return $out.'</select>';
+};
+$filterBranch = GETPOSTINT('branch');
+
 llxHeader('', $langs->trans('SchoolRooms'));
 print load_fiche_titre($langs->trans('SchoolRooms'), '', 'fa-door-open');
 print '<div class="opacitymedium">'.$langs->trans('SchoolRoomsHelp').'</div><br>';
@@ -89,18 +103,22 @@ if ($user->hasRight('school', 'sync')) {
 	print '<form method="POST" action="'.dol_escape_htmltag($self).'" class="inline-block"><input type="hidden" name="token" value="'.newToken().'"><input type="hidden" name="action" value="import"><input type="submit" class="button" value="'.dol_escape_htmltag($langs->trans('SchoolImportRooms')).'"></form> ';
 	print '<form method="POST" action="'.dol_escape_htmltag($self).'" class="inline-block"><input type="hidden" name="token" value="'.newToken().'"><input type="hidden" name="action" value="syncnow"><input type="submit" class="button" value="'.dol_escape_htmltag($langs->trans('SchoolSyncNow')).'"></form> ';
 }
+if ($filterBranch > 0) {
+	print '<span class="opacitymedium">'.$langs->trans('SchoolRoomsOfBranch', dol_escape_htmltag((string) ($branchOptions[$filterBranch] ?? ''))).'</span> <a href="'.dol_escape_htmltag($self).'">'.$langs->trans('SchoolAllRooms').'</a><br>';
+}
 print '<a href="'.DOL_URL_ROOT.'/resource/card.php?action=create">'.$langs->trans('SchoolCreateResource').'</a><br><br>';
 
-$sql = "SELECT r.rowid, r.floor_number, r.chamilo_room_id, r.sync_status, r.last_error, x.rowid AS xid, x.ref, x.description, x.max_users"
-	." FROM {$P}school_room AS r INNER JOIN {$P}resource AS x ON x.rowid = r.fk_resource WHERE r.entity = {$entity} ORDER BY x.ref";
+$sql = "SELECT r.rowid, r.fk_branch, r.floor_number, r.chamilo_room_id, r.sync_status, r.last_error, x.rowid AS xid, x.ref, x.description, x.max_users"
+	." FROM {$P}school_room AS r INNER JOIN {$P}resource AS x ON x.rowid = r.fk_resource WHERE r.entity = {$entity}".($filterBranch > 0 ? " AND r.fk_branch = ".$filterBranch : '')." ORDER BY x.ref";
 $resql = $db->query($sql);
-print '<table class="noborder centpercent"><tr class="liste_titre"><td>'.$langs->trans('Ref').'</td><td>'.$langs->trans('Description').'</td><td class="right">'.$langs->trans('SchoolCapacity').'</td><td class="right">'.$langs->trans('SchoolFloor').'</td><td>'.$langs->trans('SchoolChamiloId').'</td><td>'.$langs->trans('SchoolSyncStatus').'</td><td></td></tr>';
+print '<table class="noborder centpercent"><tr class="liste_titre"><td>'.$langs->trans('Ref').'</td><td>'.$langs->trans('Description').'</td><td>'.$langs->trans('SchoolRoomBranch').'</td><td class="right">'.$langs->trans('SchoolCapacity').'</td><td class="right">'.$langs->trans('SchoolFloor').'</td><td>'.$langs->trans('SchoolChamiloId').'</td><td>'.$langs->trans('SchoolSyncStatus').'</td><td></td></tr>';
 $nb = 0;
 while ($resql && ($o = $db->fetch_object($resql))) {
 	$nb++;
 	$fid = 'roomform'.((int) $o->rowid);
 	print '<tr class="oddeven"><td><a href="'.DOL_URL_ROOT.'/resource/card.php?id='.((int) $o->xid).'">'.img_picto('', 'resource', 'class="pictofixedwidth"').dol_escape_htmltag($o->ref).'</a> <a href="'.DOL_URL_ROOT.'/resource/agenda.php?id='.((int) $o->xid).'" title="'.dol_escape_htmltag($langs->trans('SchoolRoomPlanning')).'">'.img_picto($langs->trans('SchoolRoomPlanning'), 'action').'</a></td>';
 	print '<td>'.dol_escape_htmltag((string) $o->description).'</td>';
+	print '<td>'.($canWrite ? $branchSelect('branchid', (int) $o->fk_branch, $fid) : dol_escape_htmltag((string) ($branchOptions[(int) $o->fk_branch] ?? ''))).'</td>';
 	if ($canWrite) {
 		print '<td class="right"><input type="text" class="width50 right" name="capacity" form="'.$fid.'" value="'.($o->max_users !== null ? (int) $o->max_users : '').'"></td><td class="right"><input type="text" class="width50 right" name="floor" form="'.$fid.'" value="'.($o->floor_number !== null ? (int) $o->floor_number : '').'"></td>';
 	} else {
@@ -121,7 +139,7 @@ while ($resql && ($o = $db->fetch_object($resql))) {
 	print '</td></tr>';
 }
 if ($nb === 0) {
-	print '<tr class="oddeven"><td colspan="7" class="opacitymedium">'.$langs->trans('SchoolNoRoomYet').'</td></tr>';
+	print '<tr class="oddeven"><td colspan="8" class="opacitymedium">'.$langs->trans('SchoolNoRoomYet').'</td></tr>';
 }
 print '</table>';
 
@@ -132,7 +150,7 @@ if ($canWrite) {
 	while ($rq && ($o = $db->fetch_object($rq))) {
 		print '<option value="'.((int) $o->rowid).'">'.dol_escape_htmltag($o->ref).'</option>';
 	}
-	print '</select> '.$langs->trans('SchoolCapacity').' <input type="text" class="width50 right" name="capacity"> '.$langs->trans('SchoolFloor').' <input type="text" class="width50 right" name="floor"> <input type="submit" class="button" value="'.dol_escape_htmltag($langs->trans('SchoolAddRoom')).'"></form>';
+	print '</select> '.$branchSelect('branchid', 0).' '.$langs->trans('SchoolCapacity').' <input type="text" class="width50 right" name="capacity"> '.$langs->trans('SchoolFloor').' <input type="text" class="width50 right" name="floor"> <input type="submit" class="button" value="'.dol_escape_htmltag($langs->trans('SchoolAddRoom')).'"></form>';
 }
 
 llxFooter();

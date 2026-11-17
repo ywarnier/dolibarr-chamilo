@@ -297,6 +297,20 @@ class modSchool extends DolibarrModules
 		$this->menu[$r++] = array(
 			'fk_menu' => 'fk_mainmenu=school',
 			'type' => 'left',
+			'titre' => 'SchoolBranches',
+			'mainmenu' => 'school',
+			'leftmenu' => 'schoolbranches',
+			'url' => '/school/branch_list.php',
+			'langs' => 'school@school',
+			'position' => 1100 + $r,
+			'enabled' => "isModEnabled('school')",
+			'perms' => $canRead,
+			'target' => '',
+			'user' => 0,
+		);
+		$this->menu[$r++] = array(
+			'fk_menu' => 'fk_mainmenu=school',
+			'type' => 'left',
 			'titre' => 'SchoolRooms',
 			'mainmenu' => 'school',
 			'leftmenu' => 'schoolrooms',

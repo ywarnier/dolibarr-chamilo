@@ -122,6 +122,9 @@ class SchoolCron
 		if ($job['type'] === 'class' && in_array($job['action'], array('create', 'update'), true)) {
 			return (new SchoolClassSync($this->db))->push($client, (int) $job['object_id']);
 		}
+		if ($job['type'] === 'branch' && in_array($job['action'], array('create', 'update'), true)) {
+			return (new SchoolBranchSync($this->db))->push($client, (int) $job['object_id']);
+		}
 		if ($job['type'] === 'room' && in_array($job['action'], array('create', 'update'), true)) {
 			return (new SchoolRoomSync($this->db))->push($client, (int) $job['object_id']);
 		}

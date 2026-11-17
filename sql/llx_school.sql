@@ -147,12 +147,33 @@ CREATE TABLE llx_school_enrolment_invoice (
 	KEY idx_school_enrolment_invoice_facture (fk_facture)
 ) ENGINE=innodb;
 
+-- A branch (a site or campus of the school). It is a branch in Chamilo, the parent of the rooms. A room without a branch
+-- goes to the branch of the module setup, else to the only branch Chamilo has.
+CREATE TABLE llx_school_branch (
+	rowid integer AUTO_INCREMENT PRIMARY KEY,
+	entity integer DEFAULT 1 NOT NULL,
+	label varchar(250) NOT NULL,
+	description text,
+	admin_name varchar(250),
+	admin_email varchar(250),
+	admin_phone varchar(40),
+	chamilo_branch_id integer,
+	sync_status smallint DEFAULT 0 NOT NULL,
+	last_sync datetime,
+	last_error text,
+	datec datetime NOT NULL,
+	tms timestamp DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+	UNIQUE KEY uk_school_branch_label (entity, label),
+	KEY idx_school_branch_chamilo (chamilo_branch_id)
+) ENGINE=innodb;
+
 -- A room of the school: a Dolibarr resource (of the Resources module) that is also a room in Chamilo. The capacity is the
 -- resource's own maximum number of users; the floor is kept here because a Dolibarr resource has none.
 CREATE TABLE llx_school_room (
 	rowid integer AUTO_INCREMENT PRIMARY KEY,
 	entity integer DEFAULT 1 NOT NULL,
 	fk_resource integer NOT NULL,
+	fk_branch integer,
 	floor_number integer,
 	chamilo_room_id integer,
 	sync_status smallint DEFAULT 0 NOT NULL,

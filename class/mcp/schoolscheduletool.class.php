@@ -23,6 +23,7 @@
 
 require_once __DIR__.'/schoolmcptool.class.php';
 require_once __DIR__.'/../schoolroom.class.php';
+require_once __DIR__.'/../schoolbranch.class.php';
 require_once __DIR__.'/../schoolschedule.class.php';
 
 class SchoolScheduleTool extends SchoolMcpTool
@@ -41,17 +42,42 @@ class SchoolScheduleTool extends SchoolMcpTool
 			),
 			'add_school_room' => array(
 				'desc' => 'Use a Resources-module resource as a room. capacity is stored as the resource\'s max users. Queued for Chamilo.',
-				'props' => array('resource_id' => array('type' => 'integer'), 'capacity' => array('type' => 'integer'), 'floor' => array('type' => 'integer')),
+				'props' => array('resource_id' => array('type' => 'integer'), 'capacity' => array('type' => 'integer'), 'floor' => array('type' => 'integer'), 'branch_id' => array('type' => 'integer', 'description' => 'School branch id (see list_school_branches). Omit for the default branch of Chamilo.')),
 				'required' => array('resource_id'),
 				'right' => 'write', 'write' => true,
 				'preview' => 'Use the resource {resource_id} as a school room.',
 			),
 			'update_school_room' => array(
-				'desc' => 'Change the capacity and floor of a room. Omitted fields are kept.',
-				'props' => array('room_id' => array('type' => 'integer'), 'capacity' => array('type' => 'integer'), 'floor' => array('type' => 'integer')),
+				'desc' => 'Change the capacity, floor and branch of a room. Omitted fields are kept; branch_id 0 removes the branch.',
+				'props' => array('room_id' => array('type' => 'integer'), 'capacity' => array('type' => 'integer'), 'floor' => array('type' => 'integer'), 'branch_id' => array('type' => 'integer')),
 				'required' => array('room_id'),
 				'right' => 'write', 'write' => true,
 				'preview' => 'Change the room {room_id}.',
+			),
+			'list_school_branches' => array(
+				'desc' => 'List the branches (sites of the school, parents of the rooms) with the number of rooms and the Chamilo state.',
+				'props' => array(),
+				'right' => 'read',
+			),
+			'create_school_branch' => array(
+				'desc' => 'Create a branch. Queued for Chamilo, where it becomes a branch.',
+				'props' => array('label' => array('type' => 'string'), 'description' => array('type' => 'string'), 'admin_name' => array('type' => 'string'), 'admin_email' => array('type' => 'string'), 'admin_phone' => array('type' => 'string')),
+				'required' => array('label'),
+				'right' => 'write', 'write' => true,
+				'preview' => 'Create the branch {label}.',
+			),
+			'update_school_branch' => array(
+				'desc' => 'Change a branch. Omitted fields are kept.',
+				'props' => array('branch_id' => array('type' => 'integer'), 'label' => array('type' => 'string'), 'description' => array('type' => 'string'), 'admin_name' => array('type' => 'string'), 'admin_email' => array('type' => 'string'), 'admin_phone' => array('type' => 'string')),
+				'required' => array('branch_id'),
+				'right' => 'write', 'write' => true,
+				'preview' => 'Change the branch {branch_id}.',
+			),
+			'update_school_branches_from_chamilo' => array(
+				'desc' => 'Read the branches of Chamilo and create or link the matching branches in Dolibarr (matched by name).',
+				'props' => array(),
+				'right' => 'sync', 'write' => true,
+				'preview' => 'Import the branches of Chamilo.',
 			),
 			'update_school_rooms_from_chamilo' => array(
 				'desc' => 'Read the rooms of Chamilo and create or link the matching resources in Dolibarr (matched by name).',
@@ -111,9 +137,9 @@ class SchoolScheduleTool extends SchoolMcpTool
 			}
 			return $rows;
 		}
-		foreach ($this->rows("SELECT r.rowid, r.fk_resource, r.floor_number, r.chamilo_room_id, r.sync_status, r.last_error, x.ref, x.description, x.max_users FROM {$P}school_room AS r INNER JOIN {$P}resource AS x ON x.rowid = r.fk_resource WHERE r.entity = ".$this->entity()." ORDER BY x.ref LIMIT ".$this->limit($args)) as $o) {
+		foreach ($this->rows("SELECT r.rowid, r.fk_resource, r.fk_branch, r.floor_number, r.chamilo_room_id, r.sync_status, r.last_error, x.ref, x.description, x.max_users FROM {$P}school_room AS r INNER JOIN {$P}resource AS x ON x.rowid = r.fk_resource WHERE r.entity = ".$this->entity()." ORDER BY x.ref LIMIT ".$this->limit($args)) as $o) {
 			$rows[] = array('id' => (int) $o->rowid, 'resource_id' => (int) $o->fk_resource, 'ref' => (string) $o->ref, 'description' => (string) $o->description, 'capacity' => $o->max_users !== null ? (int) $o->max_users : null,
-				'floor' => $o->floor_number !== null ? (int) $o->floor_number : null, 'chamilo_room_id' => $o->chamilo_room_id !== null ? (int) $o->chamilo_room_id : null, 'sync_status' => (int) $o->sync_status, 'last_error' => $o->last_error);
+				'branch_id' => $o->fk_branch !== null ? (int) $o->fk_branch : null, 'floor' => $o->floor_number !== null ? (int) $o->floor_number : null, 'chamilo_room_id' => $o->chamilo_room_id !== null ? (int) $o->chamilo_room_id : null, 'sync_status' => (int) $o->sync_status, 'last_error' => $o->last_error);
 		}
 		return $rows;
 	}
@@ -132,7 +158,7 @@ class SchoolScheduleTool extends SchoolMcpTool
 	 */
 	protected function run_add_school_room(array $args): array
 	{
-		$res = (new SchoolRoom($this->db))->adopt($this->argInt($args, 'resource_id'), $this->optionalInt($args, 'capacity'), $this->optionalInt($args, 'floor'));
+		$res = (new SchoolRoom($this->db))->adopt($this->argInt($args, 'resource_id'), $this->optionalInt($args, 'capacity'), $this->optionalInt($args, 'floor'), $this->optionalInt($args, 'branch_id') ?? 0);
 		return $res['error'] === '' ? $this->done(array('room_id' => $res['id'], 'queued' => true)) : $this->fail($res['error']);
 	}
 
@@ -149,8 +175,64 @@ class SchoolScheduleTool extends SchoolMcpTool
 		}
 		$capacity = array_key_exists('capacity', $args) ? $this->optionalInt($args, 'capacity') : ($cur[0]->max_users !== null ? (int) $cur[0]->max_users : null);
 		$floor = array_key_exists('floor', $args) ? $this->optionalInt($args, 'floor') : ($cur[0]->floor_number !== null ? (int) $cur[0]->floor_number : null);
-		$error = (new SchoolRoom($this->db))->update($id, $capacity, $floor);
+		$error = (new SchoolRoom($this->db))->update($id, $capacity, $floor, array_key_exists('branch_id', $args) ? ($this->optionalInt($args, 'branch_id') ?? 0) : -1);
 		return $error === '' ? $this->done(array('room_id' => $id, 'queued' => true)) : $this->fail($error);
+	}
+
+	/**
+	 * @param array<string,mixed> $args Arguments
+	 * @return array<int|string,mixed>
+	 */
+	protected function run_list_school_branches(array $args): array
+	{
+		$P = MAIN_DB_PREFIX;
+		$rows = array();
+		foreach ($this->rows("SELECT b.*, (SELECT COUNT(*) FROM {$P}school_room AS r WHERE r.fk_branch = b.rowid) AS nbrooms FROM {$P}school_branch AS b WHERE b.entity = ".$this->entity()." ORDER BY b.label LIMIT ".$this->limit($args)) as $o) {
+			$rows[] = array('id' => (int) $o->rowid, 'label' => (string) $o->label, 'description' => (string) $o->description, 'admin_name' => (string) $o->admin_name, 'admin_email' => (string) $o->admin_email, 'admin_phone' => (string) $o->admin_phone,
+				'rooms' => (int) $o->nbrooms, 'chamilo_branch_id' => $o->chamilo_branch_id !== null ? (int) $o->chamilo_branch_id : null, 'sync_status' => (int) $o->sync_status, 'last_error' => $o->last_error);
+		}
+		return $rows;
+	}
+
+	/**
+	 * @param array<string,mixed> $args Arguments
+	 * @return array<int|string,mixed>
+	 */
+	protected function run_create_school_branch(array $args): array
+	{
+		$res = (new SchoolBranch($this->db))->create($this->argString($args, 'label'), $this->argString($args, 'description'), $this->argString($args, 'admin_name'), $this->argString($args, 'admin_email'), $this->argString($args, 'admin_phone'));
+		return $res['error'] === '' ? $this->done(array('branch_id' => $res['id'], 'queued' => true)) : $this->fail($res['error']);
+	}
+
+	/**
+	 * @param array<string,mixed> $args Arguments
+	 * @return array<int|string,mixed>
+	 */
+	protected function run_update_school_branch(array $args): array
+	{
+		$id = $this->argInt($args, 'branch_id');
+		$cur = $this->rows("SELECT label, description, admin_name, admin_email, admin_phone FROM ".MAIN_DB_PREFIX."school_branch WHERE rowid = ".$id." AND entity = ".$this->entity());
+		if (!$cur) {
+			return $this->fail('SchoolErrNotFound');
+		}
+		$pick = function (string $key) use ($args, $cur): string {
+			return array_key_exists($key, $args) ? $this->argString($args, $key) : (string) $cur[0]->$key;
+		};
+		$error = (new SchoolBranch($this->db))->update($id, $pick('label'), $pick('description'), $pick('admin_name'), $pick('admin_email'), $pick('admin_phone'));
+		return $error === '' ? $this->done(array('branch_id' => $id, 'queued' => true)) : $this->fail($error);
+	}
+
+	/**
+	 * @param array<string,mixed> $args Arguments
+	 * @return array<int|string,mixed>
+	 */
+	protected function run_update_school_branches_from_chamilo(array $args): array
+	{
+		$client = schoolGetClient();
+		if ($client === null) {
+			return $this->fail('SchoolNotConfigured');
+		}
+		return $this->done((new SchoolBranch($this->db))->importFromChamilo($client));
 	}
 
 	/**

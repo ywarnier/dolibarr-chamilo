@@ -24,6 +24,7 @@ declare(strict_types=1);
 
 require_once DOL_DOCUMENT_ROOT.'/resource/class/dolresource.class.php';
 require_once __DIR__.'/syncqueue.class.php';
+require_once __DIR__.'/schoolbranch.class.php';
 require_once __DIR__.'/chamiloclient.class.php';
 require_once __DIR__.'/../lib/schoollogic.lib.php';
 
@@ -54,9 +55,10 @@ class SchoolRoom
 	 * @param int      $resourceId Resource id
 	 * @param int|null $capacity   Capacity, kept as the resource's maximum number of users
 	 * @param int|null $floor      Floor
+	 * @param int      $branchId   School branch id, 0 for none (the room goes to the default branch of Chamilo)
 	 * @return array{id:int,error:string} error is a language key or a database message
 	 */
-	public function adopt(int $resourceId, ?int $capacity, ?int $floor): array
+	public function adopt(int $resourceId, ?int $capacity, ?int $floor, int $branchId = 0): array
 	{
 		global $conf, $user;
 		$resource = new Dolresource($this->db);
@@ -70,14 +72,17 @@ class SchoolRoom
 		if ($capacity !== null && $capacity < 0) {
 			return array('id' => 0, 'error' => 'SchoolErrRoomCapacity');
 		}
+		if ($branchId > 0 && !$this->branchExists($branchId)) {
+			return array('id' => 0, 'error' => 'SchoolErrNotFound');
+		}
 		if ($capacity !== null && (int) $resource->max_users !== $capacity) {
 			$resource->max_users = $capacity;
 			if ($resource->update($user) <= 0) {
 				return array('id' => 0, 'error' => $resource->error ?: 'Error');
 			}
 		}
-		$sql = "INSERT INTO ".MAIN_DB_PREFIX."school_room (entity, fk_resource, floor_number, sync_status, datec) VALUES ("
-			.((int) $conf->entity).", ".$resourceId.", ".($floor === null ? 'NULL' : $floor).", 0, '".$this->db->idate(dol_now())."')";
+		$sql = "INSERT INTO ".MAIN_DB_PREFIX."school_room (entity, fk_resource, fk_branch, floor_number, sync_status, datec) VALUES ("
+			.((int) $conf->entity).", ".$resourceId.", ".($branchId > 0 ? $branchId : 'NULL').", ".($floor === null ? 'NULL' : $floor).", 0, '".$this->db->idate(dol_now())."')";
 		if (!$this->db->query($sql)) {
 			return array('id' => 0, 'error' => $this->db->lasterror());
 		}
@@ -90,9 +95,10 @@ class SchoolRoom
 	 * @param int      $roomId   School room id
 	 * @param int|null $capacity Capacity (the resource's maximum number of users)
 	 * @param int|null $floor    Floor
+	 * @param int      $branchId School branch id, 0 for none, -1 to keep the branch the room has
 	 * @return string '' when saved, else a language key or a database message
 	 */
-	public function update(int $roomId, ?int $capacity, ?int $floor): string
+	public function update(int $roomId, ?int $capacity, ?int $floor, int $branchId = -1): string
 	{
 		global $user;
 		$resql = $this->db->query("SELECT fk_resource FROM ".MAIN_DB_PREFIX."school_room WHERE rowid = ".$roomId);
@@ -103,6 +109,9 @@ class SchoolRoom
 		if ($capacity !== null && $capacity < 0) {
 			return 'SchoolErrRoomCapacity';
 		}
+		if ($branchId > 0 && !$this->branchExists($branchId)) {
+			return 'SchoolErrNotFound';
+		}
 		$resource = new Dolresource($this->db);
 		if ($resource->fetch((int) $row->fk_resource) > 0 && $capacity !== null && (int) $resource->max_users !== $capacity) {
 			$resource->max_users = $capacity;
@@ -110,7 +119,7 @@ class SchoolRoom
 				return $resource->error ?: 'Error';
 			}
 		}
-		if (!$this->db->query("UPDATE ".MAIN_DB_PREFIX."school_room SET floor_number = ".($floor === null ? 'NULL' : $floor)." WHERE rowid = ".$roomId)) {
+		if (!$this->db->query("UPDATE ".MAIN_DB_PREFIX."school_room SET floor_number = ".($floor === null ? 'NULL' : $floor).($branchId >= 0 ? ", fk_branch = ".($branchId > 0 ? $branchId : 'NULL') : '')." WHERE rowid = ".$roomId)) {
 			return $this->db->lasterror();
 		}
 		(new SyncQueue($this->db))->enqueue('room', $roomId, 'update');
@@ -138,12 +147,24 @@ class SchoolRoom
 				continue;
 			}
 			$chamiloId = (int) $r['id'];
-			$known = $this->db->query("SELECT rowid FROM ".MAIN_DB_PREFIX."school_room WHERE entity = ".((int) $conf->entity)." AND chamilo_room_id = ".$chamiloId);
-			if ($known && $this->db->fetch_object($known)) {
+			$known = $this->db->query("SELECT rowid, fk_branch FROM ".MAIN_DB_PREFIX."school_room WHERE entity = ".((int) $conf->entity)." AND chamilo_room_id = ".$chamiloId);
+			if ($known && ($k = $this->db->fetch_object($known))) {
+				// A room that has no branch in Dolibarr takes the one it has in Chamilo. Nothing is sent to Chamilo.
+				if ((int) $k->fk_branch <= 0 && is_array($r['branch'] ?? null) && !empty($r['branch']['id'])) {
+					$ab = (new SchoolBranch($this->db))->adopt($r['branch']);
+					if ($ab['id'] > 0) {
+						$this->db->query("UPDATE ".MAIN_DB_PREFIX."school_room SET fk_branch = ".$ab['id']." WHERE rowid = ".((int) $k->rowid));
+					}
+				}
 				$report['known']++;
 				continue;
 			}
 			$title = trim((string) $r['title']);
+			$branchRow = 0;
+			if (is_array($r['branch'] ?? null) && !empty($r['branch']['id'])) {
+				$ab = (new SchoolBranch($this->db))->adopt($r['branch']);
+				$branchRow = $ab['id'];
+			}
 			$capacity = isset($r['capacity']) ? (int) $r['capacity'] : null;
 			$floor = isset($r['floorNumber']) ? (int) $r['floorNumber'] : null;
 
@@ -169,12 +190,23 @@ class SchoolRoom
 				}
 				$report['created']++;
 			}
-			$sql = "INSERT INTO ".MAIN_DB_PREFIX."school_room (entity, fk_resource, floor_number, chamilo_room_id, sync_status, last_sync, datec) VALUES ("
-				.((int) $conf->entity).", ".$resourceId.", ".($floor === null ? 'NULL' : $floor).", ".$chamiloId.", 1, '".$this->db->idate(dol_now())."', '".$this->db->idate(dol_now())."')";
+			$sql = "INSERT INTO ".MAIN_DB_PREFIX."school_room (entity, fk_resource, fk_branch, floor_number, chamilo_room_id, sync_status, last_sync, datec) VALUES ("
+				.((int) $conf->entity).", ".$resourceId.", ".($branchRow > 0 ? $branchRow : 'NULL').", ".($floor === null ? 'NULL' : $floor).", ".$chamiloId.", 1, '".$this->db->idate(dol_now())."', '".$this->db->idate(dol_now())."')";
 			if (!$this->db->query($sql)) {
 				$report['errors'][] = $title.': '.$this->db->lasterror();
 			}
 		}
 		return $report;
+	}
+
+	/**
+	 * @param int $branchId School branch id
+	 * @return bool Whether the branch exists
+	 */
+	private function branchExists(int $branchId): bool
+	{
+		global $conf;
+		$r = $this->db->query("SELECT rowid FROM ".MAIN_DB_PREFIX."school_branch WHERE entity = ".((int) $conf->entity)." AND rowid = ".$branchId);
+		return $r && $this->db->fetch_object($r);
 	}
 }

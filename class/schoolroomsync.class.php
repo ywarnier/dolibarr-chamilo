@@ -23,10 +23,12 @@ declare(strict_types=1);
  */
 
 require_once __DIR__.'/schoolroom.class.php';
+require_once __DIR__.'/schoolbranchsync.class.php';
 
 /**
- * Creates or updates the Chamilo room of a room of the school. A room in Chamilo belongs to a branch of the campus: the
- * one set in the module settings, else the only one Chamilo has. The module never deletes a room in Chamilo.
+ * Creates or updates the Chamilo room of a room of the school. A room in Chamilo belongs to a branch: the branch of the
+ * room in Dolibarr (sent first if Chamilo does not have it), else the one set in the module settings, else the only one
+ * Chamilo has. The module never deletes a room in Chamilo.
  */
 class SchoolRoomSync
 {
@@ -54,7 +56,7 @@ class SchoolRoomSync
 			return array('ok' => false, 'error' => $error, 'retryable' => $retryable, 'hash' => '');
 		};
 
-		$resql = $this->db->query("SELECT r.rowid, r.floor_number, r.chamilo_room_id, x.ref, x.description, x.max_users FROM ".$P."school_room AS r INNER JOIN ".$P."resource AS x ON x.rowid = r.fk_resource WHERE r.rowid = ".$roomId);
+		$resql = $this->db->query("SELECT r.rowid, r.fk_branch, r.floor_number, r.chamilo_room_id, x.ref, x.description, x.max_users FROM ".$P."school_room AS r INNER JOIN ".$P."resource AS x ON x.rowid = r.fk_resource WHERE r.rowid = ".$roomId);
 		$r = $resql ? $this->db->fetch_object($resql) : null;
 		if (!$r) {
 			return array('ok' => false, 'error' => 'Room '.$roomId.' not found', 'retryable' => false, 'hash' => '');
@@ -63,7 +65,7 @@ class SchoolRoomSync
 
 		$chamiloId = (int) $r->chamilo_room_id;
 		if ($chamiloId <= 0) {
-			$branch = $this->branchId($client);
+			$branch = (int) $r->fk_branch > 0 ? (new SchoolBranchSync($this->db))->ensure($client, (int) $r->fk_branch) : $this->branchId($client);
 			if (is_string($branch)) {
 				return $fail($branch, false);
 			}
@@ -79,6 +81,14 @@ class SchoolRoomSync
 		} else {
 			// An empty capacity or description is sent as such: clearing it in Dolibarr clears it in Chamilo.
 			$payload += array('capacity' => null);
+			// A room moved to another branch in Dolibarr is moved in Chamilo; a room without a branch keeps the one it has.
+			if ((int) $r->fk_branch > 0) {
+				$branch = (new SchoolBranchSync($this->db))->ensure($client, (int) $r->fk_branch);
+				if (is_string($branch)) {
+					return $fail($branch, false);
+				}
+				$payload += array('branch' => '/api/branches/'.$branch);
+			}
 			$res = $client->request('PATCH', '/api/rooms/'.$chamiloId, array(), $payload);
 			if (!$res['ok']) {
 				return $fail($res['status'] === 404 ? 'The Chamilo room no longer exists' : 'Update room: '.$res['error'], $res['status'] !== 404 && $res['retryable']);

@@ -43,7 +43,7 @@ class SchoolSyncLog
 	 */
 	public static function types(): array
 	{
-		return array('session', 'teacher', 'course_teachers', 'session_teachers', 'student', 'guardian', 'enrolment', 'class', 'room', 'occurrence');
+		return array('session', 'teacher', 'course_teachers', 'session_teachers', 'student', 'guardian', 'enrolment', 'class', 'branch', 'room', 'occurrence');
 	}
 
 	/**
@@ -136,6 +136,9 @@ class SchoolSyncLog
 			case 'teacher':
 				$o = $one("SELECT u.firstname, u.lastname FROM {$P}school_teacher AS t INNER JOIN {$P}user AS u ON u.rowid = t.fk_user WHERE t.rowid = ".$id);
 				return $o ? array('label' => trim($o->firstname.' '.$o->lastname), 'url' => $base('teacher_list.php')) : $gone;
+			case 'branch':
+				$o = $one("SELECT label FROM {$P}school_branch WHERE rowid = ".$id);
+				return $o ? array('label' => (string) $o->label, 'url' => $base('branch_list.php')) : $gone;
 			case 'room':
 				$o = $one("SELECT x.ref FROM {$P}school_room AS r INNER JOIN {$P}resource AS x ON x.rowid = r.fk_resource WHERE r.rowid = ".$id);
 				return $o ? array('label' => (string) $o->ref, 'url' => $base('room_list.php')) : $gone;
