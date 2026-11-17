@@ -18,7 +18,7 @@ declare(strict_types=1);
 
 /**
  * \file    class/schoolsessionsync.class.php
- * \ingroup school
+ * \ingroup chamilo
  * \brief   Creation of sessions in Dolibarr and push to Chamilo.
  */
 

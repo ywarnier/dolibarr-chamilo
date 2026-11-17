@@ -18,7 +18,7 @@ declare(strict_types=1);
 
 /**
  * \file    billing.php
- * \ingroup school
+ * \ingroup chamilo
  * \brief   Invoice enrolments, or the participants of a class activity, to the paying parents.
  *          Three steps: choose, review (and set the shares of the parents), create the draft invoices.
  */
@@ -42,8 +42,8 @@ if (!isModEnabled('invoice') || !$user->hasRight('facture', 'creer')) {
 $billing = new SchoolBilling($db);
 $activityId = GETPOSTINT('activity');
 $action = GETPOST('action', 'aZ09');
-$self = dol_buildpath('/school/billing.php', 1);
-$menu = 'mainmenu=school&leftmenu=schoolbilling';
+$self = dol_buildpath('/chamilo/billing.php', 1);
+$menu = 'mainmenu=chamilo&leftmenu=schoolbilling';
 $here = $self.'?'.($activityId > 0 ? 'activity='.$activityId.'&' : '').$menu;
 $money = static function (float $amount) use ($langs, $conf): string {
 	return price($amount, 0, $langs, 1, -1, -1, $conf->currency);
@@ -102,7 +102,7 @@ if ($action === 'invoice' && $selected) {
 }
 
 llxHeader('', $langs->trans('SchoolBilling'));
-print load_fiche_titre($langs->trans($activity ? 'SchoolInvoiceActivity' : 'SchoolBilling').($activity ? ' : '.dol_escape_htmltag($activity->label) : ''), $activity ? '<a href="'.dol_buildpath('/school/class_card.php', 1).'?id='.((int) $activity->fk_class).'&mainmenu=school&leftmenu=schoolclasses">'.dol_escape_htmltag($activity->class_label).'</a>' : '', 'fa-file-invoice');
+print load_fiche_titre($langs->trans($activity ? 'SchoolInvoiceActivity' : 'SchoolBilling').($activity ? ' : '.dol_escape_htmltag($activity->label) : ''), $activity ? '<a href="'.dol_buildpath('/chamilo/class_card.php', 1).'?id='.((int) $activity->fk_class).'&mainmenu=chamilo&leftmenu=schoolclasses">'.dol_escape_htmltag($activity->class_label).'</a>' : '', 'fa-file-invoice');
 
 // ---- Result
 if ($result !== null) {
@@ -221,7 +221,7 @@ foreach ($rows as $r) {
 	$can = !$r['invoiced'] && $payers && $r['amount'] !== null && $r['amount'] > 0;
 	$nb += $can ? 1 : 0;
 	print '<tr class="oddeven'.($r['invoiced'] ? ' opacitymedium' : '').'"><td class="center"><input type="checkbox" name="sel[]" value="'.dol_escape_htmltag($r['key']).'"'.($can ? ' checked' : ' disabled').'></td>';
-	print '<td><a href="'.dol_buildpath('/school/student_card.php', 1).'?id='.((int) $r['student']).'&mainmenu=school&leftmenu=schoolstudents">'.dol_escape_htmltag($r['name']).'</a></td><td>'.dol_escape_htmltag($r['what']).'</td>';
+	print '<td><a href="'.dol_buildpath('/chamilo/student_card.php', 1).'?id='.((int) $r['student']).'&mainmenu=chamilo&leftmenu=schoolstudents">'.dol_escape_htmltag($r['name']).'</a></td><td>'.dol_escape_htmltag($r['what']).'</td>';
 	print '<td class="right">'.($r['amount'] !== null ? $money((float) $r['amount']) : '').'</td><td>';
 	if ($r['invoiced']) {
 		print $langs->trans('SchoolAlreadyInvoiced');

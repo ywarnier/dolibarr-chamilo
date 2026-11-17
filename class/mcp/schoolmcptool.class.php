@@ -17,7 +17,7 @@
 
 /**
  * \file    class/mcp/schoolmcptool.class.php
- * \ingroup school
+ * \ingroup chamilo
  * \brief   Shared helpers for the School MCP tools.
  */
 
@@ -56,7 +56,7 @@ abstract class SchoolMcpTool extends McpTool
 	 */
 	public function getCategories(): array
 	{
-		return array('school');
+		return array('chamilo');
 	}
 
 	/**
@@ -271,7 +271,7 @@ abstract class SchoolMcpTool extends McpTool
 		}
 		$out = array();
 		foreach ($map[$toolName] as $right) {
-			$out[] = strpos($right, ':') !== false ? explode(':', $right, 2) : array('school', $right);
+			$out[] = strpos($right, ':') !== false ? explode(':', $right, 2) : array('chamilo', $right);
 		}
 		return $out;
 	}

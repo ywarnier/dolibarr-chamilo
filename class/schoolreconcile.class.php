@@ -17,7 +17,7 @@
 
 /**
  * \file    class/schoolreconcile.class.php
- * \ingroup school
+ * \ingroup chamilo
  * \brief   Compares what Dolibarr holds with what Chamilo holds and reports the differences. It changes nothing.
  */
 
@@ -163,7 +163,7 @@ class SchoolReconcile
 	 */
 	private function link(string $page, string $query = ''): string
 	{
-		return dol_buildpath('/school/'.$page, 1).$query;
+		return dol_buildpath('/chamilo/'.$page, 1).$query;
 	}
 
 	/**

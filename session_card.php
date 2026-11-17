@@ -18,7 +18,7 @@ declare(strict_types=1);
 
 /**
  * \file    session_card.php
- * \ingroup school
+ * \ingroup chamilo
  * \brief   Create a session in Dolibarr; it is then created in Chamilo by the sync queue.
  */
 
@@ -66,7 +66,7 @@ if (GETPOST('action', 'aZ09') === 'add') {
 		));
 		if ($res['error'] === '') {
 			setEventMessages($langs->trans('SchoolSessionQueued'), null);
-			header('Location: '.dol_buildpath('/school/session_list.php', 1).'?mainmenu=school&leftmenu=schoolsessions');
+			header('Location: '.dol_buildpath('/chamilo/session_list.php', 1).'?mainmenu=chamilo&leftmenu=schoolsessions');
 			exit;
 		}
 		$errors[] = $res['error'];
@@ -99,7 +99,7 @@ if (!$options) {
 }
 print '</td></tr></table>';
 print '<div class="center"><input type="submit" class="button button-save" value="'.dol_escape_htmltag($langs->trans('Create')).'"> ';
-print '<a class="button button-cancel" href="'.dol_buildpath('/school/session_list.php', 1).'?mainmenu=school&leftmenu=schoolsessions">'.$langs->trans('Cancel').'</a></div>';
+print '<a class="button button-cancel" href="'.dol_buildpath('/chamilo/session_list.php', 1).'?mainmenu=chamilo&leftmenu=schoolsessions">'.$langs->trans('Cancel').'</a></div>';
 print '</form>';
 
 llxFooter();

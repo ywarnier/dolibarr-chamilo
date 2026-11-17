@@ -18,7 +18,7 @@ declare(strict_types=1);
 
 /**
  * \file    class/schoolbilling.class.php
- * \ingroup school
+ * \ingroup chamilo
  * \brief   Invoicing of enrolments and of the extra activities of a class to the paying parents.
  */
 

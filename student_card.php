@@ -18,7 +18,7 @@ declare(strict_types=1);
 
 /**
  * \file    student_card.php
- * \ingroup school
+ * \ingroup chamilo
  * \brief   Create or edit a student, the parents (and who follows the child in Chamilo) and the enrolments.
  */
 
@@ -40,9 +40,9 @@ $entity = (int) $conf->entity;
 $id = GETPOSTINT('id');
 $action = GETPOST('action', 'aZ09');
 $students = new SchoolStudent($db);
-$listUrl = dol_buildpath('/school/student_list.php', 1).'?mainmenu=school&leftmenu=schoolstudents';
+$listUrl = dol_buildpath('/chamilo/student_list.php', 1).'?mainmenu=chamilo&leftmenu=schoolstudents';
 $cardUrl = static function (int $studentId): string {
-	return dol_buildpath('/school/student_card.php', 1).'?id='.$studentId.'&mainmenu=school&leftmenu=schoolstudents';
+	return dol_buildpath('/chamilo/student_card.php', 1).'?id='.$studentId.'&mainmenu=chamilo&leftmenu=schoolstudents';
 };
 $say = static function (string $error) use ($langs): string {
 	return (strpos($error, 'School') === 0 || $error === 'ErrorBadEMail') ? $langs->trans($error) : $error;
@@ -103,7 +103,7 @@ if ($action !== '' && in_array($action, array('add', 'save', 'addparent', 'savep
 }
 
 $form = new Form($db);
-$canWrite = $user->hasRight('school', 'write');
+$canWrite = $user->hasRight('chamilo', 'write');
 $formOpen = static function (string $act, array $hidden = array()) use ($id): string {
 	$html = '<form method="POST" action="'.dol_escape_htmltag($_SERVER['PHP_SELF']).'" class="inline-block"><input type="hidden" name="token" value="'.newToken().'"><input type="hidden" name="action" value="'.$act.'"><input type="hidden" name="id" value="'.$id.'">';
 	foreach ($hidden as $k => $v) {

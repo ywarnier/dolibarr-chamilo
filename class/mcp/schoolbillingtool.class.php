@@ -17,7 +17,7 @@
 
 /**
  * \file    class/mcp/schoolbillingtool.class.php
- * \ingroup school
+ * \ingroup chamilo
  * \brief   MCP tools for billing: what can be invoiced, and draft invoices to the paying parents.
  */
 

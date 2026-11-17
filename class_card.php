@@ -18,7 +18,7 @@ declare(strict_types=1);
 
 /**
  * \file    class_card.php
- * \ingroup school
+ * \ingroup chamilo
  * \brief   A class: its details, members, sessions, and the announcement to its parents.
  */
 
@@ -40,9 +40,9 @@ $entity = (int) $conf->entity;
 $id = GETPOSTINT('id');
 $action = GETPOST('action', 'aZ09');
 $classes = new SchoolClass($db);
-$listUrl = dol_buildpath('/school/class_list.php', 1).'?mainmenu=school&leftmenu=schoolclasses';
+$listUrl = dol_buildpath('/chamilo/class_list.php', 1).'?mainmenu=chamilo&leftmenu=schoolclasses';
 $cardUrl = static function (int $classId): string {
-	return dol_buildpath('/school/class_card.php', 1).'?id='.$classId.'&mainmenu=school&leftmenu=schoolclasses';
+	return dol_buildpath('/chamilo/class_card.php', 1).'?id='.$classId.'&mainmenu=chamilo&leftmenu=schoolclasses';
 };
 $say = static function (string $error) use ($langs): string {
 	return strpos($error, 'School') === 0 ? $langs->trans($error) : $error;
@@ -118,7 +118,7 @@ if (in_array($action, array('add', 'save', 'addstudent', 'removestudent', 'addse
 	}
 }
 
-$canWrite = $user->hasRight('school', 'class');
+$canWrite = $user->hasRight('chamilo', 'class');
 $formOpen = static function (string $act, array $hidden = array()) use ($id): string {
 	$html = '<form method="POST" action="'.dol_escape_htmltag($_SERVER['PHP_SELF']).'" class="inline-block"><input type="hidden" name="token" value="'.newToken().'"><input type="hidden" name="action" value="'.$act.'"><input type="hidden" name="id" value="'.$id.'">';
 	foreach ($hidden as $k => $v) {
@@ -198,7 +198,7 @@ while ($mq && ($m = $db->fetch_object($mq))) {
 	if ($current) {
 		$currentIds[(int) $m->sid] = true;
 	}
-	print '<tr class="oddeven'.($current ? '' : ' opacitymedium').'"><td><a href="'.dol_buildpath('/school/student_card.php', 1).'?id='.((int) $m->sid).'&mainmenu=school&leftmenu=schoolstudents">'.dol_escape_htmltag($m->ref.' '.$m->firstname.' '.$m->lastname).'</a></td>';
+	print '<tr class="oddeven'.($current ? '' : ' opacitymedium').'"><td><a href="'.dol_buildpath('/chamilo/student_card.php', 1).'?id='.((int) $m->sid).'&mainmenu=chamilo&leftmenu=schoolstudents">'.dol_escape_htmltag($m->ref.' '.$m->firstname.' '.$m->lastname).'</a></td>';
 	print '<td>'.($m->date_start ? dol_print_date($db->jdate($m->date_start), 'day') : '').'</td><td>'.($m->date_end ? dol_print_date($db->jdate($m->date_end), 'day') : '').'</td>';
 	print '<td>'.($m->chamilo_user_id ? '#'.((int) $m->chamilo_user_id) : '<span class="opacitymedium">'.$langs->trans('SchoolNoAccountYet').'</span>').'</td><td class="right">';
 	if ($canWrite && $current) {
@@ -264,8 +264,8 @@ while ($aq && ($o = $db->fetch_object($aq))) {
 	print '<tr class="oddeven"><td>'.dol_escape_htmltag($o->label).($o->product_label ? ' <span class="opacitymedium">('.dol_escape_htmltag($o->product_label).')</span>' : '').'</td><td>'.($o->date_activity ? dol_print_date($db->jdate($o->date_activity), 'day') : '').'</td>';
 	print '<td class="right">'.((float) $o->unit_price > 0 ? price((float) $o->unit_price, 0, $langs, 1, -1, -1, $conf->currency) : '<span class="opacitymedium">'.$langs->trans('SchoolProductPrice').'</span>').'</td>';
 	print '<td>'.((int) $o->status === 1 ? $langs->trans('SchoolInvoiced') : $langs->trans('SchoolToInvoice')).'</td><td class="right nowraponall">';
-	if ($user->hasRight('school', 'invoice')) {
-		print '<a class="button smallpaddingimp" href="'.dol_buildpath('/school/billing.php', 1).'?activity='.((int) $o->rowid).'&mainmenu=school&leftmenu=schoolbilling">'.$langs->trans('SchoolInvoice').'</a> ';
+	if ($user->hasRight('chamilo', 'invoice')) {
+		print '<a class="button smallpaddingimp" href="'.dol_buildpath('/chamilo/billing.php', 1).'?activity='.((int) $o->rowid).'&mainmenu=chamilo&leftmenu=schoolbilling">'.$langs->trans('SchoolInvoice').'</a> ';
 	}
 	if ($canWrite && (int) $o->status !== 1) {
 		print $formOpen('deleteactivity', array('activityid' => (int) $o->rowid)).'<input type="submit" class="button smallpaddingimp" value="'.dol_escape_htmltag($langs->trans('Delete')).'"></form>';

@@ -18,7 +18,7 @@ declare(strict_types=1);
 
 /**
  * \file    class/schoolroom.class.php
- * \ingroup school
+ * \ingroup chamilo
  * \brief   Rooms of the school: resources of Dolibarr's Resources module that are also rooms in Chamilo.
  */
 

@@ -18,7 +18,7 @@ declare(strict_types=1);
 
 /**
  * \file    lib/school.lib.php
- * \ingroup school
+ * \ingroup chamilo
  * \brief   Helpers that need Dolibarr: pages, rights, settings, Chamilo client.
  */
 
@@ -31,7 +31,7 @@ function schoolLoadLangs(): void
 {
 	global $langs;
 	// The module's own file, and the core files that hold the few words the pages reuse (third party, contact, invoice, create).
-	$langs->loadLangs(array('school@school', 'companies', 'bills', 'products'));
+	$langs->loadLangs(array('chamilo@chamilo', 'companies', 'bills', 'products'));
 }
 
 /**
@@ -40,7 +40,7 @@ function schoolLoadLangs(): void
 function schoolStartPage(): void
 {
 	schoolLoadLangs();
-	if (!isModEnabled('school')) {
+	if (!isModEnabled('chamilo')) {
 		accessforbidden();
 	}
 	schoolRequireRight('read');
@@ -54,7 +54,7 @@ function schoolStartPage(): void
 function schoolRequireRight(string $perm): void
 {
 	global $user;
-	if (!$user->hasRight('school', $perm)) {
+	if (!$user->hasRight('chamilo', $perm)) {
 		accessforbidden();
 	}
 }
@@ -116,14 +116,14 @@ function schoolRunPeopleImport(string $kind): void
 	global $db, $user, $langs;
 	schoolRequireRight('sync');
 	$needs = array(
-		'students' => array('school', 'write'),
+		'students' => array('chamilo', 'write'),
 		'teachers' => array('user', 'user', 'creer'),
 		'parents' => array('societe', 'creer'),
 	);
 	if (!isset($needs[$kind])) {
 		accessforbidden();
 	}
-	if ($kind === 'students' ? !$user->hasRight('school', 'write') : ($kind === 'teachers' ? !$user->hasRight('user', 'user', 'creer') : (!$user->hasRight('societe', 'creer') || !$user->hasRight('societe', 'contact', 'creer')))) {
+	if ($kind === 'students' ? !$user->hasRight('chamilo', 'write') : ($kind === 'teachers' ? !$user->hasRight('user', 'user', 'creer') : (!$user->hasRight('societe', 'creer') || !$user->hasRight('societe', 'contact', 'creer')))) {
 		accessforbidden();
 	}
 	$client = schoolGetClient();
@@ -150,7 +150,7 @@ function schoolRunPeopleImport(string $kind): void
 function schoolPeopleImportButton(string $self): string
 {
 	global $langs, $user;
-	if (!$user->hasRight('school', 'sync')) {
+	if (!$user->hasRight('chamilo', 'sync')) {
 		return '';
 	}
 	return '<form method="POST" action="'.dol_escape_htmltag($self).'" class="inline-block"><input type="hidden" name="token" value="'.newToken().'"><input type="hidden" name="action" value="importchamilo">'

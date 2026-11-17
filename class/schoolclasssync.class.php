@@ -18,7 +18,7 @@ declare(strict_types=1);
 
 /**
  * \file    class/schoolclasssync.class.php
- * \ingroup school
+ * \ingroup chamilo
  * \brief   Classes: what is sent to Chamilo.
  */
 

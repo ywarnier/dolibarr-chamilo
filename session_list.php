@@ -18,7 +18,7 @@ declare(strict_types=1);
 
 /**
  * \file    session_list.php
- * \ingroup school
+ * \ingroup chamilo
  * \brief   Sessions (Chamilo sessions as service products) with their dates and courses.
  */
 
@@ -39,21 +39,21 @@ if (GETPOST('action', 'aZ09') === 'syncnow') {
 	$cron = new SchoolCron($db);
 	$cron->runSync();
 	setEventMessages($cron->output, null);
-	header('Location: '.$_SERVER['PHP_SELF'].'?mainmenu=school&leftmenu=schoolsessions');
+	header('Location: '.$_SERVER['PHP_SELF'].'?mainmenu=chamilo&leftmenu=schoolsessions');
 	exit;
 }
 
 llxHeader('', $langs->trans('SchoolSessions'));
 print load_fiche_titre($langs->trans('SchoolSessions'), '', 'fa-calendar');
-if ($user->hasRight('school', 'write')) {
-	print '<a class="butAction" href="'.dol_buildpath('/school/session_card.php', 1).'?mainmenu=school&leftmenu=schoolsessions">'.$langs->trans('SchoolNewSession').'</a> ';
+if ($user->hasRight('chamilo', 'write')) {
+	print '<a class="butAction" href="'.dol_buildpath('/chamilo/session_card.php', 1).'?mainmenu=chamilo&leftmenu=schoolsessions">'.$langs->trans('SchoolNewSession').'</a> ';
 }
-if ($user->hasRight('school', 'sync')) {
+if ($user->hasRight('chamilo', 'sync')) {
 	print '<form method="POST" action="'.dol_escape_htmltag($_SERVER['PHP_SELF']).'" class="inline-block"><input type="hidden" name="token" value="'.newToken().'"><input type="hidden" name="action" value="syncnow">';
 	print '<input type="submit" class="button" value="'.dol_escape_htmltag($langs->trans('SchoolSyncNow')).'"></form> ';
 }
 print '<br><br>';
-print '<div class="opacitymedium">'.$langs->trans('SchoolSessionsImportHint').' <a href="'.dol_buildpath('/school/course_list.php', 1).'">'.$langs->trans('SchoolCourses').'</a></div><br>';
+print '<div class="opacitymedium">'.$langs->trans('SchoolSessionsImportHint').' <a href="'.dol_buildpath('/chamilo/course_list.php', 1).'">'.$langs->trans('SchoolCourses').'</a></div><br>';
 
 $sql = "SELECT s.rowid, s.chamilo_id, s.display_start, s.display_end, s.access_start, s.access_end, s.sync_status, s.last_error, p.rowid AS pid, p.ref, p.label,"
 	." (SELECT COUNT(*) FROM ".MAIN_DB_PREFIX."chamilo_session_course AS sc WHERE sc.fk_session = s.rowid) AS nbcourses"
@@ -84,9 +84,9 @@ while ($resql && ($o = $db->fetch_object($resql))) {
 	print '<td>'.$range($db, $o->display_start, $o->display_end).'</td><td>'.$range($db, $o->access_start, $o->access_end).'</td>';
 	print '<td class="right">'.((int) $o->nbcourses).'</td>';
 	print '<td>'.implode(', ', array_keys($coaches[(int) $o->rowid] ?? array()));
-	if ($user->hasRight('school', 'teacher') && $o->chamilo_id && (int) $o->nbcourses > 0) {
-		print ' <a href="'.dol_buildpath('/school/assign_teachers.php', 1).'?type=session&id='.((int) $o->rowid).'&mainmenu=school">'.img_picto($langs->trans('SchoolAssign'), 'edit').'</a>';
-		print ' <a href="'.dol_buildpath('/school/schedule.php', 1).'?session='.((int) $o->rowid).'&mainmenu=school&leftmenu=schoolschedule">'.img_picto($langs->trans('SchoolSchedule'), 'calendar').'</a>';
+	if ($user->hasRight('chamilo', 'teacher') && $o->chamilo_id && (int) $o->nbcourses > 0) {
+		print ' <a href="'.dol_buildpath('/chamilo/assign_teachers.php', 1).'?type=session&id='.((int) $o->rowid).'&mainmenu=chamilo">'.img_picto($langs->trans('SchoolAssign'), 'edit').'</a>';
+		print ' <a href="'.dol_buildpath('/chamilo/schedule.php', 1).'?session='.((int) $o->rowid).'&mainmenu=chamilo&leftmenu=schoolschedule">'.img_picto($langs->trans('SchoolSchedule'), 'calendar').'</a>';
 	}
 	print '</td><td>'.($o->chamilo_id ? '#'.((int) $o->chamilo_id) : '').'</td>';
 	$st = (int) $o->sync_status;

@@ -18,7 +18,7 @@ declare(strict_types=1);
 
 /**
  * \file    admin/setup.php
- * \ingroup school
+ * \ingroup chamilo
  * \brief   Chamilo connection settings.
  */
 
@@ -35,7 +35,7 @@ require_once DOL_DOCUMENT_ROOT.'/core/lib/admin.lib.php';
 require_once __DIR__.'/../class/chamilosetup.class.php';
 require_once __DIR__.'/../class/schoolcatalog.class.php';
 schoolLoadLangs();
-if (!isModEnabled('school')) {
+if (!isModEnabled('chamilo')) {
 	accessforbidden();
 }
 schoolRequireRight('setup');

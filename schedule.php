@@ -18,7 +18,7 @@ declare(strict_types=1);
 
 /**
  * \file    schedule.php
- * \ingroup school
+ * \ingroup chamilo
  * \brief   The dates of a session or of a course, with their rooms; without a parameter, the dates to come.
  */
 
@@ -41,9 +41,9 @@ $sessionId = GETPOSTINT('session');
 $courseId = GETPOSTINT('course');
 $action = GETPOST('action', 'aZ09');
 $schedule = new SchoolSchedule($db);
-$canWrite = $user->hasRight('school', 'write');
-$base = dol_buildpath('/school/schedule.php', 1);
-$self = $base.'?'.($sessionId > 0 ? 'session='.$sessionId : ($courseId > 0 ? 'course='.$courseId : '')).'&mainmenu=school&leftmenu=schoolschedule';
+$canWrite = $user->hasRight('chamilo', 'write');
+$base = dol_buildpath('/chamilo/schedule.php', 1);
+$self = $base.'?'.($sessionId > 0 ? 'session='.$sessionId : ($courseId > 0 ? 'course='.$courseId : '')).'&mainmenu=chamilo&leftmenu=schoolschedule';
 $say = static function (string $error) use ($langs): string {
 	return strpos($error, 'School') === 0 ? $langs->trans($error) : $error;
 };
@@ -149,7 +149,7 @@ if ($action === 'syncnow') {
 llxHeader('', $langs->trans('SchoolSchedule'));
 print load_fiche_titre($langs->trans('SchoolSchedule').($focused ? ' : '.dol_escape_htmltag($title) : ''), '', 'fa-calendar-alt');
 print '<div class="opacitymedium">'.$langs->trans($focused ? 'SchoolScheduleHelp' : 'SchoolUpcomingHelp').'</div><br>';
-if ($user->hasRight('school', 'sync')) {
+if ($user->hasRight('chamilo', 'sync')) {
 	print '<form method="POST" action="'.dol_escape_htmltag($self).'" class="inline-block"><input type="hidden" name="token" value="'.newToken().'"><input type="hidden" name="action" value="syncnow"><input type="submit" class="button" value="'.dol_escape_htmltag($langs->trans('SchoolSyncNow')).'"></form><br><br>';
 }
 
@@ -172,7 +172,7 @@ $sql = "SELECT o.rowid, o.fk_session, o.fk_course, o.fk_room, o.date_start, o.da
 $resql = $db->query($sql);
 
 if (!$focused) {
-	print '<form method="GET" action="'.dol_escape_htmltag($base).'" class="inline-block"><input type="hidden" name="mainmenu" value="school"><input type="hidden" name="leftmenu" value="schoolschedule">'.$langs->trans('SchoolRoom').' ';
+	print '<form method="GET" action="'.dol_escape_htmltag($base).'" class="inline-block"><input type="hidden" name="mainmenu" value="chamilo"><input type="hidden" name="leftmenu" value="schoolschedule">'.$langs->trans('SchoolRoom').' ';
 	$sel = GETPOSTINT('room');
 	print '<select name="room"><option value="0">&nbsp;</option>';
 	foreach ($roomOptions as $rid => $ref) {

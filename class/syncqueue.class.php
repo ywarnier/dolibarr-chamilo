@@ -18,7 +18,7 @@ declare(strict_types=1);
 
 /**
  * \file    class/syncqueue.class.php
- * \ingroup school
+ * \ingroup chamilo
  * \brief   Outgoing sync jobs with retry and backoff.
  */
 

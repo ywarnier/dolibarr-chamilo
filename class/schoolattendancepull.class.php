@@ -17,7 +17,7 @@
 
 /**
  * \file    class/schoolattendancepull.class.php
- * \ingroup school
+ * \ingroup chamilo
  * \brief   Reads back from Chamilo who was present at the dates of the schedule.
  */
 

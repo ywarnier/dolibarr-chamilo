@@ -18,7 +18,7 @@ declare(strict_types=1);
 
 /**
  * \file    teacher_list.php
- * \ingroup school
+ * \ingroup chamilo
  * \brief   Dolibarr employees, and which of them are teachers with a Chamilo account.
  */
 
@@ -34,7 +34,7 @@ require_once __DIR__.'/class/schoolcron.class.php';
  */
 
 schoolStartPage();
-$self = $_SERVER['PHP_SELF'].'?mainmenu=school&leftmenu=schoolteachers';
+$self = $_SERVER['PHP_SELF'].'?mainmenu=chamilo&leftmenu=schoolteachers';
 $action = GETPOST('action', 'aZ09');
 
 if ($action === 'enable') {
@@ -78,7 +78,7 @@ print load_fiche_titre($langs->trans('SchoolTeachers'), '', 'fa-chalkboard-teach
 print '<div class="opacitymedium">'.$langs->trans('SchoolTeachersHelp').'</div><br>';
 
 print schoolPeopleImportButton($self);
-if ($user->hasRight('school', 'sync')) {
+if ($user->hasRight('chamilo', 'sync')) {
 	print '<form method="POST" action="'.dol_escape_htmltag($self).'" class="inline-block"><input type="hidden" name="token" value="'.newToken().'"><input type="hidden" name="action" value="syncnow">';
 	print '<input type="submit" class="button" value="'.dol_escape_htmltag($langs->trans('SchoolSyncNow')).'"></form><br><br>';
 }
@@ -92,7 +92,7 @@ $cq = $db->query("SELECT COUNT(*) FROM ".MAIN_DB_PREFIX."user AS u WHERE u.emplo
 if ($cq && ($row = $db->fetch_row($cq))) {
 	$total = (int) $row[0];
 }
-$pgQuery = array('mainmenu' => 'school', 'leftmenu' => 'schoolteachers');
+$pgQuery = array('mainmenu' => 'chamilo', 'leftmenu' => 'schoolteachers');
 $sql .= " ORDER BY u.lastname, u.firstname".$db->plimit($pg['limit'], min($pg['offset'], max(0, (int) (ceil($total / $pg['limit']) - 1) * $pg['limit'])));
 $resql = $db->query($sql);
 
@@ -122,7 +122,7 @@ while ($resql && ($o = $db->fetch_object($resql))) {
 		print $langs->trans('SchoolStatusPending');
 	}
 	print '</td><td class="right nowraponall">';
-	if ($user->hasRight('school', 'teacher')) {
+	if ($user->hasRight('chamilo', 'teacher')) {
 		if (!$o->tid) {
 			if (trim((string) $o->email) === '') {
 				print '<span class="opacitymedium">'.$langs->trans('SchoolErrNoEmail').'</span>';

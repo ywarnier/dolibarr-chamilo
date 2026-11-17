@@ -18,7 +18,7 @@ declare(strict_types=1);
 
 /**
  * \file    reconcile.php
- * \ingroup school
+ * \ingroup chamilo
  * \brief   Reconciliation report: where Dolibarr and Chamilo disagree, and the jobs that would put it right.
  */
 
@@ -35,7 +35,7 @@ require_once __DIR__.'/class/schoolreconcile.class.php';
 schoolStartPage();
 schoolRequireRight('sync');
 
-$self = dol_buildpath('/school/reconcile.php', 1).'?mainmenu=school&leftmenu=schoolreconcile';
+$self = dol_buildpath('/chamilo/reconcile.php', 1).'?mainmenu=chamilo&leftmenu=schoolreconcile';
 $action = GETPOST('action', 'aZ09');
 $areas = array_values(array_intersect(SchoolReconcile::areas(), array_map('strval', (array) GETPOST('areas', 'array'))));
 $client = schoolGetClient();
@@ -45,7 +45,7 @@ $report = null;
 if ($action === 'fix') {
 	$queued = SchoolReconcile::queueFixes($db, array_map('strval', (array) GETPOST('fixes', 'array')))['queued'];
 	setEventMessages($langs->trans('SchoolReconcileQueued', $queued), null, $queued > 0 ? 'mesgs' : 'warnings');
-	header('Location: '.dol_buildpath('/school/sync_log.php', 1).'?mainmenu=school&leftmenu=schoolsynclog');
+	header('Location: '.dol_buildpath('/chamilo/sync_log.php', 1).'?mainmenu=chamilo&leftmenu=schoolsynclog');
 	exit;
 }
 

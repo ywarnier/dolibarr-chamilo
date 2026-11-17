@@ -18,7 +18,7 @@ declare(strict_types=1);
 
 /**
  * \file    branch_list.php
- * \ingroup school
+ * \ingroup chamilo
  * \brief   Branches (sites of the school): the parent of the rooms, mirrored as branches in Chamilo.
  */
 
@@ -37,10 +37,10 @@ schoolStartPage();
 
 $P = MAIN_DB_PREFIX;
 $entity = (int) $conf->entity;
-$self = $_SERVER['PHP_SELF'].'?mainmenu=school&leftmenu=schoolbranches';
+$self = $_SERVER['PHP_SELF'].'?mainmenu=chamilo&leftmenu=schoolbranches';
 $action = GETPOST('action', 'aZ09');
 $branches = new SchoolBranch($db);
-$canWrite = $user->hasRight('school', 'write');
+$canWrite = $user->hasRight('chamilo', 'write');
 $say = static function (string $error) use ($langs): string {
 	return (strpos($error, 'School') === 0 || $error === 'ErrorBadEMail') ? $langs->trans($error) : $error;
 };
@@ -83,7 +83,7 @@ print '<div class="opacitymedium">'.$langs->trans('SchoolBranchesHelp').'</div><
 $post = static function (string $act, string $label, string $class = 'button') use ($self): string {
 	return '<form method="POST" action="'.dol_escape_htmltag($self).'" class="inline-block"><input type="hidden" name="token" value="'.newToken().'"><input type="hidden" name="action" value="'.$act.'"><input type="submit" class="'.$class.'" value="'.dol_escape_htmltag($label).'"></form> ';
 };
-if ($user->hasRight('school', 'sync')) {
+if ($user->hasRight('chamilo', 'sync')) {
 	print $post('import', $langs->trans('SchoolImportFromChamilo')).$post('syncnow', $langs->trans('SchoolSyncNow'));
 	print '<br><br>';
 }
@@ -103,7 +103,7 @@ while ($resql && ($o = $db->fetch_object($resql))) {
 	} else {
 		print '<td>'.dol_escape_htmltag($o->label).'</td><td>'.dol_escape_htmltag((string) $o->description).'</td><td>'.dol_escape_htmltag((string) $o->admin_name).'</td><td>'.dol_escape_htmltag((string) $o->admin_email).'</td><td>'.dol_escape_htmltag((string) $o->admin_phone).'</td>';
 	}
-	print '<td class="right"><a href="'.dol_buildpath('/school/room_list.php', 1).'?mainmenu=school&leftmenu=schoolrooms&branch='.((int) $o->rowid).'">'.((int) $o->nbrooms).'</a></td><td>';
+	print '<td class="right"><a href="'.dol_buildpath('/chamilo/room_list.php', 1).'?mainmenu=chamilo&leftmenu=schoolrooms&branch='.((int) $o->rowid).'">'.((int) $o->nbrooms).'</a></td><td>';
 	if ((int) $o->sync_status === 1) {
 		print $langs->trans('SchoolStatusSynced').($o->chamilo_branch_id ? ' <span class="opacitymedium">#'.((int) $o->chamilo_branch_id).'</span>' : '');
 	} elseif ((int) $o->sync_status === 2) {

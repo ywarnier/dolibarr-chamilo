@@ -18,7 +18,7 @@ declare(strict_types=1);
 
 /**
  * \file    assign_teachers.php
- * \ingroup school
+ * \ingroup chamilo
  * \brief   Choose the teachers of a course, or the coaches of the courses of a session.
  */
 
@@ -43,7 +43,7 @@ $id = GETPOSTINT('id');
 // The things to give teachers to: one course, or every course of one session.
 $targets = array();
 $title = '';
-$backUrl = dol_buildpath($kind === 'session' ? '/school/session_list.php' : '/school/course_list.php', 1).'?mainmenu=school';
+$backUrl = dol_buildpath($kind === 'session' ? '/chamilo/session_list.php' : '/chamilo/course_list.php', 1).'?mainmenu=chamilo';
 if ($kind === 'course') {
 	$resql = $db->query("SELECT c.rowid, p.label FROM {$P}chamilo_course AS c INNER JOIN {$P}product AS p ON p.rowid = c.fk_product WHERE c.entity = {$entity} AND c.rowid = ".$id);
 	if ($resql && ($o = $db->fetch_object($resql))) {
@@ -102,7 +102,7 @@ print load_fiche_titre($langs->trans($kind === 'course' ? 'SchoolCourseTeachers'
 print '<div class="opacitymedium">'.$langs->trans($kind === 'course' ? 'SchoolCourseTeachersHelp' : 'SchoolSessionCoachesHelp').'</div><br>';
 
 if (!$teachers) {
-	print '<div class="warning">'.$langs->trans('SchoolNoTeacherYet').' <a href="'.dol_buildpath('/school/teacher_list.php', 1).'?mainmenu=school&leftmenu=schoolteachers">'.$langs->trans('SchoolTeachers').'</a></div>';
+	print '<div class="warning">'.$langs->trans('SchoolNoTeacherYet').' <a href="'.dol_buildpath('/chamilo/teacher_list.php', 1).'?mainmenu=chamilo&leftmenu=schoolteachers">'.$langs->trans('SchoolTeachers').'</a></div>';
 } elseif (!$targets) {
 	print '<div class="warning">'.$langs->trans('SchoolSessionHasNoCourse').'</div>';
 } else {

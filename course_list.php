@@ -18,7 +18,7 @@ declare(strict_types=1);
 
 /**
  * \file    course_list.php
- * \ingroup school
+ * \ingroup chamilo
  * \brief   Courses (Chamilo courses as service products) and import from Chamilo.
  */
 
@@ -54,7 +54,7 @@ if (GETPOST('action', 'aZ09') === 'import') {
 llxHeader('', $langs->trans('SchoolCourses'));
 print load_fiche_titre($langs->trans('SchoolCourses'), '', 'fa-book');
 
-if ($user->hasRight('school', 'sync')) {
+if ($user->hasRight('chamilo', 'sync')) {
 	print '<form method="POST" action="'.dol_escape_htmltag($_SERVER['PHP_SELF']).'" class="inline-block">';
 	print '<input type="hidden" name="token" value="'.newToken().'"><input type="hidden" name="action" value="import">';
 	print '<input type="submit" class="button" value="'.dol_escape_htmltag($langs->trans('SchoolImportFromChamilo')).'">';
@@ -82,9 +82,9 @@ while ($resql && ($o = $db->fetch_object($resql))) {
 	print '<tr class="oddeven"><td><a href="'.$url.'">'.img_picto('', 'service', 'class="pictofixedwidth"').dol_escape_htmltag($o->ref).'</a></td>';
 	print '<td>'.dol_escape_htmltag($o->label).'</td><td>'.dol_escape_htmltag((string) $o->language).'</td>';
 	print '<td>'.implode(', ', $teachers[(int) $o->rowid] ?? array());
-	if ($user->hasRight('school', 'teacher') && $o->chamilo_id) {
-		print ' <a href="'.dol_buildpath('/school/assign_teachers.php', 1).'?type=course&id='.((int) $o->rowid).'&mainmenu=school">'.img_picto($langs->trans('SchoolAssign'), 'edit').'</a>';
-		print ' <a href="'.dol_buildpath('/school/schedule.php', 1).'?course='.((int) $o->rowid).'&mainmenu=school&leftmenu=schoolschedule">'.img_picto($langs->trans('SchoolSchedule'), 'calendar').'</a>';
+	if ($user->hasRight('chamilo', 'teacher') && $o->chamilo_id) {
+		print ' <a href="'.dol_buildpath('/chamilo/assign_teachers.php', 1).'?type=course&id='.((int) $o->rowid).'&mainmenu=chamilo">'.img_picto($langs->trans('SchoolAssign'), 'edit').'</a>';
+		print ' <a href="'.dol_buildpath('/chamilo/schedule.php', 1).'?course='.((int) $o->rowid).'&mainmenu=chamilo&leftmenu=schoolschedule">'.img_picto($langs->trans('SchoolSchedule'), 'calendar').'</a>';
 	}
 	print '</td>';
 	print '<td>'.($o->chamilo_id ? '#'.((int) $o->chamilo_id).' '.dol_escape_htmltag($o->code) : '').'</td>';

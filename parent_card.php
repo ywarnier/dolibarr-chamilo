@@ -18,7 +18,7 @@ declare(strict_types=1);
 
 /**
  * \file    parent_card.php
- * \ingroup school
+ * \ingroup chamilo
  * \brief   Create a parent (a contact of a third party) and choose its children; the Chamilo account follows at the sync.
  */
 
@@ -42,9 +42,9 @@ if (!$user->hasRight('societe', 'creer') || !$user->hasRight('societe', 'contact
 $P = MAIN_DB_PREFIX;
 $entity = (int) $conf->entity;
 $studentId = GETPOSTINT('studentid');
-$listUrl = dol_buildpath('/school/parent_list.php', 1).'?mainmenu=school&leftmenu=schoolparents';
+$listUrl = dol_buildpath('/chamilo/parent_list.php', 1).'?mainmenu=chamilo&leftmenu=schoolparents';
 $studentUrl = static function (int $id): string {
-	return dol_buildpath('/school/student_card.php', 1).'?id='.$id.'&mainmenu=school&leftmenu=schoolstudents';
+	return dol_buildpath('/chamilo/student_card.php', 1).'?id='.$id.'&mainmenu=chamilo&leftmenu=schoolstudents';
 };
 $backUrl = $studentId > 0 ? $studentUrl($studentId) : $listUrl;
 

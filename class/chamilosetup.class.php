@@ -18,7 +18,7 @@ declare(strict_types=1);
 
 /**
  * \file    class/chamilosetup.class.php
- * \ingroup school
+ * \ingroup chamilo
  * \brief   Extra fields the module needs in Chamilo, and reading/writing their values.
  */
 

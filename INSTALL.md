@@ -22,13 +22,13 @@ The module is a flat directory: the repository root is the module root. Dolibarr
    $dolibarr_main_document_root_alt = '/path/to/dolibarr/htdocs/custom';
    ```
 
-2. Put the module in `htdocs/custom/school`. A symbolic link is the easiest way to keep the repository elsewhere:
+2. Put the module in `htdocs/custom/chamilo`. A symbolic link is the easiest way to keep the repository elsewhere:
 
    ```bash
-   ln -s /path/to/dolibarr-chamilo /path/to/dolibarr/htdocs/custom/school
+   ln -s /path/to/dolibarr-chamilo /path/to/dolibarr/htdocs/custom/chamilo
    ```
 
-   The directory must be called `school`: Dolibarr derives the paths of the module from that name.
+   The directory must be called `chamilo`: Dolibarr derives the paths of the module from that name.
 
 The web server must be able to read the module directory through the link.
 

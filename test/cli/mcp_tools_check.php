@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 /**
  * \file    test/cli/mcp_tools_check.php
- * \ingroup school
+ * \ingroup chamilo
  * \brief   The School tools are registered by the MCP handler of the core it runs against, and every one is consistent:
  *          declared rights, a handler method, a write verb exactly for the tools that write. Run it against every core the
  *          module supports (24.0.0 and later). Nothing is written: the tools that would call Chamilo or change data are

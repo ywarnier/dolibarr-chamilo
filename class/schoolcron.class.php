@@ -18,7 +18,7 @@ declare(strict_types=1);
 
 /**
  * \file    class/schoolcron.class.php
- * \ingroup school
+ * \ingroup chamilo
  * \brief   Scheduled job that drains the Chamilo sync queue.
  */
 

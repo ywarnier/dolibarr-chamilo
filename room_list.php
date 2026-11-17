@@ -18,7 +18,7 @@ declare(strict_types=1);
 
 /**
  * \file    room_list.php
- * \ingroup school
+ * \ingroup chamilo
  * \brief   Rooms of the school: resources of the Resources module that are also rooms in Chamilo.
  */
 
@@ -40,10 +40,10 @@ if (!isModEnabled('resource')) {
 
 $P = MAIN_DB_PREFIX;
 $entity = (int) $conf->entity;
-$self = $_SERVER['PHP_SELF'].'?mainmenu=school&leftmenu=schoolrooms';
+$self = $_SERVER['PHP_SELF'].'?mainmenu=chamilo&leftmenu=schoolrooms';
 $action = GETPOST('action', 'aZ09');
 $rooms = new SchoolRoom($db);
-$canWrite = $user->hasRight('school', 'write');
+$canWrite = $user->hasRight('chamilo', 'write');
 $say = static function (string $error) use ($langs): string {
 	return strpos($error, 'School') === 0 ? $langs->trans($error) : $error;
 };
@@ -99,7 +99,7 @@ llxHeader('', $langs->trans('SchoolRooms'));
 print load_fiche_titre($langs->trans('SchoolRooms'), '', 'fa-door-open');
 print '<div class="opacitymedium">'.$langs->trans('SchoolRoomsHelp').'</div><br>';
 
-if ($user->hasRight('school', 'sync')) {
+if ($user->hasRight('chamilo', 'sync')) {
 	print '<form method="POST" action="'.dol_escape_htmltag($self).'" class="inline-block"><input type="hidden" name="token" value="'.newToken().'"><input type="hidden" name="action" value="import"><input type="submit" class="button" value="'.dol_escape_htmltag($langs->trans('SchoolImportRooms')).'"></form> ';
 	print '<form method="POST" action="'.dol_escape_htmltag($self).'" class="inline-block"><input type="hidden" name="token" value="'.newToken().'"><input type="hidden" name="action" value="syncnow"><input type="submit" class="button" value="'.dol_escape_htmltag($langs->trans('SchoolSyncNow')).'"></form> ';
 }

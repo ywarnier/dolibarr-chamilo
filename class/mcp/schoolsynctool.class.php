@@ -17,7 +17,7 @@
 
 /**
  * \file    class/mcp/schoolsynctool.class.php
- * \ingroup school
+ * \ingroup chamilo
  * \brief   MCP tools for the synchronization with Chamilo: the queue, the log and the reconciliation report.
  */
 

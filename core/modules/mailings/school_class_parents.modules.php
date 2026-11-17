@@ -18,7 +18,7 @@ declare(strict_types=1);
 
 /**
  * \file    core/modules/mailings/school_class_parents.modules.php
- * \ingroup school
+ * \ingroup chamilo
  * \brief   Emailing recipients: the parents of the students of a class.
  */
 
@@ -36,8 +36,8 @@ class mailing_school_class_parents extends MailingTargets
 	public $name = 'SchoolParentsOfClass';
 	public $desc = 'SchoolParentsOfClassDesc';
 	public $require_admin = 0;
-	public $require_module = array('school');
-	public $enabled = 'isModEnabled("school")';
+	public $require_module = array('chamilo');
+	public $enabled = 'isModEnabled("chamilo")';
 	public $picto = 'fa-graduation-cap';
 
 	/**
@@ -46,7 +46,7 @@ class mailing_school_class_parents extends MailingTargets
 	public function __construct($db)
 	{
 		global $langs;
-		$langs->load('school@school');
+		$langs->load('chamilo@chamilo');
 		$this->db = $db;
 	}
 

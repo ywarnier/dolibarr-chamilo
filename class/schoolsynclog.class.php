@@ -17,7 +17,7 @@
 
 /**
  * \file    class/schoolsynclog.class.php
- * \ingroup school
+ * \ingroup chamilo
  * \brief   Reads the synchronization queue for the log screen: the jobs, and what each of them is about.
  */
 
@@ -103,7 +103,7 @@ class SchoolSyncLog
 	{
 		$P = MAIN_DB_PREFIX;
 		$base = static function (string $page, string $query = '') {
-			return dol_buildpath('/school/'.$page, 1).$query;
+			return dol_buildpath('/chamilo/'.$page, 1).$query;
 		};
 		$one = function (string $sql): ?object {
 			$r = $this->db->query($sql);

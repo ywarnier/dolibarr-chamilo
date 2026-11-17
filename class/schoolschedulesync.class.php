@@ -18,7 +18,7 @@ declare(strict_types=1);
 
 /**
  * \file    class/schoolschedulesync.class.php
- * \ingroup school
+ * \ingroup chamilo
  * \brief   The dates of courses and sessions: what is sent to Chamilo as the dates of the attendance of a course.
  */
 

@@ -4,7 +4,7 @@ Manage a school in [Dolibarr](https://www.dolibarr.org) and keep [Chamilo](https
 
 Courses and sessions are Dolibarr service products (with their language, dates and price), students belong to parents who are Dolibarr customers, teachers are Dolibarr employees, and the actions taken in Dolibarr are sent to Chamilo through its REST API.
 
-- Module number: `104802`, technical name `school`, version `0.1.0`
+- Module number: `104802`, technical name `chamilo` (directory `htdocs/custom/chamilo`), version `0.1.0`
 - Requires Dolibarr 24.0 or later, PHP 8.1 or later, MySQL or MariaDB
 - License: GPL v3 (see `LICENSE`)
 
@@ -46,7 +46,7 @@ Every object that exists on both sides is linked by an id on each side: the Cham
 - [INSTALL.md](INSTALL.md): requirements and installation.
 - [doc/ADMIN_GUIDE.md](doc/ADMIN_GUIDE.md): configuration, rights by screen, the sync queue, MCP set-up, troubleshooting.
 - [doc/USER_GUIDE.md](doc/USER_GUIDE.md): day-to-day use for school staff, every option with its effect in Dolibarr and in Chamilo, and how to use the module through an AI assistant.
-- Languages: `langs/en_US` (the source) and `langs/fr_FR` are written by hand. The other locales are machine translations of en_US that no native speaker has reviewed (`langs/<locale>/school.lang`); a locale without a directory falls back to its main language (`de_AT` to `de_DE`). `php test/cli/lang_check.php` checks every file against en_US.
+- Languages: `langs/en_US` (the source) and `langs/fr_FR` are written by hand. The other locales are machine translations of en_US that no native speaker has reviewed (`langs/<locale>/chamilo.lang`); a locale without a directory falls back to its main language (`de_AT` to `de_DE`). `php test/cli/lang_check.php` checks every file against en_US.
 - [doc/MCP.md](doc/MCP.md): the reference of the 43 MCP tools. Setting the server up is in the administrator guide, using it in the user guide.
 
 ## Chamilo side
@@ -63,9 +63,9 @@ The module relies on Chamilo API features that are in Chamilo's `master` branch:
 ## Layout
 
 ```text
-core/modules/modSchool.class.php   Module descriptor: rights, menus, cron job, init and remove
+core/modules/modChamilo.class.php   Module descriptor: rights, menus, cron job, init and remove
 sql/llx_chamilo.sql                 Schema, created on enable and kept on disable
-class/                             ActionsSchool (hook), mcp/ (the MCP tools), SchoolReconcile, SchoolSyncLog, SchoolAttendancePull, SchoolRoom, SchoolRoomSync, SchoolSchedule, SchoolScheduleSync, SchoolBilling, SchoolClass, SchoolClassSync, ChamiloClient, SyncQueue, SchoolCron, SchoolCatalog, ChamiloSetup, SchoolAccount, SchoolSessionSync, SchoolTeacherSync, SchoolStudent, SchoolStudentSync
+class/                             ActionsChamilo (hook), mcp/ (the MCP tools), SchoolReconcile, SchoolSyncLog, SchoolAttendancePull, SchoolRoom, SchoolRoomSync, SchoolSchedule, SchoolScheduleSync, SchoolBilling, SchoolClass, SchoolClassSync, ChamiloClient, SyncQueue, SchoolCron, SchoolCatalog, ChamiloSetup, SchoolAccount, SchoolSessionSync, SchoolTeacherSync, SchoolStudent, SchoolStudentSync
 lib/                               school_bootstrap.inc.php (loads Dolibarr), school.lib.php, schoollogic.lib.php (pure rules)
 admin/setup.php                    Connection settings and the "Prepare Chamilo" steps
 index.php course_list.php          Pages
@@ -76,7 +76,7 @@ class_list.php class_card.php billing.php
 room_list.php schedule.php sync_log.php reconcile.php
 core/modules/mailings/             Recipient selector of the Emailing module: the parents of a class
 core/triggers/                     Queues the update of a teacher's Chamilo account when the Dolibarr user changes
-langs/{en_US,fr_FR}/school.lang    Translations
+langs/{en_US,fr_FR}/chamilo.lang    Translations
 test/phpunit/                      Tests of the pure rules
 ```
 

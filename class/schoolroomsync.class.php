@@ -18,7 +18,7 @@ declare(strict_types=1);
 
 /**
  * \file    class/schoolroomsync.class.php
- * \ingroup school
+ * \ingroup chamilo
  * \brief   Rooms: what is sent to Chamilo.
  */
 

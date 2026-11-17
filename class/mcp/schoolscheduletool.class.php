@@ -17,7 +17,7 @@
 
 /**
  * \file    class/mcp/schoolscheduletool.class.php
- * \ingroup school
+ * \ingroup chamilo
  * \brief   MCP tools for rooms and the dates of sessions and courses.
  */
 

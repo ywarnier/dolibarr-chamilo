@@ -18,7 +18,7 @@ declare(strict_types=1);
 
 /**
  * \file    lib/schoollogic.lib.php
- * \ingroup school
+ * \ingroup chamilo
  * \brief   Pure rules. This file does not load Dolibarr.
  */
 

@@ -17,7 +17,7 @@
 
 /**
  * \file    class/mcp/schoolstudenttool.class.php
- * \ingroup school
+ * \ingroup chamilo
  * \brief   MCP tools for students, their parents, their enrolments and their attendance.
  */
 

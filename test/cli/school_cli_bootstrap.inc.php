@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 /**
  * \file    test/cli/school_cli_bootstrap.inc.php
- * \ingroup school
+ * \ingroup chamilo
  * \brief   Shared start of the command-line checks: loads Dolibarr without a login, opens a transaction, counts results.
  *
  * Usage: php test/cli/<check>.php /path/to/dolibarr/htdocs

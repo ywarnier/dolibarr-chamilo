@@ -18,7 +18,7 @@ declare(strict_types=1);
 
 /**
  * \file    class/schoolteachersync.class.php
- * \ingroup school
+ * \ingroup chamilo
  * \brief   Teachers: Dolibarr employees with a Chamilo account, and their assignment to courses and sessions.
  */
 

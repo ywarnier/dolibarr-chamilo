@@ -18,7 +18,7 @@ declare(strict_types=1);
 
 /**
  * \file    index.php
- * \ingroup school
+ * \ingroup chamilo
  * \brief   Home: the figures of the school and their evolution, then the sync queue.
  */
 
@@ -39,8 +39,8 @@ print load_fiche_titre($langs->trans('School'), '', 'fa-graduation-cap');
 
 if (schoolGetClient() === null) {
 	$msg = $langs->trans('SchoolNotConfigured');
-	if ($user->hasRight('school', 'setup')) {
-		$msg .= ' <a href="'.dol_buildpath('/school/admin/setup.php', 1).'">'.$langs->trans('SchoolSetup').'</a>';
+	if ($user->hasRight('chamilo', 'setup')) {
+		$msg .= ' <a href="'.dol_buildpath('/chamilo/admin/setup.php', 1).'">'.$langs->trans('SchoolSetup').'</a>';
 	}
 	print '<div class="warning">'.$msg.'</div>';
 }
@@ -55,7 +55,7 @@ $tile = static function (string $labelKey, int $value, string $url = '', string 
 	return '<div class="schooltile"'.($hintKey !== '' ? ' title="'.dol_escape_htmltag($langs->trans($hintKey)).'"' : '').'><div class="schooltile-value">'.$num.'</div><div class="schooltile-label">'.$langs->trans($labelKey).'</div></div>';
 };
 $page = static function (string $file, string $menu) {
-	return dol_buildpath('/school/'.$file, 1).'?mainmenu=school&leftmenu='.$menu;
+	return dol_buildpath('/chamilo/'.$file, 1).'?mainmenu=chamilo&leftmenu='.$menu;
 };
 print '<style>
 .schooltiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:0 0 14px}
@@ -99,7 +99,7 @@ print '<tr class="oddeven"><td>'.$langs->trans('SchoolQueueFailed').'</td><td cl
 print '<tr class="oddeven"><td>'.$langs->trans('SchoolQueueDone').'</td><td class="right">'.$counts[SyncQueue::DONE].'</td></tr>';
 print '</table>';
 print '<div class="opacitymedium" style="margin-top:6px">'.$langs->trans('SchoolSyncQueueHelp', getDolGlobalInt('SCHOOL_LOG_KEEP_DAYS', 30)).'</div>';
-print '<br><a href="'.dol_buildpath('/school/sync_log.php', 1).'?mainmenu=school&leftmenu=schoolsynclog">'.$langs->trans('SchoolSyncLog').'</a>';
+print '<br><a href="'.dol_buildpath('/chamilo/sync_log.php', 1).'?mainmenu=chamilo&leftmenu=schoolsynclog">'.$langs->trans('SchoolSyncLog').'</a>';
 
 llxFooter();
 $db->close();

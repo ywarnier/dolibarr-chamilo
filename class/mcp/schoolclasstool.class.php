@@ -17,7 +17,7 @@
 
 /**
  * \file    class/mcp/schoolclasstool.class.php
- * \ingroup school
+ * \ingroup chamilo
  * \brief   MCP tools for classes of students, their activities and the announcement to their parents.
  */
 

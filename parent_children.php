@@ -18,7 +18,7 @@ declare(strict_types=1);
 
 /**
  * \file    parent_children.php
- * \ingroup school
+ * \ingroup chamilo
  * \brief   "Children" tab of a third party: the students it is a parent of.
  */
 
@@ -59,7 +59,7 @@ print '<table class="noborder centpercent"><tr class="liste_titre"><td>'.$langs-
 $nb = 0;
 while ($resql && ($o = $db->fetch_object($resql))) {
 	$nb++;
-	print '<tr class="oddeven"><td><a href="'.dol_buildpath('/school/student_card.php', 1).'?id='.((int) $o->rowid).'&mainmenu=school&leftmenu=schoolstudents">'.dol_escape_htmltag($o->ref).'</a></td>';
+	print '<tr class="oddeven"><td><a href="'.dol_buildpath('/chamilo/student_card.php', 1).'?id='.((int) $o->rowid).'&mainmenu=chamilo&leftmenu=schoolstudents">'.dol_escape_htmltag($o->ref).'</a></td>';
 	print '<td>'.dol_escape_htmltag($o->firstname.' '.$o->lastname).((int) $o->status === 1 ? '' : ' <span class="opacitymedium">('.$langs->trans('SchoolInactive').')</span>').'</td>';
 	print '<td>'.($o->birthdate ? dol_print_date($db->jdate($o->birthdate), 'day') : '').'</td><td>'.dol_escape_htmltag((string) $o->relation).'</td>';
 	print '<td>'.($o->is_payer ? $langs->trans('Yes').' ('.price2num($o->payer_share).' %)' : $langs->trans('No')).'</td><td>'.((int) $o->chamilo_follow === 1 ? $langs->trans('Yes') : $langs->trans('No')).'</td></tr>';

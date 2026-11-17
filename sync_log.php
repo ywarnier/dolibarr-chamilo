@@ -18,7 +18,7 @@ declare(strict_types=1);
 
 /**
  * \file    sync_log.php
- * \ingroup school
+ * \ingroup chamilo
  * \brief   The synchronization log: what was sent to Chamilo, what waits, what failed and why.
  */
 
@@ -42,7 +42,7 @@ $type = GETPOST('type', 'aZ09');
 $page = max(0, GETPOSTINT('page'));
 $perPage = 50;
 $filters = '&status='.($status >= 0 ? $status : '').'&type='.urlencode($type);
-$self = dol_buildpath('/school/sync_log.php', 1).'?mainmenu=school&leftmenu=schoolsynclog';
+$self = dol_buildpath('/chamilo/sync_log.php', 1).'?mainmenu=chamilo&leftmenu=schoolsynclog';
 
 if (in_array($action, array('retry', 'retryall', 'dismiss', 'syncnow'), true)) {
 	schoolRequireRight('sync');
@@ -65,7 +65,7 @@ if (in_array($action, array('retry', 'retryall', 'dismiss', 'syncnow'), true)) {
 
 $log = (new SchoolSyncLog($db))->list($status, $type, $perPage, $page * $perPage);
 $counts = $queue->countByStatus();
-$canSync = $user->hasRight('school', 'sync');
+$canSync = $user->hasRight('chamilo', 'sync');
 $post = static function (string $act, string $label, array $extra = array(), string $class = 'button smallpaddingimp') use ($self, $filters, $page): string {
 	$html = '<form method="POST" action="'.dol_escape_htmltag($self.$filters.'&page='.$page).'" class="inline-block"><input type="hidden" name="token" value="'.newToken().'"><input type="hidden" name="action" value="'.$act.'">';
 	foreach ($extra as $k => $v) {
@@ -89,7 +89,7 @@ foreach ($names as $st => $key) {
 }
 print '<a href="'.dol_escape_htmltag($self).'">'.$langs->trans('SchoolAllJobs').'</a></div><br>';
 
-print '<form method="GET" action="'.dol_escape_htmltag(dol_buildpath('/school/sync_log.php', 1)).'" class="inline-block"><input type="hidden" name="mainmenu" value="school"><input type="hidden" name="leftmenu" value="schoolsynclog">';
+print '<form method="GET" action="'.dol_escape_htmltag(dol_buildpath('/chamilo/sync_log.php', 1)).'" class="inline-block"><input type="hidden" name="mainmenu" value="chamilo"><input type="hidden" name="leftmenu" value="schoolsynclog">';
 print '<select name="status"><option value="">'.$langs->trans('SchoolAllJobs').'</option>';
 foreach ($names as $st => $key) {
 	print '<option value="'.$st.'"'.($st === $status ? ' selected' : '').'>'.$langs->trans($key).'</option>';

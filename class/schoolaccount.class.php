@@ -18,7 +18,7 @@ declare(strict_types=1);
 
 /**
  * \file    class/schoolaccount.class.php
- * \ingroup school
+ * \ingroup chamilo
  * \brief   Chamilo user accounts: look-up by email, creation, update, and the link back to Dolibarr.
  */
 

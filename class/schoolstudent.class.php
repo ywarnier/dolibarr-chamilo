@@ -18,7 +18,7 @@ declare(strict_types=1);
 
 /**
  * \file    class/schoolstudent.class.php
- * \ingroup school
+ * \ingroup chamilo
  * \brief   Students, their parents and their enrolments in Dolibarr. Nothing here talks to Chamilo: each change is
  *          queued, and SchoolStudentSync sends it.
  */

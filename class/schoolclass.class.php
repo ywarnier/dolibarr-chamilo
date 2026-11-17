@@ -18,7 +18,7 @@ declare(strict_types=1);
 
 /**
  * \file    class/schoolclass.class.php
- * \ingroup school
+ * \ingroup chamilo
  * \brief   Classes of students, in Dolibarr. Nothing here talks to Chamilo: each change is queued.
  */
 

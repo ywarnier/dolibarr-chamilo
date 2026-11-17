@@ -18,7 +18,7 @@ declare(strict_types=1);
 
 /**
  * \file    class_list.php
- * \ingroup school
+ * \ingroup chamilo
  * \brief   Classes of students.
  */
 
@@ -33,7 +33,7 @@ require_once __DIR__.'/class/schoolcron.class.php';
  */
 
 schoolStartPage();
-$self = $_SERVER['PHP_SELF'].'?mainmenu=school&leftmenu=schoolclasses';
+$self = $_SERVER['PHP_SELF'].'?mainmenu=chamilo&leftmenu=schoolclasses';
 
 if (GETPOST('action', 'aZ09') === 'syncnow') {
 	schoolRequireRight('sync');
@@ -50,13 +50,13 @@ llxHeader('', $langs->trans('SchoolClasses'));
 print load_fiche_titre($langs->trans('SchoolClasses'), '', 'fa-users');
 print '<div class="opacitymedium">'.$langs->trans('SchoolClassesHelp').'</div><br>';
 
-if ($user->hasRight('school', 'class')) {
-	print '<a class="butAction" href="'.dol_buildpath('/school/class_card.php', 1).'?action=create&mainmenu=school&leftmenu=schoolclasses">'.$langs->trans('SchoolNewClass').'</a> ';
+if ($user->hasRight('chamilo', 'class')) {
+	print '<a class="butAction" href="'.dol_buildpath('/chamilo/class_card.php', 1).'?action=create&mainmenu=chamilo&leftmenu=schoolclasses">'.$langs->trans('SchoolNewClass').'</a> ';
 }
-if ($user->hasRight('school', 'sync')) {
+if ($user->hasRight('chamilo', 'sync')) {
 	print '<form method="POST" action="'.dol_escape_htmltag($self).'" class="inline-block"><input type="hidden" name="token" value="'.newToken().'"><input type="hidden" name="action" value="syncnow"><input type="submit" class="button" value="'.dol_escape_htmltag($langs->trans('SchoolSyncNow')).'"></form> ';
 }
-print '<a href="'.dol_escape_htmltag($_SERVER['PHP_SELF']).'?mainmenu=school&leftmenu=schoolclasses&archived='.($showArchived ? 0 : 1).'">'.$langs->trans($showArchived ? 'SchoolHideArchived' : 'SchoolShowArchived').'</a><br><br>';
+print '<a href="'.dol_escape_htmltag($_SERVER['PHP_SELF']).'?mainmenu=chamilo&leftmenu=schoolclasses&archived='.($showArchived ? 0 : 1).'">'.$langs->trans($showArchived ? 'SchoolHideArchived' : 'SchoolShowArchived').'</a><br><br>';
 
 $today = dol_print_date(dol_now(), '%Y-%m-%d');
 $members = array();
@@ -78,7 +78,7 @@ $nb = 0;
 while ($resql && ($o = $db->fetch_object($resql))) {
 	$nb++;
 	$cycle = ($o->date_start ? dol_print_date($db->jdate($o->date_start), 'day') : '').($o->date_start || $o->date_end ? ' &rarr; ' : '').($o->date_end ? dol_print_date($db->jdate($o->date_end), 'day') : '');
-	print '<tr class="oddeven"><td><a href="'.dol_buildpath('/school/class_card.php', 1).'?id='.((int) $o->rowid).'&mainmenu=school&leftmenu=schoolclasses">'.img_picto('', 'group', 'class="pictofixedwidth"').dol_escape_htmltag($o->ref).'</a></td>';
+	print '<tr class="oddeven"><td><a href="'.dol_buildpath('/chamilo/class_card.php', 1).'?id='.((int) $o->rowid).'&mainmenu=chamilo&leftmenu=schoolclasses">'.img_picto('', 'group', 'class="pictofixedwidth"').dol_escape_htmltag($o->ref).'</a></td>';
 	print '<td>'.dol_escape_htmltag($o->label).((int) $o->status === 1 ? '' : ' <span class="opacitymedium">('.$langs->trans('SchoolArchived').')</span>').'</td><td>'.dol_escape_htmltag((string) $o->level).'</td><td>'.$cycle.'</td>';
 	print '<td>'.dol_escape_htmltag(trim($o->firstname.' '.$o->lastname) ?: (string) $o->login).'</td><td class="right">'.((int) ($members[(int) $o->rowid] ?? 0)).'</td>';
 	print '<td>'.($o->chamilo_id ? '#'.((int) $o->chamilo_id) : '').'</td><td>';

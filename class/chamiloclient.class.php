@@ -18,7 +18,7 @@ declare(strict_types=1);
 
 /**
  * \file    class/chamiloclient.class.php
- * \ingroup school
+ * \ingroup chamilo
  * \brief   HTTP client for the Chamilo REST API (API Platform), authenticated with an external API key.
  */
 

@@ -18,7 +18,7 @@ declare(strict_types=1);
 
 /**
  * \file    class/schoolschedule.class.php
- * \ingroup school
+ * \ingroup chamilo
  * \brief   The dates of courses and sessions, as events of the Dolibarr agenda with the room booked as a resource.
  */
 
@@ -338,7 +338,7 @@ class SchoolSchedule
 		foreach ($teachers as $uid) {
 			$ac->userassigned[$uid] = array('id' => $uid, 'transparency' => 1);
 		}
-		$ac->elementtype = 'chamilo_occurrence@school';
+		$ac->elementtype = 'chamilo_occurrence@chamilo';
 		$ac->fk_element = $id;
 		$acId = $ac->create($user);
 		if ($acId <= 0) {

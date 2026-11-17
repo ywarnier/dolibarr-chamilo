@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 /**
  * \file    test/cli/lang_check.php
- * \ingroup school
+ * \ingroup chamilo
  * \brief   Checks the language files of the module against en_US, which is the source: the same keys, the same
  *          placeholders, no empty value, no duplicate key, no line that is neither a comment nor key=value. Also checks
  *          that every key the code uses is defined in en_US. It does not load Dolibarr.
@@ -64,7 +64,7 @@ function schoolLangPlaceholders(string $text): array
 	return $out;
 }
 
-$source = schoolLangRead($root.'/langs/en_US/school.lang');
+$source = schoolLangRead($root.'/langs/en_US/chamilo.lang');
 foreach ($source['problems'] as $p) {
 	print "FAIL en_US: $p\n";
 	$failures++;
@@ -73,11 +73,11 @@ foreach ($source['problems'] as $p) {
 $locales = array();
 foreach (glob($root.'/langs/*', GLOB_ONLYDIR) ?: array() as $dir) {
 	$locale = basename($dir);
-	if ($locale === 'en_US' || !is_file($dir.'/school.lang')) {
+	if ($locale === 'en_US' || !is_file($dir.'/chamilo.lang')) {
 		continue;
 	}
 	$locales[] = $locale;
-	$lang = schoolLangRead($dir.'/school.lang');
+	$lang = schoolLangRead($dir.'/chamilo.lang');
 	$problems = $lang['problems'];
 	$missing = array_diff(array_keys($source['keys']), array_keys($lang['keys']));
 	$extra = array_diff(array_keys($lang['keys']), array_keys($source['keys']));

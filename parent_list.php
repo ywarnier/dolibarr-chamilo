@@ -18,7 +18,7 @@ declare(strict_types=1);
 
 /**
  * \file    parent_list.php
- * \ingroup school
+ * \ingroup chamilo
  * \brief   Parents: Dolibarr parents (contacts) with their children and sync state, and the Chamilo users that are Human Resources Managers (ROLE_HR).
  */
 
@@ -33,7 +33,7 @@ require_once __DIR__.'/class/chamiloclient.class.php';
  */
 
 schoolStartPage();
-$self = $_SERVER['PHP_SELF'].'?mainmenu=school&leftmenu=schoolparents';
+$self = $_SERVER['PHP_SELF'].'?mainmenu=chamilo&leftmenu=schoolparents';
 if (GETPOST('action', 'aZ09') === 'importchamilo') {
 	schoolRunPeopleImport('parents');
 	header('Location: '.$self);
@@ -43,8 +43,8 @@ if (GETPOST('action', 'aZ09') === 'importchamilo') {
 $P = MAIN_DB_PREFIX;
 llxHeader('', $langs->trans('SchoolParents'));
 print load_fiche_titre($langs->trans('SchoolParents'), '', 'fa-user-friends');
-if ($user->hasRight('school', 'write') && $user->hasRight('societe', 'creer') && $user->hasRight('societe', 'contact', 'creer')) {
-	print '<a class="butAction" href="'.dol_buildpath('/school/parent_card.php', 1).'?action=create&mainmenu=school&leftmenu=schoolparents">'.$langs->trans('SchoolNewParent').'</a> ';
+if ($user->hasRight('chamilo', 'write') && $user->hasRight('societe', 'creer') && $user->hasRight('societe', 'contact', 'creer')) {
+	print '<a class="butAction" href="'.dol_buildpath('/chamilo/parent_card.php', 1).'?action=create&mainmenu=chamilo&leftmenu=schoolparents">'.$langs->trans('SchoolNewParent').'</a> ';
 }
 print schoolPeopleImportButton($self);
 print '<span class="opacitymedium">'.$langs->trans('SchoolParentsListHelp').'</span><br><br>';
@@ -85,7 +85,7 @@ while ($gq && ($g = $db->fetch_object($gq))) {
 	$kids = array();
 	$kq = $db->query("SELECT st.rowid, st.firstname, st.lastname FROM ".$P."chamilo_student_parent AS sp INNER JOIN ".$P."chamilo_student AS st ON st.rowid = sp.fk_student WHERE sp.fk_socpeople = ".((int) $g->fk_socpeople)." AND sp.chamilo_follow <> 2 ORDER BY st.lastname, st.firstname");
 	while ($kq && ($k = $db->fetch_object($kq))) {
-		$kids[] = '<a href="'.dol_buildpath('/school/student_card.php', 1).'?id='.((int) $k->rowid).'&mainmenu=school&leftmenu=schoolstudents">'.dol_escape_htmltag(trim($k->firstname.' '.$k->lastname)).'</a>';
+		$kids[] = '<a href="'.dol_buildpath('/chamilo/student_card.php', 1).'?id='.((int) $k->rowid).'&mainmenu=chamilo&leftmenu=schoolstudents">'.dol_escape_htmltag(trim($k->firstname.' '.$k->lastname)).'</a>';
 	}
 	$mine[] = array('g' => $g, 'kids' => $kids);
 }
@@ -126,7 +126,7 @@ usort($list, static function (array $a, array $b): int {
 $pg = schoolPageParams();
 $total = count($list);
 $pg['page'] = min($pg['page'], max(1, (int) ceil($total / $pg['limit'])));
-$pgQuery = array('mainmenu' => 'school', 'leftmenu' => 'schoolparents');
+$pgQuery = array('mainmenu' => 'chamilo', 'leftmenu' => 'schoolparents');
 $shown = array_slice($list, ($pg['page'] - 1) * $pg['limit'], $pg['limit']);
 print schoolPager($_SERVER['PHP_SELF'], $pgQuery, $total, $pg['limit'], $pg['page']);
 print '<table class="noborder centpercent">';

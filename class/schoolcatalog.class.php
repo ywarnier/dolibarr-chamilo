@@ -18,7 +18,7 @@ declare(strict_types=1);
 
 /**
  * \file    class/schoolcatalog.class.php
- * \ingroup school
+ * \ingroup chamilo
  * \brief   Import of Chamilo courses and sessions as Dolibarr service products. Read-only on the Chamilo side.
  */
 
