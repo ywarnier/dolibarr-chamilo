@@ -85,7 +85,7 @@ print '<tr><td class="fieldrequired">'.$langs->trans('SchoolDisplayStart').'</td
 print '<tr><td class="fieldrequired">'.$langs->trans('SchoolDisplayEnd').'</td><td><input type="datetime-local" name="display_end" value="'.dol_escape_htmltag($endRaw).'" required></td></tr>';
 print '<tr><td>'.$langs->trans('SchoolPriceHT').'</td><td><input type="text" class="width100" name="price" value="'.dol_escape_htmltag((string) GETPOST('price', 'alphanohtml')).'"> <span class="opacitymedium">'.$langs->trans('SchoolPriceHelp').'</span></td></tr>';
 print '<tr><td class="tdtop">'.$langs->trans('SchoolCourses').'</td><td>';
-$resql = $db->query("SELECT c.rowid, c.code, c.language, p.label FROM ".MAIN_DB_PREFIX."school_course AS c INNER JOIN ".MAIN_DB_PREFIX."product AS p ON p.rowid = c.fk_product WHERE c.entity = ".((int) $conf->entity)." AND c.chamilo_id IS NOT NULL ORDER BY p.label");
+$resql = $db->query("SELECT c.rowid, c.code, c.language, p.label FROM ".MAIN_DB_PREFIX."chamilo_course AS c INNER JOIN ".MAIN_DB_PREFIX."product AS p ON p.rowid = c.fk_product WHERE c.entity = ".((int) $conf->entity)." AND c.chamilo_id IS NOT NULL ORDER BY p.label");
 // One searchable list instead of a checkbox per course: typing filters on what is written in the option, the title and the code.
 $options = array();
 while ($resql && ($o = $db->fetch_object($resql))) {

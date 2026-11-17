@@ -88,7 +88,7 @@ if ($user->hasRight('school', 'sync')) {
 	print '<br><br>';
 }
 
-$sql = "SELECT b.*, (SELECT COUNT(*) FROM {$P}school_room AS r WHERE r.fk_branch = b.rowid) AS nbrooms FROM {$P}school_branch AS b WHERE b.entity = {$entity} ORDER BY b.label";
+$sql = "SELECT b.*, (SELECT COUNT(*) FROM {$P}chamilo_room AS r WHERE r.fk_branch = b.rowid) AS nbrooms FROM {$P}chamilo_branch AS b WHERE b.entity = {$entity} ORDER BY b.label";
 $resql = $db->query($sql);
 $cols = 8;
 print '<table class="noborder centpercent"><tr class="liste_titre"><td>'.$langs->trans('Label').'</td><td>'.$langs->trans('Description').'</td><td>'.$langs->trans('SchoolBranchAdminName').'</td><td>'.$langs->trans('Email').'</td><td>'.$langs->trans('Phone').'</td><td class="right">'.$langs->trans('SchoolRooms').'</td><td>'.$langs->trans('SchoolSyncStatus').'</td><td></td></tr>';

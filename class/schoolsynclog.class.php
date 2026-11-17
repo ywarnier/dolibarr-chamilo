@@ -66,11 +66,11 @@ class SchoolSyncLog
 		if ($type !== '' && in_array($type, self::types(), true)) {
 			$where .= " AND q.object_type = '".$this->db->escape($type)."'";
 		}
-		$q = $this->db->query("SELECT COUNT(*) AS n FROM {$P}school_syncqueue AS q WHERE ".$where);
+		$q = $this->db->query("SELECT COUNT(*) AS n FROM {$P}chamilo_syncqueue AS q WHERE ".$where);
 		$total = $q && ($o = $this->db->fetch_object($q)) ? (int) $o->n : 0;
 
 		$rows = array();
-		$q = $this->db->query("SELECT q.rowid, q.object_type, q.object_id, q.action, q.status, q.attempts, q.next_attempt, q.last_error, q.datec, UNIX_TIMESTAMP(q.tms) AS changed FROM {$P}school_syncqueue AS q WHERE ".$where
+		$q = $this->db->query("SELECT q.rowid, q.object_type, q.object_id, q.action, q.status, q.attempts, q.next_attempt, q.last_error, q.datec, UNIX_TIMESTAMP(q.tms) AS changed FROM {$P}chamilo_syncqueue AS q WHERE ".$where
 			." ORDER BY q.rowid DESC".$this->db->plimit(max(1, $limit), max(0, $offset)));
 		while ($q && ($o = $this->db->fetch_object($q))) {
 			$about = $this->about((string) $o->object_type, (int) $o->object_id);
@@ -114,36 +114,36 @@ class SchoolSyncLog
 		switch ($type) {
 			case 'session':
 			case 'session_teachers':
-				$o = $one("SELECT p.label FROM {$P}school_session AS s INNER JOIN {$P}product AS p ON p.rowid = s.fk_product WHERE s.rowid = ".$id);
+				$o = $one("SELECT p.label FROM {$P}chamilo_session AS s INNER JOIN {$P}product AS p ON p.rowid = s.fk_product WHERE s.rowid = ".$id);
 				return $o ? array('label' => (string) $o->label, 'url' => $base('schedule.php', '?session='.$id)) : $gone;
 			case 'course_teachers':
-				$o = $one("SELECT p.label FROM {$P}school_course AS c INNER JOIN {$P}product AS p ON p.rowid = c.fk_product WHERE c.rowid = ".$id);
+				$o = $one("SELECT p.label FROM {$P}chamilo_course AS c INNER JOIN {$P}product AS p ON p.rowid = c.fk_product WHERE c.rowid = ".$id);
 				return $o ? array('label' => (string) $o->label, 'url' => $base('schedule.php', '?course='.$id)) : $gone;
 			case 'student':
-				$o = $one("SELECT firstname, lastname FROM {$P}school_student WHERE rowid = ".$id);
+				$o = $one("SELECT firstname, lastname FROM {$P}chamilo_student WHERE rowid = ".$id);
 				return $o ? array('label' => trim($o->firstname.' '.$o->lastname), 'url' => $base('student_card.php', '?id='.$id)) : $gone;
 			case 'guardian':
-				$o = $one("SELECT c.firstname, c.lastname FROM {$P}school_guardian AS g INNER JOIN {$P}socpeople AS c ON c.rowid = g.fk_socpeople WHERE g.rowid = ".$id);
+				$o = $one("SELECT c.firstname, c.lastname FROM {$P}chamilo_guardian AS g INNER JOIN {$P}socpeople AS c ON c.rowid = g.fk_socpeople WHERE g.rowid = ".$id);
 				return $o ? array('label' => trim($o->firstname.' '.$o->lastname), 'url' => $base('parent_list.php')) : $gone;
 			case 'enrolment':
-				$o = $one("SELECT st.rowid AS sid, st.firstname, st.lastname, ps.label AS session_label, pc.label AS course_label FROM {$P}school_enrolment AS e INNER JOIN {$P}school_student AS st ON st.rowid = e.fk_student"
-					." LEFT JOIN {$P}school_session AS s ON s.rowid = e.fk_session LEFT JOIN {$P}product AS ps ON ps.rowid = s.fk_product"
-					." LEFT JOIN {$P}school_course AS c ON c.rowid = e.fk_course LEFT JOIN {$P}product AS pc ON pc.rowid = c.fk_product WHERE e.rowid = ".$id);
+				$o = $one("SELECT st.rowid AS sid, st.firstname, st.lastname, ps.label AS session_label, pc.label AS course_label FROM {$P}chamilo_enrolment AS e INNER JOIN {$P}chamilo_student AS st ON st.rowid = e.fk_student"
+					." LEFT JOIN {$P}chamilo_session AS s ON s.rowid = e.fk_session LEFT JOIN {$P}product AS ps ON ps.rowid = s.fk_product"
+					." LEFT JOIN {$P}chamilo_course AS c ON c.rowid = e.fk_course LEFT JOIN {$P}product AS pc ON pc.rowid = c.fk_product WHERE e.rowid = ".$id);
 				return $o ? array('label' => trim($o->firstname.' '.$o->lastname).' → '.($o->session_label ?: $o->course_label), 'url' => $base('student_card.php', '?id='.((int) $o->sid))) : $gone;
 			case 'class':
-				$o = $one("SELECT label FROM {$P}school_class WHERE rowid = ".$id);
+				$o = $one("SELECT label FROM {$P}chamilo_class WHERE rowid = ".$id);
 				return $o ? array('label' => (string) $o->label, 'url' => $base('class_card.php', '?id='.$id)) : $gone;
 			case 'teacher':
-				$o = $one("SELECT u.firstname, u.lastname FROM {$P}school_teacher AS t INNER JOIN {$P}user AS u ON u.rowid = t.fk_user WHERE t.rowid = ".$id);
+				$o = $one("SELECT u.firstname, u.lastname FROM {$P}chamilo_teacher AS t INNER JOIN {$P}user AS u ON u.rowid = t.fk_user WHERE t.rowid = ".$id);
 				return $o ? array('label' => trim($o->firstname.' '.$o->lastname), 'url' => $base('teacher_list.php')) : $gone;
 			case 'branch':
-				$o = $one("SELECT label FROM {$P}school_branch WHERE rowid = ".$id);
+				$o = $one("SELECT label FROM {$P}chamilo_branch WHERE rowid = ".$id);
 				return $o ? array('label' => (string) $o->label, 'url' => $base('branch_list.php')) : $gone;
 			case 'room':
-				$o = $one("SELECT x.ref FROM {$P}school_room AS r INNER JOIN {$P}resource AS x ON x.rowid = r.fk_resource WHERE r.rowid = ".$id);
+				$o = $one("SELECT x.ref FROM {$P}chamilo_room AS r INNER JOIN {$P}resource AS x ON x.rowid = r.fk_resource WHERE r.rowid = ".$id);
 				return $o ? array('label' => (string) $o->ref, 'url' => $base('room_list.php')) : $gone;
 			case 'occurrence':
-				$o = $one("SELECT o.fk_session, o.fk_course, o.date_start, pc.label AS course_label FROM {$P}school_occurrence AS o INNER JOIN {$P}school_course AS c ON c.rowid = o.fk_course INNER JOIN {$P}product AS pc ON pc.rowid = c.fk_product WHERE o.rowid = ".$id);
+				$o = $one("SELECT o.fk_session, o.fk_course, o.date_start, pc.label AS course_label FROM {$P}chamilo_occurrence AS o INNER JOIN {$P}chamilo_course AS c ON c.rowid = o.fk_course INNER JOIN {$P}product AS pc ON pc.rowid = c.fk_product WHERE o.rowid = ".$id);
 				if (!$o) {
 					return $gone;
 				}

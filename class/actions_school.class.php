@@ -101,7 +101,7 @@ class ActionsSchool extends CommonHookActions
 		$id = (int) ($object->id ?? 0);
 		$room = null;
 		if ($id > 0) {
-			$r = $this->db->query("SELECT fk_branch FROM ".$P."school_room WHERE fk_resource = ".$id);
+			$r = $this->db->query("SELECT fk_branch FROM ".$P."chamilo_room WHERE fk_resource = ".$id);
 			$room = $r ? ($this->db->fetch_object($r) ?: null) : null;
 		}
 		$isRoomType = ($object->fk_code_type_resource ?? '') === 'RES_ROOMS';
@@ -111,7 +111,7 @@ class ActionsSchool extends CommonHookActions
 		}
 
 		$options = array();
-		$b = $this->db->query("SELECT rowid, label FROM ".$P."school_branch ORDER BY label");
+		$b = $this->db->query("SELECT rowid, label FROM ".$P."chamilo_branch ORDER BY label");
 		while ($b && ($o = $this->db->fetch_object($b))) {
 			$options[(int) $o->rowid] = $o->label;
 		}

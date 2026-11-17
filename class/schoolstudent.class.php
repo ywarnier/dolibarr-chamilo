@@ -73,14 +73,14 @@ class SchoolStudent
 		}
 
 		$now = $this->db->idate(dol_now());
-		$sql = "INSERT INTO ".MAIN_DB_PREFIX."school_student (entity, ref, firstname, lastname, birthdate, email, status, sync_status, datec, fk_user_creat) VALUES ("
+		$sql = "INSERT INTO ".MAIN_DB_PREFIX."chamilo_student (entity, ref, firstname, lastname, birthdate, email, status, sync_status, datec, fk_user_creat) VALUES ("
 			.((int) $conf->entity).", '".$this->db->escape('tmp'.uniqid())."', '".$this->db->escape($firstname)."', '".$this->db->escape($lastname)."', "
 			.($birthdate === null ? 'NULL' : "'".$this->db->idate($birthdate)."'").", ".($email === '' ? 'NULL' : "'".$this->db->escape($email)."'").", 1, 0, '".$now."', ".((int) ($user->id ?? 0)).")";
 		if (!$this->db->query($sql)) {
 			return array('id' => 0, 'error' => $this->db->lasterror());
 		}
-		$id = (int) $this->db->last_insert_id(MAIN_DB_PREFIX.'school_student');
-		$this->db->query("UPDATE ".MAIN_DB_PREFIX."school_student SET ref = 'STU".str_pad((string) $id, 5, '0', STR_PAD_LEFT)."' WHERE rowid = ".$id);
+		$id = (int) $this->db->last_insert_id(MAIN_DB_PREFIX.'chamilo_student');
+		$this->db->query("UPDATE ".MAIN_DB_PREFIX."chamilo_student SET ref = 'STU".str_pad((string) $id, 5, '0', STR_PAD_LEFT)."' WHERE rowid = ".$id);
 		(new SyncQueue($this->db))->enqueue('student', $id, 'create');
 		return array('id' => $id, 'error' => '');
 	}
@@ -105,7 +105,7 @@ class SchoolStudent
 		if ($email !== '' && !isValidEmail($email)) {
 			return 'ErrorBadEMail';
 		}
-		$sql = "UPDATE ".MAIN_DB_PREFIX."school_student SET firstname = '".$this->db->escape($firstname)."', lastname = '".$this->db->escape($lastname)."', birthdate = "
+		$sql = "UPDATE ".MAIN_DB_PREFIX."chamilo_student SET firstname = '".$this->db->escape($firstname)."', lastname = '".$this->db->escape($lastname)."', birthdate = "
 			.($birthdate === null ? 'NULL' : "'".$this->db->idate($birthdate)."'").", email = ".($email === '' ? 'NULL' : "'".$this->db->escape($email)."'").", status = ".($active ? 1 : 0)
 			." WHERE rowid = ".$id;
 		if (!$this->db->query($sql)) {
@@ -133,11 +133,11 @@ class SchoolStudent
 		if ($check !== '') {
 			return $check;
 		}
-		$exists = $this->db->query("SELECT rowid FROM ".MAIN_DB_PREFIX."school_student_parent WHERE fk_student = ".$studentId." AND fk_soc = ".$socid);
+		$exists = $this->db->query("SELECT rowid FROM ".MAIN_DB_PREFIX."chamilo_student_parent WHERE fk_student = ".$studentId." AND fk_soc = ".$socid);
 		if ($exists && $this->db->fetch_object($exists)) {
 			return 'SchoolErrParentAlreadyLinked';
 		}
-		$sql = "INSERT INTO ".MAIN_DB_PREFIX."school_student_parent (fk_student, fk_soc, fk_socpeople, relation, is_payer, payer_share, chamilo_follow, datec) VALUES ("
+		$sql = "INSERT INTO ".MAIN_DB_PREFIX."chamilo_student_parent (fk_student, fk_soc, fk_socpeople, relation, is_payer, payer_share, chamilo_follow, datec) VALUES ("
 			.$studentId.", ".$socid.", ".($contactId > 0 ? $contactId : 'NULL').", '".$this->db->escape($this->relation($relation))."', ".($isPayer ? 1 : 0).", ".$share.", ".($follow ? self::FOLLOWING : self::NOT_FOLLOWING).", '".$this->db->idate(dol_now())."')";
 		if (!$this->db->query($sql)) {
 			return $this->db->lasterror();
@@ -168,7 +168,7 @@ class SchoolStudent
 			return $check;
 		}
 		$wasFollowing = (int) $link->chamilo_follow === self::FOLLOWING;
-		$sql = "UPDATE ".MAIN_DB_PREFIX."school_student_parent SET fk_socpeople = ".($contactId > 0 ? $contactId : 'NULL').", relation = '".$this->db->escape($this->relation($relation))."', is_payer = ".($isPayer ? 1 : 0)
+		$sql = "UPDATE ".MAIN_DB_PREFIX."chamilo_student_parent SET fk_socpeople = ".($contactId > 0 ? $contactId : 'NULL').", relation = '".$this->db->escape($this->relation($relation))."', is_payer = ".($isPayer ? 1 : 0)
 			.", payer_share = ".$share.", chamilo_follow = ".($follow ? self::FOLLOWING : self::NOT_FOLLOWING)." WHERE rowid = ".$linkId;
 		if (!$this->db->query($sql)) {
 			return $this->db->lasterror();
@@ -194,14 +194,14 @@ class SchoolStudent
 		}
 		$mayFollow = (int) $link->chamilo_follow === self::FOLLOWING;
 		if (!$mayFollow && (int) $link->fk_socpeople > 0) {
-			$g = $this->db->query("SELECT chamilo_user_id FROM ".MAIN_DB_PREFIX."school_guardian WHERE fk_socpeople = ".((int) $link->fk_socpeople)." AND chamilo_user_id IS NOT NULL");
+			$g = $this->db->query("SELECT chamilo_user_id FROM ".MAIN_DB_PREFIX."chamilo_guardian WHERE fk_socpeople = ".((int) $link->fk_socpeople)." AND chamilo_user_id IS NOT NULL");
 			$mayFollow = (bool) ($g && $this->db->fetch_object($g));
 		}
 		if ($mayFollow) {
-			$this->db->query("UPDATE ".MAIN_DB_PREFIX."school_student_parent SET chamilo_follow = ".self::UNFOLLOW." WHERE rowid = ".$linkId);
+			$this->db->query("UPDATE ".MAIN_DB_PREFIX."chamilo_student_parent SET chamilo_follow = ".self::UNFOLLOW." WHERE rowid = ".$linkId);
 			(new SyncQueue($this->db))->enqueue('student', (int) $link->fk_student, 'update');
 		} else {
-			$this->db->query("DELETE FROM ".MAIN_DB_PREFIX."school_student_parent WHERE rowid = ".$linkId);
+			$this->db->query("DELETE FROM ".MAIN_DB_PREFIX."chamilo_student_parent WHERE rowid = ".$linkId);
 		}
 		return '';
 	}
@@ -221,26 +221,26 @@ class SchoolStudent
 			return 'SchoolErrEnrolTarget';
 		}
 		$where = $sessionId > 0 ? "fk_session = ".$sessionId : "fk_course = ".$courseId;
-		$target = $this->db->query("SELECT rowid FROM ".MAIN_DB_PREFIX.($sessionId > 0 ? "school_session WHERE rowid = ".$sessionId : "school_course WHERE rowid = ".$courseId)." AND chamilo_id IS NOT NULL");
+		$target = $this->db->query("SELECT rowid FROM ".MAIN_DB_PREFIX.($sessionId > 0 ? "chamilo_session WHERE rowid = ".$sessionId : "chamilo_course WHERE rowid = ".$courseId)." AND chamilo_id IS NOT NULL");
 		if (!$target || !$this->db->fetch_object($target)) {
 			return 'SchoolErrEnrolNotInChamilo';
 		}
-		$existing = $this->db->query("SELECT rowid, status FROM ".MAIN_DB_PREFIX."school_enrolment WHERE fk_student = ".$studentId." AND ".$where);
+		$existing = $this->db->query("SELECT rowid, status FROM ".MAIN_DB_PREFIX."chamilo_enrolment WHERE fk_student = ".$studentId." AND ".$where);
 		$row = $existing ? $this->db->fetch_object($existing) : null;
 		if ($row) {
 			if ((int) $row->status !== self::TO_REMOVE) {
 				return 'SchoolErrAlreadyEnrolled';
 			}
 			// Enrolled again before the removal was sent: send it as an enrolment, which checks Chamilo first.
-			$this->db->query("UPDATE ".MAIN_DB_PREFIX."school_enrolment SET status = ".self::TO_ENROL.", sync_status = 0, last_error = NULL WHERE rowid = ".((int) $row->rowid));
+			$this->db->query("UPDATE ".MAIN_DB_PREFIX."chamilo_enrolment SET status = ".self::TO_ENROL.", sync_status = 0, last_error = NULL WHERE rowid = ".((int) $row->rowid));
 			$id = (int) $row->rowid;
 		} else {
-			$sql = "INSERT INTO ".MAIN_DB_PREFIX."school_enrolment (entity, fk_student, fk_session, fk_course, status, sync_status, datec, fk_user_creat) VALUES ("
+			$sql = "INSERT INTO ".MAIN_DB_PREFIX."chamilo_enrolment (entity, fk_student, fk_session, fk_course, status, sync_status, datec, fk_user_creat) VALUES ("
 				.((int) $conf->entity).", ".$studentId.", ".($sessionId > 0 ? $sessionId : 'NULL').", ".($courseId > 0 ? $courseId : 'NULL').", ".self::TO_ENROL.", 0, '".$this->db->idate(dol_now())."', ".((int) ($user->id ?? 0)).")";
 			if (!$this->db->query($sql)) {
 				return $this->db->lasterror();
 			}
-			$id = (int) $this->db->last_insert_id(MAIN_DB_PREFIX.'school_enrolment');
+			$id = (int) $this->db->last_insert_id(MAIN_DB_PREFIX.'chamilo_enrolment');
 		}
 		(new SyncQueue($this->db))->enqueue('enrolment', $id, 'create');
 		return '';
@@ -255,7 +255,7 @@ class SchoolStudent
 	 */
 	public function unenrol(int $enrolmentId): string
 	{
-		$this->db->query("UPDATE ".MAIN_DB_PREFIX."school_enrolment SET status = ".self::TO_REMOVE." WHERE rowid = ".$enrolmentId);
+		$this->db->query("UPDATE ".MAIN_DB_PREFIX."chamilo_enrolment SET status = ".self::TO_REMOVE." WHERE rowid = ".$enrolmentId);
 		(new SyncQueue($this->db))->enqueue('enrolment', $enrolmentId, 'delete');
 		return '';
 	}
@@ -302,7 +302,7 @@ class SchoolStudent
 	 */
 	private function link(int $linkId)
 	{
-		$resql = $this->db->query("SELECT rowid, fk_student, fk_soc, fk_socpeople, chamilo_follow FROM ".MAIN_DB_PREFIX."school_student_parent WHERE rowid = ".$linkId);
+		$resql = $this->db->query("SELECT rowid, fk_student, fk_soc, fk_socpeople, chamilo_follow FROM ".MAIN_DB_PREFIX."chamilo_student_parent WHERE rowid = ".$linkId);
 		return $resql ? ($this->db->fetch_object($resql) ?: null) : null;
 	}
 }

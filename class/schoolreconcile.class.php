@@ -100,7 +100,7 @@ class SchoolReconcile
 	public static function queueFixes($db, array $specs): array
 	{
 		global $conf;
-		$table = array('session' => 'school_session', 'student' => 'school_student', 'teacher' => 'school_teacher', 'enrolment' => 'school_enrolment', 'class' => 'school_class', 'room' => 'school_room', 'occurrence' => 'school_occurrence');
+		$table = array('session' => 'chamilo_session', 'student' => 'chamilo_student', 'teacher' => 'chamilo_teacher', 'enrolment' => 'chamilo_enrolment', 'class' => 'chamilo_class', 'room' => 'chamilo_room', 'occurrence' => 'chamilo_occurrence');
 		$allowed = array('session' => 'update', 'student' => 'update', 'teacher' => 'update', 'enrolment' => 'create', 'class' => 'update', 'room' => 'update', 'occurrence' => 'update');
 		$queue = new SyncQueue($db);
 		$queued = 0;
@@ -208,7 +208,7 @@ class SchoolReconcile
 	{
 		$P = MAIN_DB_PREFIX;
 		$known = array();
-		foreach ($this->rows('courses', "SELECT c.rowid, c.chamilo_id, p.label FROM {$P}school_course AS c LEFT JOIN {$P}product AS p ON p.rowid = c.fk_product WHERE c.entity = ".((int) $this->entity())." AND c.chamilo_id IS NOT NULL ORDER BY c.rowid") as $o) {
+		foreach ($this->rows('courses', "SELECT c.rowid, c.chamilo_id, p.label FROM {$P}chamilo_course AS c LEFT JOIN {$P}product AS p ON p.rowid = c.fk_product WHERE c.entity = ".((int) $this->entity())." AND c.chamilo_id IS NOT NULL ORDER BY c.rowid") as $o) {
 			$known[(int) $o->chamilo_id] = true;
 			[$state, $data] = $this->item('/api/courses/'.((int) $o->chamilo_id));
 			if ($state === 'gone') {
@@ -233,7 +233,7 @@ class SchoolReconcile
 	{
 		$P = MAIN_DB_PREFIX;
 		$known = array();
-		foreach ($this->rows('sessions', "SELECT s.rowid, s.chamilo_id, p.label FROM {$P}school_session AS s LEFT JOIN {$P}product AS p ON p.rowid = s.fk_product WHERE s.entity = ".((int) $this->entity())." AND s.chamilo_id IS NOT NULL ORDER BY s.rowid") as $o) {
+		foreach ($this->rows('sessions', "SELECT s.rowid, s.chamilo_id, p.label FROM {$P}chamilo_session AS s LEFT JOIN {$P}product AS p ON p.rowid = s.fk_product WHERE s.entity = ".((int) $this->entity())." AND s.chamilo_id IS NOT NULL ORDER BY s.rowid") as $o) {
 			$known[(int) $o->chamilo_id] = true;
 			$label = (string) $o->label;
 			$url = $this->link('schedule.php', '?session='.((int) $o->rowid));
@@ -244,7 +244,7 @@ class SchoolReconcile
 			}
 			$m = schoolMapSession($data);
 			$wanted = array();
-			$cq = $this->db->query("SELECT c.chamilo_id FROM {$P}school_session_course AS sc INNER JOIN {$P}school_course AS c ON c.rowid = sc.fk_course WHERE sc.fk_session = ".((int) $o->rowid)." AND c.chamilo_id IS NOT NULL");
+			$cq = $this->db->query("SELECT c.chamilo_id FROM {$P}chamilo_session_course AS sc INNER JOIN {$P}chamilo_course AS c ON c.rowid = sc.fk_course WHERE sc.fk_session = ".((int) $o->rowid)." AND c.chamilo_id IS NOT NULL");
 			while ($cq && ($x = $this->db->fetch_object($cq))) {
 				$wanted[] = (int) $x->chamilo_id;
 			}
@@ -304,7 +304,7 @@ class SchoolReconcile
 	private function checkStudents(): void
 	{
 		$P = MAIN_DB_PREFIX;
-		foreach ($this->rows('students', "SELECT rowid, firstname, lastname, status, chamilo_user_id FROM {$P}school_student WHERE entity = ".((int) $this->entity())." ORDER BY rowid") as $o) {
+		foreach ($this->rows('students', "SELECT rowid, firstname, lastname, status, chamilo_user_id FROM {$P}chamilo_student WHERE entity = ".((int) $this->entity())." ORDER BY rowid") as $o) {
 			$this->checkAccount('students', trim($o->firstname.' '.$o->lastname), $this->link('student_card.php', '?id='.((int) $o->rowid)), (int) $o->chamilo_user_id,
 				array('firstname' => trim((string) $o->firstname), 'lastname' => trim((string) $o->lastname), 'active' => (int) $o->status === 1 ? 1 : 0), array('student', (int) $o->rowid, 'update'));
 		}
@@ -313,7 +313,7 @@ class SchoolReconcile
 	private function checkTeachers(): void
 	{
 		$P = MAIN_DB_PREFIX;
-		foreach ($this->rows('teachers', "SELECT t.rowid, t.chamilo_user_id, u.firstname, u.lastname, u.statut FROM {$P}school_teacher AS t INNER JOIN {$P}user AS u ON u.rowid = t.fk_user WHERE t.entity = ".((int) $this->entity())." ORDER BY t.rowid") as $o) {
+		foreach ($this->rows('teachers', "SELECT t.rowid, t.chamilo_user_id, u.firstname, u.lastname, u.statut FROM {$P}chamilo_teacher AS t INNER JOIN {$P}user AS u ON u.rowid = t.fk_user WHERE t.entity = ".((int) $this->entity())." ORDER BY t.rowid") as $o) {
 			$this->checkAccount('teachers', trim($o->firstname.' '.$o->lastname), $this->link('teacher_list.php'), (int) $o->chamilo_user_id,
 				array('firstname' => trim((string) $o->firstname), 'lastname' => trim((string) $o->lastname), 'active' => (int) $o->statut === 1 ? 1 : 0), array('teacher', (int) $o->rowid, 'update'));
 		}
@@ -323,9 +323,9 @@ class SchoolReconcile
 	{
 		$P = MAIN_DB_PREFIX;
 		$rows = $this->rows('enrolments', "SELECT e.rowid, e.fk_session, e.fk_course, st.rowid AS sid, st.firstname, st.lastname, st.chamilo_user_id, s.chamilo_id AS session_cid, c.chamilo_id AS course_cid, ps.label AS session_label, pc.label AS course_label"
-			." FROM {$P}school_enrolment AS e INNER JOIN {$P}school_student AS st ON st.rowid = e.fk_student"
-			." LEFT JOIN {$P}school_session AS s ON s.rowid = e.fk_session LEFT JOIN {$P}product AS ps ON ps.rowid = s.fk_product"
-			." LEFT JOIN {$P}school_course AS c ON c.rowid = e.fk_course LEFT JOIN {$P}product AS pc ON pc.rowid = c.fk_product"
+			." FROM {$P}chamilo_enrolment AS e INNER JOIN {$P}chamilo_student AS st ON st.rowid = e.fk_student"
+			." LEFT JOIN {$P}chamilo_session AS s ON s.rowid = e.fk_session LEFT JOIN {$P}product AS ps ON ps.rowid = s.fk_product"
+			." LEFT JOIN {$P}chamilo_course AS c ON c.rowid = e.fk_course LEFT JOIN {$P}product AS pc ON pc.rowid = c.fk_product"
 			." WHERE e.entity = ".((int) $this->entity())." AND e.status = 1 ORDER BY e.rowid");
 		$cache = array();
 		$expectedBy = array();
@@ -355,7 +355,7 @@ class SchoolReconcile
 		// Students that Dolibarr manages and that are in a session of Chamilo without being expected there (neither enrolled
 		// one by one nor through a class). Users that Dolibarr does not manage are only counted.
 		$managed = array();
-		$q = $this->db->query("SELECT rowid, firstname, lastname, chamilo_user_id FROM {$P}school_student WHERE entity = ".((int) $this->entity())." AND chamilo_user_id IS NOT NULL");
+		$q = $this->db->query("SELECT rowid, firstname, lastname, chamilo_user_id FROM {$P}chamilo_student WHERE entity = ".((int) $this->entity())." AND chamilo_user_id IS NOT NULL");
 		while ($q && ($o = $this->db->fetch_object($q))) {
 			$managed[(int) $o->chamilo_user_id] = trim($o->firstname.' '.$o->lastname);
 		}
@@ -366,11 +366,11 @@ class SchoolReconcile
 			}
 			$sid = (int) substr($key, 1);
 			$viaClass = array();
-			$cq = $this->db->query("SELECT cs.fk_class FROM {$P}school_class_session AS cs INNER JOIN {$P}school_session AS s ON s.rowid = cs.fk_session WHERE s.chamilo_id = ".$sid);
+			$cq = $this->db->query("SELECT cs.fk_class FROM {$P}chamilo_class_session AS cs INNER JOIN {$P}chamilo_session AS s ON s.rowid = cs.fk_session WHERE s.chamilo_id = ".$sid);
 			while ($cq && ($x = $this->db->fetch_object($cq))) {
 				$ids = $classes->currentMemberIds((int) $x->fk_class);
 				if ($ids) {
-					$mq = $this->db->query("SELECT chamilo_user_id FROM {$P}school_student WHERE rowid IN (".implode(',', array_map('intval', $ids)).") AND chamilo_user_id IS NOT NULL");
+					$mq = $this->db->query("SELECT chamilo_user_id FROM {$P}chamilo_student WHERE rowid IN (".implode(',', array_map('intval', $ids)).") AND chamilo_user_id IS NOT NULL");
 					while ($mq && ($m = $this->db->fetch_object($mq))) {
 						$viaClass[(int) $m->chamilo_user_id] = true;
 					}
@@ -427,7 +427,7 @@ class SchoolReconcile
 	{
 		$P = MAIN_DB_PREFIX;
 		$classes = new SchoolClass($this->db);
-		foreach ($this->rows('classes', "SELECT rowid, label, chamilo_id FROM {$P}school_class WHERE entity = ".((int) $this->entity())." ORDER BY rowid") as $o) {
+		foreach ($this->rows('classes', "SELECT rowid, label, chamilo_id FROM {$P}chamilo_class WHERE entity = ".((int) $this->entity())." ORDER BY rowid") as $o) {
 			$label = (string) $o->label;
 			$url = $this->link('class_card.php', '?id='.((int) $o->rowid));
 			if ((int) $o->chamilo_id <= 0) {
@@ -441,14 +441,14 @@ class SchoolReconcile
 				continue;
 			}
 			$wantedSessions = array();
-			$sq = $this->db->query("SELECT s.chamilo_id FROM {$P}school_class_session AS cs INNER JOIN {$P}school_session AS s ON s.rowid = cs.fk_session WHERE cs.fk_class = ".((int) $o->rowid)." AND s.chamilo_id IS NOT NULL");
+			$sq = $this->db->query("SELECT s.chamilo_id FROM {$P}chamilo_class_session AS cs INNER JOIN {$P}chamilo_session AS s ON s.rowid = cs.fk_session WHERE cs.fk_class = ".((int) $o->rowid)." AND s.chamilo_id IS NOT NULL");
 			while ($sq && ($x = $this->db->fetch_object($sq))) {
 				$wantedSessions[] = (int) $x->chamilo_id;
 			}
 			$wantedUsers = array();
 			$members = $classes->currentMemberIds((int) $o->rowid);
 			if ($members) {
-				$uq = $this->db->query("SELECT chamilo_user_id FROM {$P}school_student WHERE rowid IN (".implode(',', array_map('intval', $members)).") AND chamilo_user_id IS NOT NULL");
+				$uq = $this->db->query("SELECT chamilo_user_id FROM {$P}chamilo_student WHERE rowid IN (".implode(',', array_map('intval', $members)).") AND chamilo_user_id IS NOT NULL");
 				while ($uq && ($x = $this->db->fetch_object($uq))) {
 					$wantedUsers[] = (int) $x->chamilo_user_id;
 				}
@@ -472,7 +472,7 @@ class SchoolReconcile
 	private function checkRooms(): void
 	{
 		$P = MAIN_DB_PREFIX;
-		$rows = $this->rows('rooms', "SELECT r.rowid, r.chamilo_room_id, r.floor_number, x.ref, x.max_users FROM {$P}school_room AS r INNER JOIN {$P}resource AS x ON x.rowid = r.fk_resource WHERE r.entity = ".((int) $this->entity())." ORDER BY r.rowid");
+		$rows = $this->rows('rooms', "SELECT r.rowid, r.chamilo_room_id, r.floor_number, x.ref, x.max_users FROM {$P}chamilo_room AS r INNER JOIN {$P}resource AS x ON x.rowid = r.fk_resource WHERE r.entity = ".((int) $this->entity())." ORDER BY r.rowid");
 		$list = $rows ? $this->all('/api/rooms') : array();
 		$byId = array();
 		foreach ($list ?? array() as $item) {
@@ -513,9 +513,9 @@ class SchoolReconcile
 		$P = MAIN_DB_PREFIX;
 		$today = $this->db->idate(dol_mktime(0, 0, 0, (int) dol_print_date(dol_now(), '%m'), (int) dol_print_date(dol_now(), '%d'), (int) dol_print_date(dol_now(), '%Y')));
 		$rows = $this->rows('dates', "SELECT o.rowid, o.fk_session, o.fk_course, o.date_start, o.date_end, o.chamilo_calendar_id, c.chamilo_id AS cid, s.chamilo_id AS sid, a.chamilo_attendance_id AS att, pc.label AS course_label, ps.label AS session_label"
-			." FROM {$P}school_occurrence AS o INNER JOIN {$P}school_course AS c ON c.rowid = o.fk_course LEFT JOIN {$P}product AS pc ON pc.rowid = c.fk_product"
-			." LEFT JOIN {$P}school_session AS s ON s.rowid = o.fk_session AND o.fk_session > 0 LEFT JOIN {$P}product AS ps ON ps.rowid = s.fk_product"
-			." LEFT JOIN {$P}school_attendance AS a ON a.fk_course = o.fk_course AND a.fk_session = o.fk_session"
+			." FROM {$P}chamilo_occurrence AS o INNER JOIN {$P}chamilo_course AS c ON c.rowid = o.fk_course LEFT JOIN {$P}product AS pc ON pc.rowid = c.fk_product"
+			." LEFT JOIN {$P}chamilo_session AS s ON s.rowid = o.fk_session AND o.fk_session > 0 LEFT JOIN {$P}product AS ps ON ps.rowid = s.fk_product"
+			." LEFT JOIN {$P}chamilo_attendance AS a ON a.fk_course = o.fk_course AND a.fk_session = o.fk_session"
 			." WHERE o.entity = ".((int) $this->entity())." AND o.status = ".SchoolSchedule::ACTIVE." AND o.date_end >= '".$today."' ORDER BY o.date_start");
 		$cache = array();
 		foreach ($rows as $o) {

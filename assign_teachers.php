@@ -45,16 +45,16 @@ $targets = array();
 $title = '';
 $backUrl = dol_buildpath($kind === 'session' ? '/school/session_list.php' : '/school/course_list.php', 1).'?mainmenu=school';
 if ($kind === 'course') {
-	$resql = $db->query("SELECT c.rowid, p.label FROM {$P}school_course AS c INNER JOIN {$P}product AS p ON p.rowid = c.fk_product WHERE c.entity = {$entity} AND c.rowid = ".$id);
+	$resql = $db->query("SELECT c.rowid, p.label FROM {$P}chamilo_course AS c INNER JOIN {$P}product AS p ON p.rowid = c.fk_product WHERE c.entity = {$entity} AND c.rowid = ".$id);
 	if ($resql && ($o = $db->fetch_object($resql))) {
 		$title = (string) $o->label;
 		$targets[(int) $o->rowid] = $title;
 	}
 } else {
-	$resql = $db->query("SELECT s.rowid, p.label FROM {$P}school_session AS s INNER JOIN {$P}product AS p ON p.rowid = s.fk_product WHERE s.entity = {$entity} AND s.rowid = ".$id);
+	$resql = $db->query("SELECT s.rowid, p.label FROM {$P}chamilo_session AS s INNER JOIN {$P}product AS p ON p.rowid = s.fk_product WHERE s.entity = {$entity} AND s.rowid = ".$id);
 	if ($resql && ($o = $db->fetch_object($resql))) {
 		$title = (string) $o->label;
-		$resql = $db->query("SELECT c.rowid, p.label FROM {$P}school_session_course AS sc INNER JOIN {$P}school_course AS c ON c.rowid = sc.fk_course INNER JOIN {$P}product AS p ON p.rowid = c.fk_product WHERE sc.fk_session = ".$id." ORDER BY p.label");
+		$resql = $db->query("SELECT c.rowid, p.label FROM {$P}chamilo_session_course AS sc INNER JOIN {$P}chamilo_course AS c ON c.rowid = sc.fk_course INNER JOIN {$P}product AS p ON p.rowid = c.fk_product WHERE sc.fk_session = ".$id." ORDER BY p.label");
 		while ($resql && ($c = $db->fetch_object($resql))) {
 			$targets[(int) $c->rowid] = (string) $c->label;
 		}
@@ -65,7 +65,7 @@ if ($title === '') {
 }
 
 $teachers = array();
-$resql = $db->query("SELECT t.rowid, u.firstname, u.lastname, u.login FROM {$P}school_teacher AS t INNER JOIN {$P}user AS u ON u.rowid = t.fk_user WHERE t.entity = {$entity} ORDER BY u.lastname, u.firstname");
+$resql = $db->query("SELECT t.rowid, u.firstname, u.lastname, u.login FROM {$P}chamilo_teacher AS t INNER JOIN {$P}user AS u ON u.rowid = t.fk_user WHERE t.entity = {$entity} ORDER BY u.lastname, u.firstname");
 while ($resql && ($o = $db->fetch_object($resql))) {
 	$teachers[(int) $o->rowid] = trim($o->firstname.' '.$o->lastname) ?: (string) $o->login;
 }
@@ -73,9 +73,9 @@ while ($resql && ($o = $db->fetch_object($resql))) {
 // Current assignments: [target course id][teacher id] => state. A row waiting to be removed no longer counts.
 $current = array();
 if ($kind === 'course') {
-	$resql = $db->query("SELECT fk_course AS cid, fk_teacher, sync_status FROM {$P}school_course_teacher WHERE fk_course = ".$id);
+	$resql = $db->query("SELECT fk_course AS cid, fk_teacher, sync_status FROM {$P}chamilo_course_teacher WHERE fk_course = ".$id);
 } else {
-	$resql = $db->query("SELECT fk_course AS cid, fk_teacher, sync_status FROM {$P}school_session_teacher WHERE fk_session = ".$id);
+	$resql = $db->query("SELECT fk_course AS cid, fk_teacher, sync_status FROM {$P}chamilo_session_teacher WHERE fk_session = ".$id);
 }
 while ($resql && ($o = $db->fetch_object($resql))) {
 	$current[(int) $o->cid][(int) $o->fk_teacher] = (int) $o->sync_status;

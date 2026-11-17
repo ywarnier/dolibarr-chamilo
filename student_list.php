@@ -66,7 +66,7 @@ if ($user->hasRight('school', 'sync')) {
 }
 print '<br><br>';
 
-$sql = "SELECT s.rowid, s.ref, s.firstname, s.lastname, s.birthdate, s.status, s.chamilo_user_id, s.chamilo_username, s.sync_status, s.last_error FROM ".MAIN_DB_PREFIX."school_student AS s WHERE s.entity = ".((int) $conf->entity);
+$sql = "SELECT s.rowid, s.ref, s.firstname, s.lastname, s.birthdate, s.status, s.chamilo_user_id, s.chamilo_username, s.sync_status, s.last_error FROM ".MAIN_DB_PREFIX."chamilo_student AS s WHERE s.entity = ".((int) $conf->entity);
 if ($search !== '') {
 	$like = "'%".$db->escape($db->escapeforlike($search))."%'";
 	$sql .= " AND (s.firstname LIKE ".$like." OR s.lastname LIKE ".$like." OR s.ref LIKE ".$like.")";
@@ -82,7 +82,7 @@ $sql .= " ORDER BY s.lastname, s.firstname".$db->plimit($pg['limit'], min($pg['o
 $resql = $db->query($sql);
 
 $parents = array();
-$pq = $db->query("SELECT sp.fk_student, sp.fk_soc, s.nom FROM ".MAIN_DB_PREFIX."school_student_parent AS sp INNER JOIN ".MAIN_DB_PREFIX."societe AS s ON s.rowid = sp.fk_soc WHERE sp.chamilo_follow <> 2 ORDER BY sp.is_payer DESC, s.nom");
+$pq = $db->query("SELECT sp.fk_student, sp.fk_soc, s.nom FROM ".MAIN_DB_PREFIX."chamilo_student_parent AS sp INNER JOIN ".MAIN_DB_PREFIX."societe AS s ON s.rowid = sp.fk_soc WHERE sp.chamilo_follow <> 2 ORDER BY sp.is_payer DESC, s.nom");
 while ($pq && ($x = $db->fetch_object($pq))) {
 	$parents[(int) $x->fk_student][] = '<a href="'.DOL_URL_ROOT.'/societe/card.php?socid='.((int) $x->fk_soc).'">'.dol_escape_htmltag($x->nom).'</a>';
 }

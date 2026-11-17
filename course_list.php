@@ -62,13 +62,13 @@ if ($user->hasRight('school', 'sync')) {
 }
 
 $sql = "SELECT c.rowid, c.code, c.language, c.chamilo_id, c.sync_status, c.last_sync, p.rowid AS pid, p.ref, p.label"
-	." FROM ".MAIN_DB_PREFIX."school_course AS c INNER JOIN ".MAIN_DB_PREFIX."product AS p ON p.rowid = c.fk_product"
+	." FROM ".MAIN_DB_PREFIX."chamilo_course AS c INNER JOIN ".MAIN_DB_PREFIX."product AS p ON p.rowid = c.fk_product"
 	." WHERE c.entity = ".((int) $conf->entity)." ORDER BY p.label";
 $resql = $db->query($sql);
 
 // Teachers of each course, with their state (a row waiting to be removed no longer counts).
 $teachers = array();
-$tq = $db->query("SELECT ct.fk_course, ct.sync_status, u.firstname, u.lastname, u.login FROM ".MAIN_DB_PREFIX."school_course_teacher AS ct INNER JOIN ".MAIN_DB_PREFIX."school_teacher AS t ON t.rowid = ct.fk_teacher INNER JOIN ".MAIN_DB_PREFIX."user AS u ON u.rowid = t.fk_user WHERE ct.sync_status <> 3 ORDER BY u.lastname");
+$tq = $db->query("SELECT ct.fk_course, ct.sync_status, u.firstname, u.lastname, u.login FROM ".MAIN_DB_PREFIX."chamilo_course_teacher AS ct INNER JOIN ".MAIN_DB_PREFIX."chamilo_teacher AS t ON t.rowid = ct.fk_teacher INNER JOIN ".MAIN_DB_PREFIX."user AS u ON u.rowid = t.fk_user WHERE ct.sync_status <> 3 ORDER BY u.lastname");
 while ($tq && ($x = $db->fetch_object($tq))) {
 	$teachers[(int) $x->fk_course][] = dol_escape_htmltag(trim($x->firstname.' '.$x->lastname) ?: $x->login).((int) $x->sync_status === 0 ? ' <span class="opacitymedium">('.$langs->trans('SchoolStatusPending').')</span>' : '');
 }

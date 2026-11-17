@@ -116,22 +116,22 @@ class SchoolClassTool extends SchoolMcpTool
 		$id = $this->argInt($args, 'id');
 		$classes = new SchoolClass($this->db);
 		$rows = array();
-		foreach ($this->rows("SELECT c.rowid, c.ref, c.label, c.level, c.date_start, c.date_end, c.fk_homeroom_teacher, c.status, c.chamilo_id, c.sync_status, c.last_error FROM {$P}school_class AS c WHERE c.entity = ".$this->entity().($id > 0 ? " AND c.rowid = ".$id : '')." ORDER BY c.label LIMIT ".$this->limit($args)) as $o) {
+		foreach ($this->rows("SELECT c.rowid, c.ref, c.label, c.level, c.date_start, c.date_end, c.fk_homeroom_teacher, c.status, c.chamilo_id, c.sync_status, c.last_error FROM {$P}chamilo_class AS c WHERE c.entity = ".$this->entity().($id > 0 ? " AND c.rowid = ".$id : '')." ORDER BY c.label LIMIT ".$this->limit($args)) as $o) {
 			$cid = (int) $o->rowid;
 			$row = array('id' => $cid, 'ref' => (string) $o->ref, 'label' => (string) $o->label, 'level' => (string) $o->level, 'start' => $o->date_start ? substr((string) $o->date_start, 0, 10) : null, 'end' => $o->date_end ? substr((string) $o->date_end, 0, 10) : null,
 				'homeroom_teacher_id' => $o->fk_homeroom_teacher ? (int) $o->fk_homeroom_teacher : null, 'active' => (int) $o->status === 1, 'chamilo_id' => $o->chamilo_id !== null ? (int) $o->chamilo_id : null,
 				'sync_status' => (int) $o->sync_status, 'last_error' => $o->last_error, 'current_members' => count($classes->currentMemberIds($cid)));
 			if ($id > 0) {
 				$members = array();
-				foreach ($this->rows("SELECT cs.rowid, cs.fk_student, cs.date_start, cs.date_end, s.ref, s.firstname, s.lastname FROM {$P}school_class_student AS cs INNER JOIN {$P}school_student AS s ON s.rowid = cs.fk_student WHERE cs.fk_class = ".$cid." ORDER BY s.lastname, s.firstname") as $m) {
+				foreach ($this->rows("SELECT cs.rowid, cs.fk_student, cs.date_start, cs.date_end, s.ref, s.firstname, s.lastname FROM {$P}chamilo_class_student AS cs INNER JOIN {$P}chamilo_student AS s ON s.rowid = cs.fk_student WHERE cs.fk_class = ".$cid." ORDER BY s.lastname, s.firstname") as $m) {
 					$members[] = array('member_id' => (int) $m->rowid, 'student_id' => (int) $m->fk_student, 'name' => trim($m->firstname.' '.$m->lastname), 'from' => $m->date_start ? substr((string) $m->date_start, 0, 10) : null, 'until' => $m->date_end ? substr((string) $m->date_end, 0, 10) : null);
 				}
 				$sessions = array();
-				foreach ($this->rows("SELECT cs.fk_session, p.label FROM {$P}school_class_session AS cs INNER JOIN {$P}school_session AS s ON s.rowid = cs.fk_session LEFT JOIN {$P}product AS p ON p.rowid = s.fk_product WHERE cs.fk_class = ".$cid) as $s) {
+				foreach ($this->rows("SELECT cs.fk_session, p.label FROM {$P}chamilo_class_session AS cs INNER JOIN {$P}chamilo_session AS s ON s.rowid = cs.fk_session LEFT JOIN {$P}product AS p ON p.rowid = s.fk_product WHERE cs.fk_class = ".$cid) as $s) {
 					$sessions[] = array('session_id' => (int) $s->fk_session, 'label' => (string) $s->label);
 				}
 				$activities = array();
-				foreach ($this->rows("SELECT a.rowid, a.label, a.date_activity, a.unit_price, a.fk_product, a.status FROM {$P}school_class_activity AS a WHERE a.fk_class = ".$cid." ORDER BY a.date_activity DESC") as $a) {
+				foreach ($this->rows("SELECT a.rowid, a.label, a.date_activity, a.unit_price, a.fk_product, a.status FROM {$P}chamilo_class_activity AS a WHERE a.fk_class = ".$cid." ORDER BY a.date_activity DESC") as $a) {
 					$activities[] = array('activity_id' => (int) $a->rowid, 'label' => (string) $a->label, 'date' => substr((string) $a->date_activity, 0, 10), 'price' => (float) $a->unit_price, 'product_id' => $a->fk_product ? (int) $a->fk_product : null, 'invoiced' => (int) $a->status === 1);
 				}
 				$row += array('members' => $members, 'sessions' => $sessions, 'activities' => $activities);
@@ -187,7 +187,7 @@ class SchoolClassTool extends SchoolMcpTool
 	protected function run_update_school_class(array $args): array
 	{
 		$id = $this->argInt($args, 'class_id');
-		$cur = $this->rows("SELECT label, level, date_start, date_end, fk_homeroom_teacher, status FROM ".MAIN_DB_PREFIX."school_class WHERE rowid = ".$id." AND entity = ".$this->entity());
+		$cur = $this->rows("SELECT label, level, date_start, date_end, fk_homeroom_teacher, status FROM ".MAIN_DB_PREFIX."chamilo_class WHERE rowid = ".$id." AND entity = ".$this->entity());
 		if (!$cur) {
 			return $this->fail('SchoolErrNotFound');
 		}
@@ -226,7 +226,7 @@ class SchoolClassTool extends SchoolMcpTool
 	protected function run_remove_school_class_student(array $args): array
 	{
 		$id = $this->argInt($args, 'member_id');
-		if (!$this->rows("SELECT cs.rowid FROM ".MAIN_DB_PREFIX."school_class_student AS cs INNER JOIN ".MAIN_DB_PREFIX."school_class AS c ON c.rowid = cs.fk_class WHERE cs.rowid = ".$id." AND c.entity = ".$this->entity())) {
+		if (!$this->rows("SELECT cs.rowid FROM ".MAIN_DB_PREFIX."chamilo_class_student AS cs INNER JOIN ".MAIN_DB_PREFIX."chamilo_class AS c ON c.rowid = cs.fk_class WHERE cs.rowid = ".$id." AND c.entity = ".$this->entity())) {
 			return $this->fail('SchoolErrNotFound');
 		}
 		$error = (new SchoolClass($this->db))->removeStudent($id);
@@ -287,7 +287,7 @@ class SchoolClassTool extends SchoolMcpTool
 	protected function run_delete_school_class_activity(array $args): array
 	{
 		$id = $this->argInt($args, 'activity_id');
-		if (!$this->rows("SELECT rowid FROM ".MAIN_DB_PREFIX."school_class_activity WHERE rowid = ".$id." AND entity = ".$this->entity())) {
+		if (!$this->rows("SELECT rowid FROM ".MAIN_DB_PREFIX."chamilo_class_activity WHERE rowid = ".$id." AND entity = ".$this->entity())) {
 			return $this->fail('SchoolErrNotFound');
 		}
 		$error = (new SchoolBilling($this->db))->deleteActivity($id);

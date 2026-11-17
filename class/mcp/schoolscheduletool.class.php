@@ -132,12 +132,12 @@ class SchoolScheduleTool extends SchoolMcpTool
 		$P = MAIN_DB_PREFIX;
 		$rows = array();
 		if ($this->argBool($args, 'available')) {
-			foreach ($this->rows("SELECT x.rowid, x.ref, x.max_users FROM {$P}resource AS x WHERE x.entity IN (".getEntity('resource').") AND x.rowid NOT IN (SELECT fk_resource FROM {$P}school_room WHERE entity = ".$this->entity().") ORDER BY x.ref LIMIT ".$this->limit($args)) as $o) {
+			foreach ($this->rows("SELECT x.rowid, x.ref, x.max_users FROM {$P}resource AS x WHERE x.entity IN (".getEntity('resource').") AND x.rowid NOT IN (SELECT fk_resource FROM {$P}chamilo_room WHERE entity = ".$this->entity().") ORDER BY x.ref LIMIT ".$this->limit($args)) as $o) {
 				$rows[] = array('resource_id' => (int) $o->rowid, 'ref' => (string) $o->ref, 'max_users' => $o->max_users !== null ? (int) $o->max_users : null);
 			}
 			return $rows;
 		}
-		foreach ($this->rows("SELECT r.rowid, r.fk_resource, r.fk_branch, r.floor_number, r.chamilo_room_id, r.sync_status, r.last_error, x.ref, x.description, x.max_users FROM {$P}school_room AS r INNER JOIN {$P}resource AS x ON x.rowid = r.fk_resource WHERE r.entity = ".$this->entity()." ORDER BY x.ref LIMIT ".$this->limit($args)) as $o) {
+		foreach ($this->rows("SELECT r.rowid, r.fk_resource, r.fk_branch, r.floor_number, r.chamilo_room_id, r.sync_status, r.last_error, x.ref, x.description, x.max_users FROM {$P}chamilo_room AS r INNER JOIN {$P}resource AS x ON x.rowid = r.fk_resource WHERE r.entity = ".$this->entity()." ORDER BY x.ref LIMIT ".$this->limit($args)) as $o) {
 			$rows[] = array('id' => (int) $o->rowid, 'resource_id' => (int) $o->fk_resource, 'ref' => (string) $o->ref, 'description' => (string) $o->description, 'capacity' => $o->max_users !== null ? (int) $o->max_users : null,
 				'branch_id' => $o->fk_branch !== null ? (int) $o->fk_branch : null, 'floor' => $o->floor_number !== null ? (int) $o->floor_number : null, 'chamilo_room_id' => $o->chamilo_room_id !== null ? (int) $o->chamilo_room_id : null, 'sync_status' => (int) $o->sync_status, 'last_error' => $o->last_error);
 		}
@@ -169,7 +169,7 @@ class SchoolScheduleTool extends SchoolMcpTool
 	protected function run_update_school_room(array $args): array
 	{
 		$id = $this->argInt($args, 'room_id');
-		$cur = $this->rows("SELECT r.floor_number, x.max_users FROM ".MAIN_DB_PREFIX."school_room AS r INNER JOIN ".MAIN_DB_PREFIX."resource AS x ON x.rowid = r.fk_resource WHERE r.rowid = ".$id." AND r.entity = ".$this->entity());
+		$cur = $this->rows("SELECT r.floor_number, x.max_users FROM ".MAIN_DB_PREFIX."chamilo_room AS r INNER JOIN ".MAIN_DB_PREFIX."resource AS x ON x.rowid = r.fk_resource WHERE r.rowid = ".$id." AND r.entity = ".$this->entity());
 		if (!$cur) {
 			return $this->fail('SchoolErrNotFound');
 		}
@@ -187,7 +187,7 @@ class SchoolScheduleTool extends SchoolMcpTool
 	{
 		$P = MAIN_DB_PREFIX;
 		$rows = array();
-		foreach ($this->rows("SELECT b.*, (SELECT COUNT(*) FROM {$P}school_room AS r WHERE r.fk_branch = b.rowid) AS nbrooms FROM {$P}school_branch AS b WHERE b.entity = ".$this->entity()." ORDER BY b.label LIMIT ".$this->limit($args)) as $o) {
+		foreach ($this->rows("SELECT b.*, (SELECT COUNT(*) FROM {$P}chamilo_room AS r WHERE r.fk_branch = b.rowid) AS nbrooms FROM {$P}chamilo_branch AS b WHERE b.entity = ".$this->entity()." ORDER BY b.label LIMIT ".$this->limit($args)) as $o) {
 			$rows[] = array('id' => (int) $o->rowid, 'label' => (string) $o->label, 'description' => (string) $o->description, 'admin_name' => (string) $o->admin_name, 'admin_email' => (string) $o->admin_email, 'admin_phone' => (string) $o->admin_phone,
 				'rooms' => (int) $o->nbrooms, 'chamilo_branch_id' => $o->chamilo_branch_id !== null ? (int) $o->chamilo_branch_id : null, 'sync_status' => (int) $o->sync_status, 'last_error' => $o->last_error);
 		}
@@ -211,7 +211,7 @@ class SchoolScheduleTool extends SchoolMcpTool
 	protected function run_update_school_branch(array $args): array
 	{
 		$id = $this->argInt($args, 'branch_id');
-		$cur = $this->rows("SELECT label, description, admin_name, admin_email, admin_phone FROM ".MAIN_DB_PREFIX."school_branch WHERE rowid = ".$id." AND entity = ".$this->entity());
+		$cur = $this->rows("SELECT label, description, admin_name, admin_email, admin_phone FROM ".MAIN_DB_PREFIX."chamilo_branch WHERE rowid = ".$id." AND entity = ".$this->entity());
 		if (!$cur) {
 			return $this->fail('SchoolErrNotFound');
 		}
@@ -267,12 +267,12 @@ class SchoolScheduleTool extends SchoolMcpTool
 		}
 		$rows = array();
 		foreach ($this->rows("SELECT o.rowid, o.fk_session, o.fk_course, o.fk_room, o.date_start, o.date_end, o.status, o.sync_status, o.last_error, o.attendance_done, pc.label AS course_label, ps.label AS session_label, x.ref AS room_ref,"
-			." (SELECT COUNT(*) FROM {$P}school_presence AS pr WHERE pr.fk_occurrence = o.rowid AND pr.presence = 1) AS n_present,"
-			." (SELECT COUNT(*) FROM {$P}school_presence AS pr WHERE pr.fk_occurrence = o.rowid AND pr.presence IN (2, 3)) AS n_late,"
-			." (SELECT COUNT(*) FROM {$P}school_presence AS pr WHERE pr.fk_occurrence = o.rowid AND pr.presence IN (0, 4)) AS n_absent"
-			." FROM {$P}school_occurrence AS o INNER JOIN {$P}school_course AS c ON c.rowid = o.fk_course LEFT JOIN {$P}product AS pc ON pc.rowid = c.fk_product"
-			." LEFT JOIN {$P}school_session AS s ON s.rowid = o.fk_session AND o.fk_session > 0 LEFT JOIN {$P}product AS ps ON ps.rowid = s.fk_product"
-			." LEFT JOIN {$P}school_room AS r ON r.rowid = o.fk_room LEFT JOIN {$P}resource AS x ON x.rowid = r.fk_resource"
+			." (SELECT COUNT(*) FROM {$P}chamilo_presence AS pr WHERE pr.fk_occurrence = o.rowid AND pr.presence = 1) AS n_present,"
+			." (SELECT COUNT(*) FROM {$P}chamilo_presence AS pr WHERE pr.fk_occurrence = o.rowid AND pr.presence IN (2, 3)) AS n_late,"
+			." (SELECT COUNT(*) FROM {$P}chamilo_presence AS pr WHERE pr.fk_occurrence = o.rowid AND pr.presence IN (0, 4)) AS n_absent"
+			." FROM {$P}chamilo_occurrence AS o INNER JOIN {$P}chamilo_course AS c ON c.rowid = o.fk_course LEFT JOIN {$P}product AS pc ON pc.rowid = c.fk_product"
+			." LEFT JOIN {$P}chamilo_session AS s ON s.rowid = o.fk_session AND o.fk_session > 0 LEFT JOIN {$P}product AS ps ON ps.rowid = s.fk_product"
+			." LEFT JOIN {$P}chamilo_room AS r ON r.rowid = o.fk_room LEFT JOIN {$P}resource AS x ON x.rowid = r.fk_resource"
 			." WHERE o.entity = ".$this->entity()." AND ".$where." ORDER BY (o.status = ".SchoolSchedule::TO_REMOVE."), o.date_start LIMIT ".$this->limit($args)) as $o) {
 			$rows[] = array('id' => (int) $o->rowid, 'session_id' => (int) $o->fk_session ?: null, 'session' => $o->session_label, 'course_id' => (int) $o->fk_course, 'course' => (string) $o->course_label,
 				'room_id' => $o->fk_room ? (int) $o->fk_room : null, 'room' => $o->room_ref, 'start' => $this->iso($o->date_start), 'end' => $this->iso($o->date_end),
@@ -336,7 +336,7 @@ class SchoolScheduleTool extends SchoolMcpTool
 			return $this->fail('day must be YYYY-MM-DD');
 		}
 		$id = $this->argInt($args, 'date_id');
-		if (!$this->rows("SELECT rowid FROM ".MAIN_DB_PREFIX."school_occurrence WHERE rowid = ".$id." AND entity = ".$this->entity())) {
+		if (!$this->rows("SELECT rowid FROM ".MAIN_DB_PREFIX."chamilo_occurrence WHERE rowid = ".$id." AND entity = ".$this->entity())) {
 			return $this->fail('SchoolErrNotFound');
 		}
 		$res = (new SchoolSchedule($this->db))->update($id, $day, $this->argString($args, 'start_time'), $this->argInt($args, 'minutes'), $this->argInt($args, 'room_id'));
@@ -359,7 +359,7 @@ class SchoolScheduleTool extends SchoolMcpTool
 	protected function run_delete_school_date(array $args): array
 	{
 		$id = $this->argInt($args, 'date_id');
-		if (!$this->rows("SELECT rowid FROM ".MAIN_DB_PREFIX."school_occurrence WHERE rowid = ".$id." AND entity = ".$this->entity())) {
+		if (!$this->rows("SELECT rowid FROM ".MAIN_DB_PREFIX."chamilo_occurrence WHERE rowid = ".$id." AND entity = ".$this->entity())) {
 			return $this->fail('SchoolErrNotFound');
 		}
 		$error = (new SchoolSchedule($this->db))->delete($id);

@@ -119,16 +119,16 @@ class SchoolParent
 		}
 
 		// The Chamilo account of the parent: queued once, until it exists.
-		$g = $this->db->query("SELECT rowid, chamilo_user_id FROM ".$P."school_guardian WHERE entity = ".$entity." AND fk_socpeople = ".$contactId);
+		$g = $this->db->query("SELECT rowid, chamilo_user_id FROM ".$P."chamilo_guardian WHERE entity = ".$entity." AND fk_socpeople = ".$contactId);
 		$row = $g ? $this->db->fetch_object($g) : null;
 		if ($row) {
 			$guardianId = (int) $row->rowid;
 			$needsAccount = (int) $row->chamilo_user_id <= 0;
 		} else {
-			if (!$this->db->query("INSERT INTO ".$P."school_guardian (entity, fk_socpeople, sync_status, datec) VALUES (".$entity.", ".$contactId.", 0, '".$this->db->idate(dol_now())."')")) {
+			if (!$this->db->query("INSERT INTO ".$P."chamilo_guardian (entity, fk_socpeople, sync_status, datec) VALUES (".$entity.", ".$contactId.", 0, '".$this->db->idate(dol_now())."')")) {
 				return $fail($this->db->lasterror());
 			}
-			$guardianId = (int) $this->db->last_insert_id($P.'school_guardian');
+			$guardianId = (int) $this->db->last_insert_id($P.'chamilo_guardian');
 			$needsAccount = true;
 		}
 		if ($needsAccount) {
@@ -138,7 +138,7 @@ class SchoolParent
 		// The children: they follow through this parent in Chamilo. A child already linked keeps its link as it is.
 		$students = new SchoolStudent($this->db);
 		foreach (array_unique(array_map('intval', $studentIds)) as $sid) {
-			if ($sid <= 0 || $this->one("SELECT rowid FROM ".$P."school_student WHERE entity = ".$entity." AND rowid = ".$sid) <= 0) {
+			if ($sid <= 0 || $this->one("SELECT rowid FROM ".$P."chamilo_student WHERE entity = ".$entity." AND rowid = ".$sid) <= 0) {
 				continue;
 			}
 			$err = $students->addParent($sid, $socid, $contactId, $relation, $isPayer, 0.0, true);

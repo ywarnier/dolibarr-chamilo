@@ -62,14 +62,14 @@ class SchoolClass
 		if ($check !== '') {
 			return array('id' => 0, 'error' => $check);
 		}
-		$sql = "INSERT INTO ".MAIN_DB_PREFIX."school_class (entity, ref, label, level, date_start, date_end, fk_homeroom_teacher, status, sync_status, datec, fk_user_creat) VALUES ("
+		$sql = "INSERT INTO ".MAIN_DB_PREFIX."chamilo_class (entity, ref, label, level, date_start, date_end, fk_homeroom_teacher, status, sync_status, datec, fk_user_creat) VALUES ("
 			.((int) $conf->entity).", '".$this->db->escape('tmp'.uniqid())."', '".$this->db->escape(trim($label))."', ".$this->text($level).", ".$this->date($start).", ".$this->date($end).", "
 			.($homeroom > 0 ? $homeroom : 'NULL').", ".self::ACTIVE.", 0, '".$this->db->idate(dol_now())."', ".((int) ($user->id ?? 0)).")";
 		if (!$this->db->query($sql)) {
 			return array('id' => 0, 'error' => $this->db->lasterror());
 		}
-		$id = (int) $this->db->last_insert_id(MAIN_DB_PREFIX.'school_class');
-		$this->db->query("UPDATE ".MAIN_DB_PREFIX."school_class SET ref = 'CLS".str_pad((string) $id, 4, '0', STR_PAD_LEFT)."' WHERE rowid = ".$id);
+		$id = (int) $this->db->last_insert_id(MAIN_DB_PREFIX.'chamilo_class');
+		$this->db->query("UPDATE ".MAIN_DB_PREFIX."chamilo_class SET ref = 'CLS".str_pad((string) $id, 4, '0', STR_PAD_LEFT)."' WHERE rowid = ".$id);
 		$this->queue($id);
 		return array('id' => $id, 'error' => '');
 	}
@@ -90,7 +90,7 @@ class SchoolClass
 		if ($check !== '') {
 			return $check;
 		}
-		$sql = "UPDATE ".MAIN_DB_PREFIX."school_class SET label = '".$this->db->escape(trim($label))."', level = ".$this->text($level).", date_start = ".$this->date($start).", date_end = ".$this->date($end)
+		$sql = "UPDATE ".MAIN_DB_PREFIX."chamilo_class SET label = '".$this->db->escape(trim($label))."', level = ".$this->text($level).", date_start = ".$this->date($start).", date_end = ".$this->date($end)
 			.", fk_homeroom_teacher = ".($homeroom > 0 ? $homeroom : 'NULL').", status = ".($active ? self::ACTIVE : self::ARCHIVED)." WHERE rowid = ".$id;
 		if (!$this->db->query($sql)) {
 			return $this->db->lasterror();
@@ -114,14 +114,14 @@ class SchoolClass
 		}
 		$today = dol_print_date(dol_now(), '%Y-%m-%d');
 		$start = $start !== null && $this->isDate($start) ? $start : $today;
-		$st = $this->db->query("SELECT rowid FROM ".MAIN_DB_PREFIX."school_student WHERE rowid = ".$studentId);
+		$st = $this->db->query("SELECT rowid FROM ".MAIN_DB_PREFIX."chamilo_student WHERE rowid = ".$studentId);
 		if (!$st || !$this->db->fetch_object($st)) {
 			return 'SchoolErrNotFound';
 		}
 		if (in_array($studentId, $this->currentMemberIds($classId), true)) {
 			return 'SchoolErrAlreadyMember';
 		}
-		$sql = "INSERT INTO ".MAIN_DB_PREFIX."school_class_student (fk_class, fk_student, date_start) VALUES (".$classId.", ".$studentId.", '".$this->db->escape($start)."')";
+		$sql = "INSERT INTO ".MAIN_DB_PREFIX."chamilo_class_student (fk_class, fk_student, date_start) VALUES (".$classId.", ".$studentId.", '".$this->db->escape($start)."')";
 		if (!$this->db->query($sql)) {
 			return $this->db->lasterror();
 		}
@@ -138,15 +138,15 @@ class SchoolClass
 	 */
 	public function removeStudent(int $memberId): string
 	{
-		$resql = $this->db->query("SELECT fk_class FROM ".MAIN_DB_PREFIX."school_class_student WHERE rowid = ".$memberId);
+		$resql = $this->db->query("SELECT fk_class FROM ".MAIN_DB_PREFIX."chamilo_class_student WHERE rowid = ".$memberId);
 		$row = $resql ? $this->db->fetch_object($resql) : null;
 		if (!$row) {
 			return 'SchoolErrNotFound';
 		}
 		$yesterday = dol_print_date(dol_now() - 86400, '%Y-%m-%d');
 		// A membership that starts today or later is simply cancelled: it never counted.
-		$this->db->query("DELETE FROM ".MAIN_DB_PREFIX."school_class_student WHERE rowid = ".$memberId." AND date_start > '".$this->db->escape($yesterday)."'");
-		$this->db->query("UPDATE ".MAIN_DB_PREFIX."school_class_student SET date_end = '".$this->db->escape($yesterday)."' WHERE rowid = ".$memberId." AND (date_end IS NULL OR date_end > '".$this->db->escape($yesterday)."')");
+		$this->db->query("DELETE FROM ".MAIN_DB_PREFIX."chamilo_class_student WHERE rowid = ".$memberId." AND date_start > '".$this->db->escape($yesterday)."'");
+		$this->db->query("UPDATE ".MAIN_DB_PREFIX."chamilo_class_student SET date_end = '".$this->db->escape($yesterday)."' WHERE rowid = ".$memberId." AND (date_end IS NULL OR date_end > '".$this->db->escape($yesterday)."')");
 		$this->queue((int) $row->fk_class);
 		return '';
 	}
@@ -161,15 +161,15 @@ class SchoolClass
 		if (!$this->exists($classId)) {
 			return 'SchoolErrNotFound';
 		}
-		$s = $this->db->query("SELECT rowid FROM ".MAIN_DB_PREFIX."school_session WHERE rowid = ".$sessionId);
+		$s = $this->db->query("SELECT rowid FROM ".MAIN_DB_PREFIX."chamilo_session WHERE rowid = ".$sessionId);
 		if (!$s || !$this->db->fetch_object($s)) {
 			return 'SchoolErrNotFound';
 		}
-		$exists = $this->db->query("SELECT rowid FROM ".MAIN_DB_PREFIX."school_class_session WHERE fk_class = ".$classId." AND fk_session = ".$sessionId);
+		$exists = $this->db->query("SELECT rowid FROM ".MAIN_DB_PREFIX."chamilo_class_session WHERE fk_class = ".$classId." AND fk_session = ".$sessionId);
 		if ($exists && $this->db->fetch_object($exists)) {
 			return 'SchoolErrSessionAlreadyInClass';
 		}
-		if (!$this->db->query("INSERT INTO ".MAIN_DB_PREFIX."school_class_session (fk_class, fk_session) VALUES (".$classId.", ".$sessionId.")")) {
+		if (!$this->db->query("INSERT INTO ".MAIN_DB_PREFIX."chamilo_class_session (fk_class, fk_session) VALUES (".$classId.", ".$sessionId.")")) {
 			return $this->db->lasterror();
 		}
 		$this->queue($classId);
@@ -183,7 +183,7 @@ class SchoolClass
 	 */
 	public function removeSession(int $classId, int $sessionId): string
 	{
-		$this->db->query("DELETE FROM ".MAIN_DB_PREFIX."school_class_session WHERE fk_class = ".$classId." AND fk_session = ".$sessionId);
+		$this->db->query("DELETE FROM ".MAIN_DB_PREFIX."chamilo_class_session WHERE fk_class = ".$classId." AND fk_session = ".$sessionId);
 		$this->queue($classId);
 		return '';
 	}
@@ -195,7 +195,7 @@ class SchoolClass
 	 */
 	public function queueUpdatesForStudent(int $studentId): void
 	{
-		$resql = $this->db->query("SELECT DISTINCT fk_class FROM ".MAIN_DB_PREFIX."school_class_student WHERE fk_student = ".$studentId);
+		$resql = $this->db->query("SELECT DISTINCT fk_class FROM ".MAIN_DB_PREFIX."chamilo_class_student WHERE fk_student = ".$studentId);
 		while ($resql && ($o = $this->db->fetch_object($resql))) {
 			$this->queue((int) $o->fk_class);
 		}
@@ -232,7 +232,7 @@ class SchoolClass
 		if ($from === '') {
 			return $fail('SchoolErrNoSender');
 		}
-		$q = $this->db->query("SELECT label FROM ".MAIN_DB_PREFIX."school_class WHERE rowid = ".$classId." AND entity = ".((int) $GLOBALS['conf']->entity));
+		$q = $this->db->query("SELECT label FROM ".MAIN_DB_PREFIX."chamilo_class WHERE rowid = ".$classId." AND entity = ".((int) $GLOBALS['conf']->entity));
 		$class = $q ? $this->db->fetch_object($q) : null;
 		if (!$class) {
 			return $fail('SchoolErrNotFound');
@@ -261,7 +261,7 @@ class SchoolClass
 	private function exists(int $classId): bool
 	{
 		global $conf;
-		$q = $this->db->query("SELECT rowid FROM ".MAIN_DB_PREFIX."school_class WHERE rowid = ".$classId." AND entity = ".((int) $conf->entity));
+		$q = $this->db->query("SELECT rowid FROM ".MAIN_DB_PREFIX."chamilo_class WHERE rowid = ".$classId." AND entity = ".((int) $conf->entity));
 		return $q && $this->db->fetch_object($q);
 	}
 
@@ -273,7 +273,7 @@ class SchoolClass
 	{
 		$today = dol_print_date(dol_now(), '%Y-%m-%d');
 		$ids = array();
-		$resql = $this->db->query("SELECT fk_student, date_start, date_end FROM ".MAIN_DB_PREFIX."school_class_student WHERE fk_class = ".$classId);
+		$resql = $this->db->query("SELECT fk_student, date_start, date_end FROM ".MAIN_DB_PREFIX."chamilo_class_student WHERE fk_class = ".$classId);
 		while ($resql && ($o = $this->db->fetch_object($resql))) {
 			if (schoolIsCurrentMember($o->date_start ? (string) $o->date_start : null, $o->date_end ? (string) $o->date_end : null, $today)) {
 				$ids[] = (int) $o->fk_student;
@@ -297,7 +297,7 @@ class SchoolClass
 		}
 		$P = MAIN_DB_PREFIX;
 		$sql = "SELECT sp.fk_soc AS id, s.nom AS name, s.email AS soc_email, c.rowid AS contact_id, c.email AS contact_email, c.firstname AS contact_firstname, c.lastname AS contact_lastname"
-			." FROM ".$P."school_student_parent AS sp INNER JOIN ".$P."societe AS s ON s.rowid = sp.fk_soc LEFT JOIN ".$P."socpeople AS c ON c.rowid = sp.fk_socpeople"
+			." FROM ".$P."chamilo_student_parent AS sp INNER JOIN ".$P."societe AS s ON s.rowid = sp.fk_soc LEFT JOIN ".$P."socpeople AS c ON c.rowid = sp.fk_socpeople"
 			." WHERE sp.fk_student IN (".implode(',', array_map('intval', $ids)).") AND sp.chamilo_follow <> 2 AND s.status = 1 ORDER BY sp.is_payer DESC, s.nom";
 		$out = array();
 		$resql = $this->db->query($sql);
@@ -334,7 +334,7 @@ class SchoolClass
 			return 'SchoolErrClassDateOrder';
 		}
 		if ($homeroom > 0) {
-			$t = $this->db->query("SELECT rowid FROM ".MAIN_DB_PREFIX."school_teacher WHERE rowid = ".$homeroom);
+			$t = $this->db->query("SELECT rowid FROM ".MAIN_DB_PREFIX."chamilo_teacher WHERE rowid = ".$homeroom);
 			if (!$t || !$this->db->fetch_object($t)) {
 				return 'SchoolErrNotFound';
 			}

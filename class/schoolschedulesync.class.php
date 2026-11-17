@@ -60,13 +60,13 @@ class SchoolScheduleSync
 	{
 		$P = MAIN_DB_PREFIX;
 		$fail = function (string $error, bool $retryable) use ($occurrenceId, $P): array {
-			$this->db->query("UPDATE ".$P."school_occurrence SET sync_status = 2, last_error = '".$this->db->escape(dol_substr($error, 0, 2000))."' WHERE rowid = ".$occurrenceId);
+			$this->db->query("UPDATE ".$P."chamilo_occurrence SET sync_status = 2, last_error = '".$this->db->escape(dol_substr($error, 0, 2000))."' WHERE rowid = ".$occurrenceId);
 			return array('ok' => false, 'error' => $error, 'retryable' => $retryable, 'hash' => '');
 		};
 
-		$sql = "SELECT o.*, c.chamilo_id AS cid, s.chamilo_id AS sid, r.chamilo_room_id AS rid FROM ".$P."school_occurrence AS o"
-			." INNER JOIN ".$P."school_course AS c ON c.rowid = o.fk_course LEFT JOIN ".$P."school_session AS s ON s.rowid = o.fk_session AND o.fk_session > 0"
-			." LEFT JOIN ".$P."school_room AS r ON r.rowid = o.fk_room WHERE o.rowid = ".$occurrenceId;
+		$sql = "SELECT o.*, c.chamilo_id AS cid, s.chamilo_id AS sid, r.chamilo_room_id AS rid FROM ".$P."chamilo_occurrence AS o"
+			." INNER JOIN ".$P."chamilo_course AS c ON c.rowid = o.fk_course LEFT JOIN ".$P."chamilo_session AS s ON s.rowid = o.fk_session AND o.fk_session > 0"
+			." LEFT JOIN ".$P."chamilo_room AS r ON r.rowid = o.fk_room WHERE o.rowid = ".$occurrenceId;
 		$resql = $this->db->query($sql);
 		$o = $resql ? $this->db->fetch_object($resql) : null;
 		if (!$o) {
@@ -76,8 +76,8 @@ class SchoolScheduleSync
 
 		// A date that Chamilo never had has nothing to remove.
 		if ($remove && (int) $o->chamilo_calendar_id <= 0) {
-			$this->db->query("DELETE FROM ".$P."school_presence WHERE fk_occurrence = ".$occurrenceId);
-			$this->db->query("DELETE FROM ".$P."school_occurrence WHERE rowid = ".$occurrenceId);
+			$this->db->query("DELETE FROM ".$P."chamilo_presence WHERE fk_occurrence = ".$occurrenceId);
+			$this->db->query("DELETE FROM ".$P."chamilo_occurrence WHERE rowid = ".$occurrenceId);
 			return $this->ok('removed');
 		}
 		if ((int) $o->cid <= 0) {
@@ -126,8 +126,8 @@ class SchoolScheduleSync
 				return $fail('Remove the date: '.$res['error'], $res['retryable']);
 			}
 		}
-		$this->db->query("DELETE FROM ".MAIN_DB_PREFIX."school_presence WHERE fk_occurrence = ".((int) $o->rowid));
-		$this->db->query("DELETE FROM ".MAIN_DB_PREFIX."school_occurrence WHERE rowid = ".((int) $o->rowid));
+		$this->db->query("DELETE FROM ".MAIN_DB_PREFIX."chamilo_presence WHERE fk_occurrence = ".((int) $o->rowid));
+		$this->db->query("DELETE FROM ".MAIN_DB_PREFIX."chamilo_occurrence WHERE rowid = ".((int) $o->rowid));
 		return $this->ok('removed');
 	}
 
@@ -178,7 +178,7 @@ class SchoolScheduleSync
 				return $fail('Read the dates of the attendance in Chamilo failed', true);
 			}
 			$taken = array();
-			$q = $this->db->query("SELECT chamilo_calendar_id FROM {$P}school_occurrence WHERE chamilo_calendar_id IS NOT NULL AND rowid <> ".$id);
+			$q = $this->db->query("SELECT chamilo_calendar_id FROM {$P}chamilo_occurrence WHERE chamilo_calendar_id IS NOT NULL AND rowid <> ".$id);
 			while ($q && ($x = $this->db->fetch_object($q))) {
 				$taken[(int) $x->chamilo_calendar_id] = true;
 			}
@@ -191,7 +191,7 @@ class SchoolScheduleSync
 			if ($newId <= 0) {
 				return $fail('Chamilo did not return the date that was added', false);
 			}
-			$this->db->query("UPDATE {$P}school_occurrence SET chamilo_calendar_id = ".$newId." WHERE rowid = ".$id);
+			$this->db->query("UPDATE {$P}chamilo_occurrence SET chamilo_calendar_id = ".$newId." WHERE rowid = ".$id);
 		} else {
 			$sameStart = strtotime((string) ($current['dateTime'] ?? '')) === $start;
 			$sameLength = (int) ($current['duration'] ?? 0) === $minutes;
@@ -209,7 +209,7 @@ class SchoolScheduleSync
 			}
 		}
 
-		$this->db->query("UPDATE {$P}school_occurrence SET sync_status = 1, last_sync = '".$this->db->idate(dol_now())."', last_error = NULL WHERE rowid = ".$id);
+		$this->db->query("UPDATE {$P}chamilo_occurrence SET sync_status = 1, last_sync = '".$this->db->idate(dol_now())."', last_error = NULL WHERE rowid = ".$id);
 		return $this->ok(schoolPayloadHash(array('o' => $id, 'start' => $start, 'minutes' => $minutes, 'room' => $room)));
 	}
 
@@ -235,8 +235,8 @@ class SchoolScheduleSync
 			if ($res['status'] !== 404) {
 				return array('error' => 'Read the attendance: '.$res['error'], 'retryable' => $res['retryable']);
 			}
-			$this->db->query("DELETE FROM {$P}school_attendance WHERE fk_session = {$sessionId} AND fk_course = {$courseId}");
-			$this->db->query("UPDATE {$P}school_occurrence SET chamilo_calendar_id = NULL WHERE fk_session = {$sessionId} AND fk_course = {$courseId}");
+			$this->db->query("DELETE FROM {$P}chamilo_attendance WHERE fk_session = {$sessionId} AND fk_course = {$courseId}");
+			$this->db->query("UPDATE {$P}chamilo_occurrence SET chamilo_calendar_id = NULL WHERE fk_session = {$sessionId} AND fk_course = {$courseId}");
 		}
 
 		$course = $client->request('GET', '/api/courses/'.$ctx['cid']);
@@ -280,7 +280,7 @@ class SchoolScheduleSync
 	private function knownAttendance(int $sessionId, int $courseId): int
 	{
 		global $conf;
-		$r = $this->db->query("SELECT chamilo_attendance_id FROM ".MAIN_DB_PREFIX."school_attendance WHERE entity = ".((int) $conf->entity)." AND fk_session = ".$sessionId." AND fk_course = ".$courseId);
+		$r = $this->db->query("SELECT chamilo_attendance_id FROM ".MAIN_DB_PREFIX."chamilo_attendance WHERE entity = ".((int) $conf->entity)." AND fk_session = ".$sessionId." AND fk_course = ".$courseId);
 		$o = $r ? $this->db->fetch_object($r) : null;
 		return $o ? (int) $o->chamilo_attendance_id : 0;
 	}
@@ -293,7 +293,7 @@ class SchoolScheduleSync
 	private function saveAttendance(int $sessionId, int $courseId, int $iid): void
 	{
 		global $conf;
-		$this->db->query("INSERT INTO ".MAIN_DB_PREFIX."school_attendance (entity, fk_session, fk_course, chamilo_attendance_id, datec) VALUES (".((int) $conf->entity).", ".$sessionId.", ".$courseId.", ".$iid.", '".$this->db->idate(dol_now())."')");
+		$this->db->query("INSERT INTO ".MAIN_DB_PREFIX."chamilo_attendance (entity, fk_session, fk_course, chamilo_attendance_id, datec) VALUES (".((int) $conf->entity).", ".$sessionId.", ".$courseId.", ".$iid.", '".$this->db->idate(dol_now())."')");
 	}
 
 	/**

@@ -66,7 +66,7 @@ class SchoolSchedule
 	 */
 	public function roomConflicts(int $roomId, int $start, int $end, int $excludeActionId = 0): array
 	{
-		$r = $this->db->query("SELECT fk_resource FROM ".MAIN_DB_PREFIX."school_room WHERE rowid = ".$roomId);
+		$r = $this->db->query("SELECT fk_resource FROM ".MAIN_DB_PREFIX."chamilo_room WHERE rowid = ".$roomId);
 		$room = $r ? $this->db->fetch_object($r) : null;
 		if (!$room) {
 			return array();
@@ -105,7 +105,7 @@ class SchoolSchedule
 		if (!$userIds) {
 			return array();
 		}
-		$sql = "SELECT o.rowid, o.date_start, o.date_end, ar.fk_element AS uid FROM ".MAIN_DB_PREFIX."school_occurrence AS o"
+		$sql = "SELECT o.rowid, o.date_start, o.date_end, ar.fk_element AS uid FROM ".MAIN_DB_PREFIX."chamilo_occurrence AS o"
 			." INNER JOIN ".MAIN_DB_PREFIX."actioncomm_resources AS ar ON ar.fk_actioncomm = o.fk_actioncomm AND ar.element_type = 'user'"
 			." WHERE o.entity = ".((int) $conf->entity)." AND o.status = ".self::ACTIVE." AND ar.fk_element IN (".implode(',', array_map('intval', $userIds)).")"
 			.($excludeId > 0 ? " AND o.rowid <> ".$excludeId : '')
@@ -129,8 +129,8 @@ class SchoolSchedule
 	{
 		$P = MAIN_DB_PREFIX;
 		$sql = $sessionId > 0
-			? "SELECT t.fk_user FROM {$P}school_session_teacher AS x INNER JOIN {$P}school_teacher AS t ON t.rowid = x.fk_teacher WHERE x.fk_session = {$sessionId} AND x.fk_course = {$courseId} AND x.sync_status <> 3"
-			: "SELECT t.fk_user FROM {$P}school_course_teacher AS x INNER JOIN {$P}school_teacher AS t ON t.rowid = x.fk_teacher WHERE x.fk_course = {$courseId} AND x.sync_status <> 3";
+			? "SELECT t.fk_user FROM {$P}chamilo_session_teacher AS x INNER JOIN {$P}chamilo_teacher AS t ON t.rowid = x.fk_teacher WHERE x.fk_session = {$sessionId} AND x.fk_course = {$courseId} AND x.sync_status <> 3"
+			: "SELECT t.fk_user FROM {$P}chamilo_course_teacher AS x INNER JOIN {$P}chamilo_teacher AS t ON t.rowid = x.fk_teacher WHERE x.fk_course = {$courseId} AND x.sync_status <> 3";
 		$out = array();
 		$resql = $this->db->query($sql);
 		while ($resql && ($o = $this->db->fetch_object($resql))) {
@@ -152,7 +152,7 @@ class SchoolSchedule
 	public function hasSameStart(int $sessionId, int $courseId, int $start, int $excludeId = 0): bool
 	{
 		$minute = $start - ($start % 60);
-		$sql = "SELECT rowid FROM ".MAIN_DB_PREFIX."school_occurrence WHERE fk_session = ".$sessionId." AND fk_course = ".$courseId." AND status = ".self::ACTIVE
+		$sql = "SELECT rowid FROM ".MAIN_DB_PREFIX."chamilo_occurrence WHERE fk_session = ".$sessionId." AND fk_course = ".$courseId." AND status = ".self::ACTIVE
 			." AND date_start >= '".$this->db->idate($minute)."' AND date_start < '".$this->db->idate($minute + 60)."'".($excludeId > 0 ? " AND rowid <> ".$excludeId : '');
 		$resql = $this->db->query($sql);
 		return $resql && $this->db->fetch_object($resql);
@@ -264,7 +264,7 @@ class SchoolSchedule
 				return array('error' => $this->db->lasterror() ?: 'Error', 'conflicts' => array());
 			}
 		}
-		$sql = "UPDATE ".MAIN_DB_PREFIX."school_occurrence SET date_start = '".$this->db->idate($start)."', date_end = '".$this->db->idate($end)."', fk_room = ".($roomId > 0 ? $roomId : 'NULL')." WHERE rowid = ".$id;
+		$sql = "UPDATE ".MAIN_DB_PREFIX."chamilo_occurrence SET date_start = '".$this->db->idate($start)."', date_end = '".$this->db->idate($end)."', fk_room = ".($roomId > 0 ? $roomId : 'NULL')." WHERE rowid = ".$id;
 		if (!$this->db->query($sql)) {
 			$this->db->rollback();
 			return array('error' => $this->db->lasterror(), 'conflicts' => array());
@@ -295,11 +295,11 @@ class SchoolSchedule
 			}
 		}
 		if ((int) $occ->chamilo_calendar_id > 0) {
-			$this->db->query("UPDATE ".MAIN_DB_PREFIX."school_occurrence SET status = ".self::TO_REMOVE.", fk_actioncomm = NULL WHERE rowid = ".$id);
+			$this->db->query("UPDATE ".MAIN_DB_PREFIX."chamilo_occurrence SET status = ".self::TO_REMOVE.", fk_actioncomm = NULL WHERE rowid = ".$id);
 			(new SyncQueue($this->db))->enqueue('occurrence', $id, 'delete');
 		} else {
-			$this->db->query("DELETE FROM ".MAIN_DB_PREFIX."school_presence WHERE fk_occurrence = ".$id);
-			$this->db->query("DELETE FROM ".MAIN_DB_PREFIX."school_occurrence WHERE rowid = ".$id);
+			$this->db->query("DELETE FROM ".MAIN_DB_PREFIX."chamilo_presence WHERE fk_occurrence = ".$id);
+			$this->db->query("DELETE FROM ".MAIN_DB_PREFIX."chamilo_occurrence WHERE rowid = ".$id);
 		}
 		return '';
 	}
@@ -318,13 +318,13 @@ class SchoolSchedule
 		global $conf;
 		$user = $this->actingUser();
 		$this->db->begin();
-		$sql = "INSERT INTO ".MAIN_DB_PREFIX."school_occurrence (entity, fk_session, fk_course, fk_room, date_start, date_end, status, sync_status, datec, fk_user_creat) VALUES ("
+		$sql = "INSERT INTO ".MAIN_DB_PREFIX."chamilo_occurrence (entity, fk_session, fk_course, fk_room, date_start, date_end, status, sync_status, datec, fk_user_creat) VALUES ("
 			.((int) $conf->entity).", ".$sessionId.", ".$courseId.", ".($roomId > 0 ? $roomId : 'NULL').", '".$this->db->idate($start)."', '".$this->db->idate($end)."', ".self::ACTIVE.", 0, '".$this->db->idate(dol_now())."', ".((int) $user->id).")";
 		if (!$this->db->query($sql)) {
 			$this->db->rollback();
 			return -1;
 		}
-		$id = (int) $this->db->last_insert_id(MAIN_DB_PREFIX.'school_occurrence');
+		$id = (int) $this->db->last_insert_id(MAIN_DB_PREFIX.'chamilo_occurrence');
 
 		$ac = new ActionComm($this->db);
 		$ac->type_code = 'AC_OTH';
@@ -338,7 +338,7 @@ class SchoolSchedule
 		foreach ($teachers as $uid) {
 			$ac->userassigned[$uid] = array('id' => $uid, 'transparency' => 1);
 		}
-		$ac->elementtype = 'school_occurrence@school';
+		$ac->elementtype = 'chamilo_occurrence@school';
 		$ac->fk_element = $id;
 		$acId = $ac->create($user);
 		if ($acId <= 0) {
@@ -349,7 +349,7 @@ class SchoolSchedule
 			$this->db->rollback();
 			return -1;
 		}
-		$this->db->query("UPDATE ".MAIN_DB_PREFIX."school_occurrence SET fk_actioncomm = ".((int) $acId)." WHERE rowid = ".$id);
+		$this->db->query("UPDATE ".MAIN_DB_PREFIX."chamilo_occurrence SET fk_actioncomm = ".((int) $acId)." WHERE rowid = ".$id);
 		$this->db->commit();
 		(new SyncQueue($this->db))->enqueue('occurrence', $id, 'update');
 		return $id;
@@ -364,7 +364,7 @@ class SchoolSchedule
 	 */
 	private function bookRoom(ActionComm $ac, int $roomId): bool
 	{
-		$r = $this->db->query("SELECT fk_resource FROM ".MAIN_DB_PREFIX."school_room WHERE rowid = ".$roomId);
+		$r = $this->db->query("SELECT fk_resource FROM ".MAIN_DB_PREFIX."chamilo_room WHERE rowid = ".$roomId);
 		$room = $r ? $this->db->fetch_object($r) : null;
 		return $room && $ac->add_element_resource((int) $room->fk_resource, 'dolresource', 1, 0) > 0;
 	}
@@ -380,12 +380,12 @@ class SchoolSchedule
 	private function checkInput(int $sessionId, int $courseId, string $time, int $minutes, int $roomId): string
 	{
 		$P = MAIN_DB_PREFIX;
-		$c = $this->db->query("SELECT rowid FROM {$P}school_course WHERE rowid = ".$courseId);
+		$c = $this->db->query("SELECT rowid FROM {$P}chamilo_course WHERE rowid = ".$courseId);
 		if (!$c || !$this->db->fetch_object($c)) {
 			return 'SchoolErrNotFound';
 		}
 		if ($sessionId > 0) {
-			$s = $this->db->query("SELECT 1 FROM {$P}school_session_course WHERE fk_session = {$sessionId} AND fk_course = {$courseId}");
+			$s = $this->db->query("SELECT 1 FROM {$P}chamilo_session_course WHERE fk_session = {$sessionId} AND fk_course = {$courseId}");
 			if (!$s || !$this->db->fetch_object($s)) {
 				return 'SchoolErrCourseNotInSession';
 			}
@@ -397,7 +397,7 @@ class SchoolSchedule
 			return 'SchoolErrDuration';
 		}
 		if ($roomId > 0) {
-			$r = $this->db->query("SELECT rowid FROM {$P}school_room WHERE rowid = ".$roomId);
+			$r = $this->db->query("SELECT rowid FROM {$P}chamilo_room WHERE rowid = ".$roomId);
 			if (!$r || !$this->db->fetch_object($r)) {
 				return 'SchoolErrNotFound';
 			}
@@ -425,11 +425,11 @@ class SchoolSchedule
 	private function label(int $sessionId, int $courseId): string
 	{
 		$P = MAIN_DB_PREFIX;
-		$c = $this->db->query("SELECT p.label FROM {$P}school_course AS c INNER JOIN {$P}product AS p ON p.rowid = c.fk_product WHERE c.rowid = ".$courseId);
+		$c = $this->db->query("SELECT p.label FROM {$P}chamilo_course AS c INNER JOIN {$P}product AS p ON p.rowid = c.fk_product WHERE c.rowid = ".$courseId);
 		$course = $c ? $this->db->fetch_object($c) : null;
 		$label = $course ? (string) $course->label : 'Course';
 		if ($sessionId > 0) {
-			$s = $this->db->query("SELECT p.label FROM {$P}school_session AS s INNER JOIN {$P}product AS p ON p.rowid = s.fk_product WHERE s.rowid = ".$sessionId);
+			$s = $this->db->query("SELECT p.label FROM {$P}chamilo_session AS s INNER JOIN {$P}product AS p ON p.rowid = s.fk_product WHERE s.rowid = ".$sessionId);
 			$session = $s ? $this->db->fetch_object($s) : null;
 			if ($session) {
 				$label = $session->label.' - '.$label;
@@ -444,7 +444,7 @@ class SchoolSchedule
 	 */
 	private function occurrence(int $id)
 	{
-		$resql = $this->db->query("SELECT * FROM ".MAIN_DB_PREFIX."school_occurrence WHERE rowid = ".$id);
+		$resql = $this->db->query("SELECT * FROM ".MAIN_DB_PREFIX."chamilo_occurrence WHERE rowid = ".$id);
 		return $resql ? ($this->db->fetch_object($resql) ?: null) : null;
 	}
 

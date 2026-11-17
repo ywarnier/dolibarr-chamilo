@@ -54,12 +54,12 @@ class SchoolBranch
 		if ($check !== '') {
 			return array('id' => 0, 'error' => $check);
 		}
-		$sql = "INSERT INTO ".MAIN_DB_PREFIX."school_branch (entity, label, description, admin_name, admin_email, admin_phone, sync_status, datec) VALUES ("
+		$sql = "INSERT INTO ".MAIN_DB_PREFIX."chamilo_branch (entity, label, description, admin_name, admin_email, admin_phone, sync_status, datec) VALUES ("
 			.((int) $conf->entity).", '".$this->db->escape(trim($label))."', ".$this->text($description).", ".$this->text($adminName).", ".$this->text($adminEmail).", ".$this->text($adminPhone).", 0, '".$this->db->idate(dol_now())."')";
 		if (!$this->db->query($sql)) {
 			return array('id' => 0, 'error' => $this->db->lasterror());
 		}
-		$id = (int) $this->db->last_insert_id(MAIN_DB_PREFIX.'school_branch');
+		$id = (int) $this->db->last_insert_id(MAIN_DB_PREFIX.'chamilo_branch');
 		(new SyncQueue($this->db))->enqueue('branch', $id, 'update');
 		return array('id' => $id, 'error' => '');
 	}
@@ -75,14 +75,14 @@ class SchoolBranch
 	 */
 	public function update(int $id, string $label, string $description, string $adminName, string $adminEmail, string $adminPhone): string
 	{
-		if ($this->one("SELECT rowid FROM ".MAIN_DB_PREFIX."school_branch WHERE rowid = ".$id) <= 0) {
+		if ($this->one("SELECT rowid FROM ".MAIN_DB_PREFIX."chamilo_branch WHERE rowid = ".$id) <= 0) {
 			return 'SchoolErrNotFound';
 		}
 		$check = $this->check($label, $adminEmail, $adminPhone, $id);
 		if ($check !== '') {
 			return $check;
 		}
-		$sql = "UPDATE ".MAIN_DB_PREFIX."school_branch SET label = '".$this->db->escape(trim($label))."', description = ".$this->text($description).", admin_name = ".$this->text($adminName)
+		$sql = "UPDATE ".MAIN_DB_PREFIX."chamilo_branch SET label = '".$this->db->escape(trim($label))."', description = ".$this->text($description).", admin_name = ".$this->text($adminName)
 			.", admin_email = ".$this->text($adminEmail).", admin_phone = ".$this->text($adminPhone)." WHERE rowid = ".$id;
 		if (!$this->db->query($sql)) {
 			return $this->db->lasterror();
@@ -99,10 +99,10 @@ class SchoolBranch
 	 */
 	public function delete(int $id): string
 	{
-		if ($this->one("SELECT rowid FROM ".MAIN_DB_PREFIX."school_room WHERE fk_branch = ".$id." LIMIT 1") > 0) {
+		if ($this->one("SELECT rowid FROM ".MAIN_DB_PREFIX."chamilo_room WHERE fk_branch = ".$id." LIMIT 1") > 0) {
 			return 'SchoolErrBranchHasRooms';
 		}
-		if (!$this->db->query("DELETE FROM ".MAIN_DB_PREFIX."school_branch WHERE rowid = ".$id)) {
+		if (!$this->db->query("DELETE FROM ".MAIN_DB_PREFIX."chamilo_branch WHERE rowid = ".$id)) {
 			return $this->db->lasterror();
 		}
 		return '';
@@ -150,29 +150,29 @@ class SchoolBranch
 		$entity = (int) $conf->entity;
 		$chamiloId = (int) $b['id'];
 		$title = trim((string) ($b['title'] ?? ''));
-		$known = $this->one("SELECT rowid FROM ".$P."school_branch WHERE entity = ".$entity." AND chamilo_branch_id = ".$chamiloId);
+		$known = $this->one("SELECT rowid FROM ".$P."chamilo_branch WHERE entity = ".$entity." AND chamilo_branch_id = ".$chamiloId);
 		if ($known > 0) {
 			return array('id' => $known, 'state' => 'known', 'error' => '');
 		}
 		if ($title === '') {
 			$title = 'Branch '.$chamiloId;
 		}
-		$same = $this->one("SELECT rowid FROM ".$P."school_branch WHERE entity = ".$entity." AND LOWER(label) = '".$this->db->escape(dol_strtolower($title))."'");
+		$same = $this->one("SELECT rowid FROM ".$P."chamilo_branch WHERE entity = ".$entity." AND LOWER(label) = '".$this->db->escape(dol_strtolower($title))."'");
 		if ($same > 0) {
-			if ($this->one("SELECT rowid FROM ".$P."school_branch WHERE rowid = ".$same." AND chamilo_branch_id IS NOT NULL") > 0) {
+			if ($this->one("SELECT rowid FROM ".$P."chamilo_branch WHERE rowid = ".$same." AND chamilo_branch_id IS NOT NULL") > 0) {
 				return array('id' => 0, 'state' => '', 'error' => 'a branch of Dolibarr with this name is linked to another branch of Chamilo');
 			}
 			// The Dolibarr data is kept; the change is sent to Chamilo at the next synchronization.
-			$this->db->query("UPDATE ".$P."school_branch SET chamilo_branch_id = ".$chamiloId." WHERE rowid = ".$same);
+			$this->db->query("UPDATE ".$P."chamilo_branch SET chamilo_branch_id = ".$chamiloId." WHERE rowid = ".$same);
 			(new SyncQueue($this->db))->enqueue('branch', $same, 'update');
 			return array('id' => $same, 'state' => 'linked', 'error' => '');
 		}
-		$sql = "INSERT INTO ".$P."school_branch (entity, label, description, chamilo_branch_id, sync_status, last_sync, datec) VALUES ("
+		$sql = "INSERT INTO ".$P."chamilo_branch (entity, label, description, chamilo_branch_id, sync_status, last_sync, datec) VALUES ("
 			.$entity.", '".$this->db->escape(dol_substr($title, 0, 250))."', ".$this->text((string) ($b['description'] ?? '')).", ".$chamiloId.", 1, '".$this->db->idate(dol_now())."', '".$this->db->idate(dol_now())."')";
 		if (!$this->db->query($sql)) {
 			return array('id' => 0, 'state' => '', 'error' => $this->db->lasterror());
 		}
-		return array('id' => (int) $this->db->last_insert_id($P.'school_branch'), 'state' => 'created', 'error' => '');
+		return array('id' => (int) $this->db->last_insert_id($P.'chamilo_branch'), 'state' => 'created', 'error' => '');
 	}
 
 	/**
@@ -196,7 +196,7 @@ class SchoolBranch
 		if (trim($adminPhone) !== '' && !preg_match('/^[\d\s+\-().]{1,40}$/', trim($adminPhone))) {
 			return 'SchoolErrBranchPhone';
 		}
-		if ($this->one("SELECT rowid FROM ".MAIN_DB_PREFIX."school_branch WHERE entity = ".((int) $conf->entity)." AND LOWER(label) = '".$this->db->escape(dol_strtolower($label))."' AND rowid <> ".$exceptId) > 0) {
+		if ($this->one("SELECT rowid FROM ".MAIN_DB_PREFIX."chamilo_branch WHERE entity = ".((int) $conf->entity)." AND LOWER(label) = '".$this->db->escape(dol_strtolower($label))."' AND rowid <> ".$exceptId) > 0) {
 			return 'SchoolErrBranchExists';
 		}
 		return '';

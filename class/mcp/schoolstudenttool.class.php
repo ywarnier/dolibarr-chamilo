@@ -113,13 +113,13 @@ class SchoolStudentTool extends SchoolMcpTool
 			$where .= " AND (s.firstname LIKE '%".$like."%' OR s.lastname LIKE '%".$like."%' OR s.ref LIKE '%".$like."%')";
 		}
 		$rows = array();
-		foreach ($this->rows("SELECT s.rowid, s.ref, s.firstname, s.lastname, s.birthdate, s.email, s.status, s.chamilo_user_id, s.chamilo_username, s.sync_status, s.last_error FROM {$P}school_student AS s WHERE ".$where." ORDER BY s.lastname, s.firstname LIMIT ".$this->limit($args)) as $o) {
+		foreach ($this->rows("SELECT s.rowid, s.ref, s.firstname, s.lastname, s.birthdate, s.email, s.status, s.chamilo_user_id, s.chamilo_username, s.sync_status, s.last_error FROM {$P}chamilo_student AS s WHERE ".$where." ORDER BY s.lastname, s.firstname LIMIT ".$this->limit($args)) as $o) {
 			$parents = array();
-			foreach ($this->rows("SELECT sp.rowid, sp.fk_soc, sp.fk_socpeople, sp.relation, sp.is_payer, sp.payer_share, sp.chamilo_follow, so.nom FROM {$P}school_student_parent AS sp LEFT JOIN {$P}societe AS so ON so.rowid = sp.fk_soc WHERE sp.fk_student = ".((int) $o->rowid)." ORDER BY sp.rowid") as $p) {
+			foreach ($this->rows("SELECT sp.rowid, sp.fk_soc, sp.fk_socpeople, sp.relation, sp.is_payer, sp.payer_share, sp.chamilo_follow, so.nom FROM {$P}chamilo_student_parent AS sp LEFT JOIN {$P}societe AS so ON so.rowid = sp.fk_soc WHERE sp.fk_student = ".((int) $o->rowid)." ORDER BY sp.rowid") as $p) {
 				$parents[] = array('link_id' => (int) $p->rowid, 'third_party_id' => (int) $p->fk_soc, 'third_party' => (string) $p->nom, 'contact_id' => (int) $p->fk_socpeople, 'relation' => (string) $p->relation, 'is_payer' => (bool) $p->is_payer, 'share' => (float) $p->payer_share, 'follows_in_chamilo' => (int) $p->chamilo_follow === 1);
 			}
 			$enrolments = array();
-			foreach ($this->rows("SELECT e.rowid, e.fk_session, e.fk_course, e.status, e.sync_status, ps.label AS session_label, pc.label AS course_label FROM {$P}school_enrolment AS e LEFT JOIN {$P}school_session AS ss ON ss.rowid = e.fk_session LEFT JOIN {$P}product AS ps ON ps.rowid = ss.fk_product LEFT JOIN {$P}school_course AS c ON c.rowid = e.fk_course LEFT JOIN {$P}product AS pc ON pc.rowid = c.fk_product WHERE e.fk_student = ".((int) $o->rowid)." ORDER BY e.rowid") as $e) {
+			foreach ($this->rows("SELECT e.rowid, e.fk_session, e.fk_course, e.status, e.sync_status, ps.label AS session_label, pc.label AS course_label FROM {$P}chamilo_enrolment AS e LEFT JOIN {$P}chamilo_session AS ss ON ss.rowid = e.fk_session LEFT JOIN {$P}product AS ps ON ps.rowid = ss.fk_product LEFT JOIN {$P}chamilo_course AS c ON c.rowid = e.fk_course LEFT JOIN {$P}product AS pc ON pc.rowid = c.fk_product WHERE e.fk_student = ".((int) $o->rowid)." ORDER BY e.rowid") as $e) {
 				$enrolments[] = array('id' => (int) $e->rowid, 'session_id' => $e->fk_session ? (int) $e->fk_session : null, 'course_id' => $e->fk_course ? (int) $e->fk_course : null, 'label' => (string) ($e->session_label ?: $e->course_label), 'status' => (int) $e->status === SchoolStudent::TO_REMOVE ? 'removal waiting' : ((int) $e->status === SchoolStudent::ENROLLED ? 'enrolled' : 'waiting'), 'sync_status' => (int) $e->sync_status);
 			}
 			$rows[] = array('id' => (int) $o->rowid, 'ref' => (string) $o->ref, 'firstname' => (string) $o->firstname, 'lastname' => (string) $o->lastname, 'birthdate' => $o->birthdate ? substr((string) $o->birthdate, 0, 10) : null, 'email' => (string) $o->email,
@@ -165,7 +165,7 @@ class SchoolStudentTool extends SchoolMcpTool
 	protected function run_update_school_student(array $args): array
 	{
 		$id = $this->argInt($args, 'student_id');
-		$cur = $this->rows("SELECT firstname, lastname, birthdate, email, status FROM ".MAIN_DB_PREFIX."school_student WHERE rowid = ".$id." AND entity = ".$this->entity());
+		$cur = $this->rows("SELECT firstname, lastname, birthdate, email, status FROM ".MAIN_DB_PREFIX."chamilo_student WHERE rowid = ".$id." AND entity = ".$this->entity());
 		if (!$cur) {
 			return $this->fail('SchoolErrNotFound');
 		}
@@ -217,7 +217,7 @@ class SchoolStudentTool extends SchoolMcpTool
 	protected function run_update_school_student_parent(array $args): array
 	{
 		$id = $this->argInt($args, 'link_id');
-		$cur = $this->rows("SELECT sp.fk_socpeople, sp.relation, sp.is_payer, sp.payer_share, sp.chamilo_follow FROM ".MAIN_DB_PREFIX."school_student_parent AS sp INNER JOIN ".MAIN_DB_PREFIX."school_student AS s ON s.rowid = sp.fk_student WHERE sp.rowid = ".$id." AND s.entity = ".$this->entity());
+		$cur = $this->rows("SELECT sp.fk_socpeople, sp.relation, sp.is_payer, sp.payer_share, sp.chamilo_follow FROM ".MAIN_DB_PREFIX."chamilo_student_parent AS sp INNER JOIN ".MAIN_DB_PREFIX."chamilo_student AS s ON s.rowid = sp.fk_student WHERE sp.rowid = ".$id." AND s.entity = ".$this->entity());
 		if (!$cur) {
 			return $this->fail('SchoolErrNotFound');
 		}
@@ -241,7 +241,7 @@ class SchoolStudentTool extends SchoolMcpTool
 	protected function run_remove_school_student_parent(array $args): array
 	{
 		$id = $this->argInt($args, 'link_id');
-		if (!$this->rows("SELECT sp.rowid FROM ".MAIN_DB_PREFIX."school_student_parent AS sp INNER JOIN ".MAIN_DB_PREFIX."school_student AS s ON s.rowid = sp.fk_student WHERE sp.rowid = ".$id." AND s.entity = ".$this->entity())) {
+		if (!$this->rows("SELECT sp.rowid FROM ".MAIN_DB_PREFIX."chamilo_student_parent AS sp INNER JOIN ".MAIN_DB_PREFIX."chamilo_student AS s ON s.rowid = sp.fk_student WHERE sp.rowid = ".$id." AND s.entity = ".$this->entity())) {
 			return $this->fail('SchoolErrNotFound');
 		}
 		$error = (new SchoolStudent($this->db))->removeParent($id);
@@ -270,7 +270,7 @@ class SchoolStudentTool extends SchoolMcpTool
 	protected function run_remove_school_enrolment(array $args): array
 	{
 		$id = $this->argInt($args, 'enrolment_id');
-		if (!$this->rows("SELECT rowid FROM ".MAIN_DB_PREFIX."school_enrolment WHERE rowid = ".$id." AND entity = ".$this->entity())) {
+		if (!$this->rows("SELECT rowid FROM ".MAIN_DB_PREFIX."chamilo_enrolment WHERE rowid = ".$id." AND entity = ".$this->entity())) {
 			return $this->fail('SchoolErrNotFound');
 		}
 		$error = (new SchoolStudent($this->db))->unenrol($id);
@@ -285,12 +285,12 @@ class SchoolStudentTool extends SchoolMcpTool
 	{
 		$P = MAIN_DB_PREFIX;
 		$id = $this->argInt($args, 'student_id');
-		if (!$this->rows("SELECT rowid FROM {$P}school_student WHERE rowid = ".$id." AND entity = ".$this->entity())) {
+		if (!$this->rows("SELECT rowid FROM {$P}chamilo_student WHERE rowid = ".$id." AND entity = ".$this->entity())) {
 			return $this->fail('SchoolErrNotFound');
 		}
 		$codes = array();
 		$dates = array();
-		foreach ($this->rows("SELECT pr.presence, o.date_start, o.attendance_done, pc.label AS course_label, ps.label AS session_label FROM {$P}school_presence AS pr INNER JOIN {$P}school_occurrence AS o ON o.rowid = pr.fk_occurrence INNER JOIN {$P}school_course AS c ON c.rowid = o.fk_course LEFT JOIN {$P}product AS pc ON pc.rowid = c.fk_product LEFT JOIN {$P}school_session AS s ON s.rowid = o.fk_session AND o.fk_session > 0 LEFT JOIN {$P}product AS ps ON ps.rowid = s.fk_product WHERE pr.fk_student = ".$id." AND pr.entity = ".$this->entity()." ORDER BY o.date_start DESC") as $o) {
+		foreach ($this->rows("SELECT pr.presence, o.date_start, o.attendance_done, pc.label AS course_label, ps.label AS session_label FROM {$P}chamilo_presence AS pr INNER JOIN {$P}chamilo_occurrence AS o ON o.rowid = pr.fk_occurrence INNER JOIN {$P}chamilo_course AS c ON c.rowid = o.fk_course LEFT JOIN {$P}product AS pc ON pc.rowid = c.fk_product LEFT JOIN {$P}chamilo_session AS s ON s.rowid = o.fk_session AND o.fk_session > 0 LEFT JOIN {$P}product AS ps ON ps.rowid = s.fk_product WHERE pr.fk_student = ".$id." AND pr.entity = ".$this->entity()." ORDER BY o.date_start DESC") as $o) {
 			$codes[] = (int) $o->presence;
 			if (count($dates) < $this->limit($args)) {
 				$dates[] = array('date' => $this->iso($o->date_start), 'course' => trim((string) ($o->session_label ? $o->session_label.' - ' : '').$o->course_label), 'presence' => schoolPresenceGroup((int) $o->presence), 'code' => (int) $o->presence, 'final' => (int) $o->attendance_done === 1);

@@ -60,11 +60,11 @@ class SchoolStudentSync
 	{
 		$P = MAIN_DB_PREFIX;
 		$fail = function (string $error, bool $retryable) use ($studentId, $P): array {
-			$this->db->query("UPDATE ".$P."school_student SET sync_status = 2, last_error = '".$this->db->escape(dol_substr($error, 0, 2000))."' WHERE rowid = ".$studentId);
+			$this->db->query("UPDATE ".$P."chamilo_student SET sync_status = 2, last_error = '".$this->db->escape(dol_substr($error, 0, 2000))."' WHERE rowid = ".$studentId);
 			return array('ok' => false, 'error' => $error, 'retryable' => $retryable, 'hash' => '');
 		};
 
-		$resql = $this->db->query("SELECT * FROM ".$P."school_student WHERE rowid = ".$studentId);
+		$resql = $this->db->query("SELECT * FROM ".$P."chamilo_student WHERE rowid = ".$studentId);
 		$s = $resql ? $this->db->fetch_object($resql) : null;
 		if (!$s) {
 			return array('ok' => false, 'error' => 'Student '.$studentId.' not found', 'retryable' => false, 'hash' => '');
@@ -125,7 +125,7 @@ class SchoolStudentSync
 			return $fail($guardians['error'], $guardians['retryable']);
 		}
 
-		$this->db->query("UPDATE ".$P."school_student SET sync_status = 1, last_sync = '".$this->db->idate(dol_now())."', last_error = ".($note === '' ? 'NULL' : "'".$this->db->escape($note)."'")." WHERE rowid = ".$studentId);
+		$this->db->query("UPDATE ".$P."chamilo_student SET sync_status = 1, last_sync = '".$this->db->idate(dol_now())."', last_error = ".($note === '' ? 'NULL' : "'".$this->db->escape($note)."'")." WHERE rowid = ".$studentId);
 		// The classes of the student can now include them, or must exclude them if the account was deactivated.
 		(new SchoolClass($this->db))->queueUpdatesForStudent($studentId);
 		return array('ok' => true, 'error' => '', 'retryable' => false, 'hash' => schoolPayloadHash(array('student' => $studentId, 'links' => count($links))));
@@ -142,13 +142,13 @@ class SchoolStudentSync
 	{
 		$P = MAIN_DB_PREFIX;
 		$fail = function (string $error, bool $retryable) use ($enrolmentId, $P): array {
-			$this->db->query("UPDATE ".$P."school_enrolment SET sync_status = 2, last_error = '".$this->db->escape(dol_substr($error, 0, 2000))."' WHERE rowid = ".$enrolmentId);
+			$this->db->query("UPDATE ".$P."chamilo_enrolment SET sync_status = 2, last_error = '".$this->db->escape(dol_substr($error, 0, 2000))."' WHERE rowid = ".$enrolmentId);
 			return array('ok' => false, 'error' => $error, 'retryable' => $retryable, 'hash' => '');
 		};
 
 		$sql = "SELECT e.rowid, e.status, e.fk_session, e.fk_course, st.chamilo_user_id, s.chamilo_id AS sid, c.chamilo_id AS cid"
-			." FROM ".$P."school_enrolment AS e INNER JOIN ".$P."school_student AS st ON st.rowid = e.fk_student"
-			." LEFT JOIN ".$P."school_session AS s ON s.rowid = e.fk_session LEFT JOIN ".$P."school_course AS c ON c.rowid = e.fk_course WHERE e.rowid = ".$enrolmentId;
+			." FROM ".$P."chamilo_enrolment AS e INNER JOIN ".$P."chamilo_student AS st ON st.rowid = e.fk_student"
+			." LEFT JOIN ".$P."chamilo_session AS s ON s.rowid = e.fk_session LEFT JOIN ".$P."chamilo_course AS c ON c.rowid = e.fk_course WHERE e.rowid = ".$enrolmentId;
 		$resql = $this->db->query($sql);
 		$e = $resql ? $this->db->fetch_object($resql) : null;
 		if (!$e) {
@@ -159,7 +159,7 @@ class SchoolStudentSync
 		if ($userId <= 0) {
 			if ($toRemove) {
 				// The student never had an account, so there is nothing to remove in Chamilo.
-				$this->db->query("DELETE FROM ".$P."school_enrolment WHERE rowid = ".$enrolmentId);
+				$this->db->query("DELETE FROM ".$P."chamilo_enrolment WHERE rowid = ".$enrolmentId);
 				return array('ok' => true, 'error' => '', 'retryable' => false, 'hash' => '');
 			}
 			return $fail('The student has no Chamilo account yet', true);
@@ -220,9 +220,9 @@ class SchoolStudentSync
 		}
 
 		if ($toRemove) {
-			$this->db->query("DELETE FROM ".$P."school_enrolment WHERE rowid = ".$enrolmentId);
+			$this->db->query("DELETE FROM ".$P."chamilo_enrolment WHERE rowid = ".$enrolmentId);
 		} else {
-			$this->db->query("UPDATE ".$P."school_enrolment SET status = ".SchoolStudent::ENROLLED.", sync_status = 1, last_sync = '".$this->db->idate(dol_now())."', last_error = NULL WHERE rowid = ".$enrolmentId);
+			$this->db->query("UPDATE ".$P."chamilo_enrolment SET status = ".SchoolStudent::ENROLLED.", sync_status = 1, last_sync = '".$this->db->idate(dol_now())."', last_error = NULL WHERE rowid = ".$enrolmentId);
 		}
 		return array('ok' => true, 'error' => '', 'retryable' => false, 'hash' => schoolPayloadHash(array('enrolment' => $enrolmentId, 'remove' => $toRemove)));
 	}
@@ -305,7 +305,7 @@ class SchoolStudentSync
 
 			// Not following (or no longer): remove the relation if the parent has an account and Chamilo has the relation.
 			if ((int) $l['fk_socpeople'] > 0) {
-				$gid = $this->db->query("SELECT chamilo_user_id FROM ".$P."school_guardian WHERE fk_socpeople = ".((int) $l['fk_socpeople'])." AND chamilo_user_id IS NOT NULL");
+				$gid = $this->db->query("SELECT chamilo_user_id FROM ".$P."chamilo_guardian WHERE fk_socpeople = ".((int) $l['fk_socpeople'])." AND chamilo_user_id IS NOT NULL");
 				$grow = $gid ? $this->db->fetch_object($gid) : null;
 				if ($grow) {
 					$rel = $this->relationId($client, $studentId, (int) $grow->chamilo_user_id);
@@ -321,7 +321,7 @@ class SchoolStudentSync
 				}
 			}
 			if ($follow === SchoolStudent::UNFOLLOW) {
-				$this->db->query("DELETE FROM ".$P."school_student_parent WHERE rowid = ".((int) $l['rowid']));
+				$this->db->query("DELETE FROM ".$P."chamilo_student_parent WHERE rowid = ".((int) $l['rowid']));
 			}
 		}
 		return null;
@@ -340,15 +340,15 @@ class SchoolStudentSync
 		global $conf;
 		$P = MAIN_DB_PREFIX;
 		$contactId = (int) $l['fk_socpeople'];
-		$resql = $this->db->query("SELECT rowid, chamilo_user_id FROM ".$P."school_guardian WHERE entity = ".((int) $conf->entity)." AND fk_socpeople = ".$contactId);
+		$resql = $this->db->query("SELECT rowid, chamilo_user_id FROM ".$P."chamilo_guardian WHERE entity = ".((int) $conf->entity)." AND fk_socpeople = ".$contactId);
 		$g = $resql ? $this->db->fetch_object($resql) : null;
 		if (!$g) {
-			$this->db->query("INSERT INTO ".$P."school_guardian (entity, fk_socpeople, sync_status, datec) VALUES (".((int) $conf->entity).", ".$contactId.", 0, '".$this->db->idate(dol_now())."')");
-			$g = (object) array('rowid' => (int) $this->db->last_insert_id($P.'school_guardian'), 'chamilo_user_id' => null);
+			$this->db->query("INSERT INTO ".$P."chamilo_guardian (entity, fk_socpeople, sync_status, datec) VALUES (".((int) $conf->entity).", ".$contactId.", 0, '".$this->db->idate(dol_now())."')");
+			$g = (object) array('rowid' => (int) $this->db->last_insert_id($P.'chamilo_guardian'), 'chamilo_user_id' => null);
 		}
 		$guardianRow = (int) $g->rowid;
 		$fail = function (string $error, bool $retryable) use ($guardianRow, $P): array {
-			$this->db->query("UPDATE ".$P."school_guardian SET sync_status = 2, last_error = '".$this->db->escape(dol_substr($error, 0, 2000))."' WHERE rowid = ".$guardianRow);
+			$this->db->query("UPDATE ".$P."chamilo_guardian SET sync_status = 2, last_error = '".$this->db->escape(dol_substr($error, 0, 2000))."' WHERE rowid = ".$guardianRow);
 			return array('ok' => false, 'id' => 0, 'error' => $error, 'retryable' => $retryable);
 		};
 		if ((int) $g->chamilo_user_id > 0) {
@@ -378,12 +378,12 @@ class SchoolStudentSync
 			$chamiloId = $created['id'];
 			$username = $created['username'];
 		}
-		$this->db->query("UPDATE ".$P."school_guardian SET chamilo_user_id = ".$chamiloId.", chamilo_username = ".($username === '' ? 'NULL' : "'".$this->db->escape($username)."'")." WHERE rowid = ".$guardianRow);
+		$this->db->query("UPDATE ".$P."chamilo_guardian SET chamilo_user_id = ".$chamiloId.", chamilo_username = ".($username === '' ? 'NULL' : "'".$this->db->escape($username)."'")." WHERE rowid = ".$guardianRow);
 		$set = $account->setDolibarrRef($chamiloId, schoolDolibarrRef('contact', $contactId));
 		if (!$set['ok']) {
 			return $fail($set['error'], true);
 		}
-		$this->db->query("UPDATE ".$P."school_guardian SET sync_status = 1, last_sync = '".$this->db->idate(dol_now())."', last_error = ".($note === '' ? 'NULL' : "'".$this->db->escape($note)."'")." WHERE rowid = ".$guardianRow);
+		$this->db->query("UPDATE ".$P."chamilo_guardian SET sync_status = 1, last_sync = '".$this->db->idate(dol_now())."', last_error = ".($note === '' ? 'NULL' : "'".$this->db->escape($note)."'")." WHERE rowid = ".$guardianRow);
 		return array('ok' => true, 'id' => $chamiloId, 'error' => '', 'retryable' => false);
 	}
 
@@ -400,7 +400,7 @@ class SchoolStudentSync
 	{
 		$P = MAIN_DB_PREFIX;
 		$sql = "SELECT g.fk_socpeople, c.email AS contact_email, c.firstname AS contact_firstname, c.lastname AS contact_lastname, s.nom AS soc_name"
-			." FROM ".$P."school_guardian AS g INNER JOIN ".$P."socpeople AS c ON c.rowid = g.fk_socpeople LEFT JOIN ".$P."societe AS s ON s.rowid = c.fk_soc WHERE g.rowid = ".$guardianId;
+			." FROM ".$P."chamilo_guardian AS g INNER JOIN ".$P."socpeople AS c ON c.rowid = g.fk_socpeople LEFT JOIN ".$P."societe AS s ON s.rowid = c.fk_soc WHERE g.rowid = ".$guardianId;
 		$resql = $this->db->query($sql);
 		$l = $resql ? $this->db->fetch_object($resql) : null;
 		if (!$l) {
@@ -408,7 +408,7 @@ class SchoolStudentSync
 		}
 		if (trim((string) $l->contact_email) === '') {
 			$error = 'The parent has no email address: it is needed to create the Chamilo account';
-			$this->db->query("UPDATE ".$P."school_guardian SET sync_status = 2, last_error = '".$this->db->escape($error)."' WHERE rowid = ".$guardianId);
+			$this->db->query("UPDATE ".$P."chamilo_guardian SET sync_status = 2, last_error = '".$this->db->escape($error)."' WHERE rowid = ".$guardianId);
 			return array('ok' => false, 'error' => $error, 'retryable' => false, 'hash' => '');
 		}
 		$res = $this->guardianAccount(new SchoolAccount($client), (array) $l, $sendEmail);
@@ -473,7 +473,7 @@ class SchoolStudentSync
 	{
 		$P = MAIN_DB_PREFIX;
 		$sql = "SELECT sp.rowid, sp.fk_soc, sp.fk_socpeople, sp.chamilo_follow, c.email AS contact_email, c.firstname AS contact_firstname, c.lastname AS contact_lastname, s.email AS soc_email, s.nom AS soc_name"
-			." FROM ".$P."school_student_parent AS sp LEFT JOIN ".$P."socpeople AS c ON c.rowid = sp.fk_socpeople LEFT JOIN ".$P."societe AS s ON s.rowid = sp.fk_soc"
+			." FROM ".$P."chamilo_student_parent AS sp LEFT JOIN ".$P."socpeople AS c ON c.rowid = sp.fk_socpeople LEFT JOIN ".$P."societe AS s ON s.rowid = sp.fk_soc"
 			." WHERE sp.fk_student = ".$studentId." ORDER BY sp.is_payer DESC, sp.rowid";
 		$out = array();
 		$resql = $this->db->query($sql);
@@ -509,6 +509,6 @@ class SchoolStudentSync
 	 */
 	private function saveStudentIds(int $studentId, int $chamiloId, string $username): void
 	{
-		$this->db->query("UPDATE ".MAIN_DB_PREFIX."school_student SET chamilo_user_id = ".$chamiloId.", chamilo_username = ".($username === '' ? 'NULL' : "'".$this->db->escape($username)."'")." WHERE rowid = ".$studentId);
+		$this->db->query("UPDATE ".MAIN_DB_PREFIX."chamilo_student SET chamilo_user_id = ".$chamiloId.", chamilo_username = ".($username === '' ? 'NULL' : "'".$this->db->escape($username)."'")." WHERE rowid = ".$studentId);
 	}
 }

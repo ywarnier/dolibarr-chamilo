@@ -80,10 +80,10 @@ if ($error !== '') {
 // The Dolibarr side: parents (contacts) that have, or are waiting for, a Chamilo account, with their children.
 $mine = array();
 $gq = $db->query("SELECT g.rowid, g.fk_socpeople, g.chamilo_user_id, g.chamilo_username, g.sync_status, g.last_error, c.firstname, c.lastname, c.email, c.fk_soc"
-	." FROM ".$P."school_guardian AS g INNER JOIN ".$P."socpeople AS c ON c.rowid = g.fk_socpeople WHERE g.entity = ".((int) $conf->entity));
+	." FROM ".$P."chamilo_guardian AS g INNER JOIN ".$P."socpeople AS c ON c.rowid = g.fk_socpeople WHERE g.entity = ".((int) $conf->entity));
 while ($gq && ($g = $db->fetch_object($gq))) {
 	$kids = array();
-	$kq = $db->query("SELECT st.rowid, st.firstname, st.lastname FROM ".$P."school_student_parent AS sp INNER JOIN ".$P."school_student AS st ON st.rowid = sp.fk_student WHERE sp.fk_socpeople = ".((int) $g->fk_socpeople)." AND sp.chamilo_follow <> 2 ORDER BY st.lastname, st.firstname");
+	$kq = $db->query("SELECT st.rowid, st.firstname, st.lastname FROM ".$P."chamilo_student_parent AS sp INNER JOIN ".$P."chamilo_student AS st ON st.rowid = sp.fk_student WHERE sp.fk_socpeople = ".((int) $g->fk_socpeople)." AND sp.chamilo_follow <> 2 ORDER BY st.lastname, st.firstname");
 	while ($kq && ($k = $db->fetch_object($kq))) {
 		$kids[] = '<a href="'.dol_buildpath('/school/student_card.php', 1).'?id='.((int) $k->rowid).'&mainmenu=school&leftmenu=schoolstudents">'.dol_escape_htmltag(trim($k->firstname.' '.$k->lastname)).'</a>';
 	}

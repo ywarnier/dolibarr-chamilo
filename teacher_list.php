@@ -84,7 +84,7 @@ if ($user->hasRight('school', 'sync')) {
 }
 
 $sql = "SELECT u.rowid, u.login, u.firstname, u.lastname, u.email, u.statut, t.rowid AS tid, t.chamilo_user_id, t.chamilo_username, t.sync_status, t.last_error"
-	." FROM ".MAIN_DB_PREFIX."user AS u LEFT JOIN ".MAIN_DB_PREFIX."school_teacher AS t ON t.fk_user = u.rowid AND t.entity = ".((int) $conf->entity)
+	." FROM ".MAIN_DB_PREFIX."user AS u LEFT JOIN ".MAIN_DB_PREFIX."chamilo_teacher AS t ON t.fk_user = u.rowid AND t.entity = ".((int) $conf->entity)
 	." WHERE u.employee = 1 AND u.entity IN (".getEntity('user').")";
 $pg = schoolPageParams();
 $total = 0;

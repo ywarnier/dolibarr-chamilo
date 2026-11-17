@@ -52,7 +52,7 @@ print dol_get_fiche_head($head, 'schoolchildren', $langs->trans('ThirdParty'), -
 print '<div class="opacitymedium">'.$langs->trans('SchoolChildrenHelp').'</div><br>';
 
 $sql = "SELECT s.rowid, s.ref, s.firstname, s.lastname, s.birthdate, s.status, sp.relation, sp.is_payer, sp.payer_share, sp.chamilo_follow"
-	." FROM ".MAIN_DB_PREFIX."school_student_parent AS sp INNER JOIN ".MAIN_DB_PREFIX."school_student AS s ON s.rowid = sp.fk_student"
+	." FROM ".MAIN_DB_PREFIX."chamilo_student_parent AS sp INNER JOIN ".MAIN_DB_PREFIX."chamilo_student AS s ON s.rowid = sp.fk_student"
 	." WHERE sp.fk_soc = ".$socid." AND s.entity = ".((int) $conf->entity)." AND sp.chamilo_follow <> 2 ORDER BY s.lastname, s.firstname";
 $resql = $db->query($sql);
 print '<table class="noborder centpercent"><tr class="liste_titre"><td>'.$langs->trans('Ref').'</td><td>'.$langs->trans('Name').'</td><td>'.$langs->trans('SchoolBirthdate').'</td><td>'.$langs->trans('SchoolRelation').'</td><td>'.$langs->trans('SchoolPayer').'</td><td>'.$langs->trans('SchoolFollowsInChamilo').'</td></tr>';

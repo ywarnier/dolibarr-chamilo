@@ -82,7 +82,7 @@ if (in_array($action, array('adopt', 'saveroom', 'import', 'syncnow'), true)) {
 }
 
 $branchOptions = array();
-$bq = $db->query("SELECT rowid, label FROM {$P}school_branch WHERE entity = {$entity} ORDER BY label");
+$bq = $db->query("SELECT rowid, label FROM {$P}chamilo_branch WHERE entity = {$entity} ORDER BY label");
 while ($bq && ($b = $db->fetch_object($bq))) {
 	$branchOptions[(int) $b->rowid] = $b->label;
 }
@@ -109,7 +109,7 @@ if ($filterBranch > 0) {
 print '<a href="'.DOL_URL_ROOT.'/resource/card.php?action=create">'.$langs->trans('SchoolCreateResource').'</a><br><br>';
 
 $sql = "SELECT r.rowid, r.fk_branch, r.floor_number, r.chamilo_room_id, r.sync_status, r.last_error, x.rowid AS xid, x.ref, x.description, x.max_users"
-	." FROM {$P}school_room AS r INNER JOIN {$P}resource AS x ON x.rowid = r.fk_resource WHERE r.entity = {$entity}".($filterBranch > 0 ? " AND r.fk_branch = ".$filterBranch : '')." ORDER BY x.ref";
+	." FROM {$P}chamilo_room AS r INNER JOIN {$P}resource AS x ON x.rowid = r.fk_resource WHERE r.entity = {$entity}".($filterBranch > 0 ? " AND r.fk_branch = ".$filterBranch : '')." ORDER BY x.ref";
 $resql = $db->query($sql);
 print '<table class="noborder centpercent"><tr class="liste_titre"><td>'.$langs->trans('Ref').'</td><td>'.$langs->trans('Description').'</td><td>'.$langs->trans('SchoolRoomBranch').'</td><td class="right">'.$langs->trans('SchoolCapacity').'</td><td class="right">'.$langs->trans('SchoolFloor').'</td><td>'.$langs->trans('SchoolChamiloId').'</td><td>'.$langs->trans('SchoolSyncStatus').'</td><td></td></tr>';
 $nb = 0;
@@ -145,7 +145,7 @@ print '</table>';
 
 if ($canWrite) {
 	print '<br>'.load_fiche_titre($langs->trans('SchoolUseResourceAsRoom'), '', '');
-	$rq = $db->query("SELECT x.rowid, x.ref, x.fk_code_type_resource FROM {$P}resource AS x WHERE x.entity IN (".getEntity('resource').") AND x.rowid NOT IN (SELECT fk_resource FROM {$P}school_room WHERE entity = {$entity}) ORDER BY (x.fk_code_type_resource = '".SchoolRoom::RESOURCE_TYPE."') DESC, x.ref");
+	$rq = $db->query("SELECT x.rowid, x.ref, x.fk_code_type_resource FROM {$P}resource AS x WHERE x.entity IN (".getEntity('resource').") AND x.rowid NOT IN (SELECT fk_resource FROM {$P}chamilo_room WHERE entity = {$entity}) ORDER BY (x.fk_code_type_resource = '".SchoolRoom::RESOURCE_TYPE."') DESC, x.ref");
 	print '<form method="POST" action="'.dol_escape_htmltag($self).'"><input type="hidden" name="token" value="'.newToken().'"><input type="hidden" name="action" value="adopt"><select name="resourceid"><option value="0">&nbsp;</option>';
 	while ($rq && ($o = $db->fetch_object($rq))) {
 		print '<option value="'.((int) $o->rowid).'">'.dol_escape_htmltag($o->ref).'</option>';

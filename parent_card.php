@@ -69,7 +69,7 @@ if (GETPOST('action', 'aZ09') === 'add') {
 
 // Students that can be chosen as children, searchable by name or reference.
 $options = array();
-$q = $db->query("SELECT rowid, ref, firstname, lastname FROM {$P}school_student WHERE entity = {$entity} AND status = 1 ORDER BY lastname, firstname");
+$q = $db->query("SELECT rowid, ref, firstname, lastname FROM {$P}chamilo_student WHERE entity = {$entity} AND status = 1 ORDER BY lastname, firstname");
 while ($q && ($o = $db->fetch_object($q))) {
 	$options[(int) $o->rowid] = $o->ref.' '.$o->firstname.' '.$o->lastname;
 }

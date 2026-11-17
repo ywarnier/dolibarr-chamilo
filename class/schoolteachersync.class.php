@@ -34,7 +34,7 @@ require_once __DIR__.'/syncqueue.class.php';
  */
 class SchoolTeacherSync
 {
-	/** Assignment states of llx_school_course_teacher and llx_school_session_teacher. */
+	/** Assignment states of llx_chamilo_course_teacher and llx_chamilo_session_teacher. */
 	public const TO_ADD = 0;
 	public const IN_CHAMILO = 1;
 	public const TO_REMOVE = 3;
@@ -73,18 +73,18 @@ class SchoolTeacherSync
 			return array('id' => 0, 'error' => 'NoEmail');
 		}
 
-		$existing = $this->db->query("SELECT rowid FROM ".MAIN_DB_PREFIX."school_teacher WHERE entity = ".$entity." AND fk_user = ".$userId);
+		$existing = $this->db->query("SELECT rowid FROM ".MAIN_DB_PREFIX."chamilo_teacher WHERE entity = ".$entity." AND fk_user = ".$userId);
 		$row = $existing ? $this->db->fetch_object($existing) : null;
 		if ($row) {
 			$id = (int) $row->rowid;
 		} else {
 			$now = $this->db->idate(dol_now());
-			$sql = "INSERT INTO ".MAIN_DB_PREFIX."school_teacher (entity, fk_user, sync_status, datec, fk_user_creat) VALUES ("
+			$sql = "INSERT INTO ".MAIN_DB_PREFIX."chamilo_teacher (entity, fk_user, sync_status, datec, fk_user_creat) VALUES ("
 				.$entity.", ".$userId.", 0, '".$now."', ".((int) ($user->id ?? 0)).")";
 			if (!$this->db->query($sql)) {
 				return array('id' => 0, 'error' => $this->db->lasterror());
 			}
-			$id = (int) $this->db->last_insert_id(MAIN_DB_PREFIX.'school_teacher');
+			$id = (int) $this->db->last_insert_id(MAIN_DB_PREFIX.'chamilo_teacher');
 		}
 		(new SyncQueue($this->db))->enqueue('teacher', $id, 'create');
 		return array('id' => $id, 'error' => '');
@@ -99,7 +99,7 @@ class SchoolTeacherSync
 	public function queueUpdateForUser(int $userId): bool
 	{
 		global $conf;
-		$resql = $this->db->query("SELECT rowid FROM ".MAIN_DB_PREFIX."school_teacher WHERE entity = ".((int) $conf->entity)." AND fk_user = ".$userId);
+		$resql = $this->db->query("SELECT rowid FROM ".MAIN_DB_PREFIX."chamilo_teacher WHERE entity = ".((int) $conf->entity)." AND fk_user = ".$userId);
 		$row = $resql ? $this->db->fetch_object($resql) : null;
 		if (!$row) {
 			return false;
@@ -118,12 +118,12 @@ class SchoolTeacherSync
 	public function push(ChamiloClient $client, int $teacherId, ?bool $sendEmail = null): array
 	{
 		$fail = function (string $error, bool $retryable) use ($teacherId): array {
-			$this->db->query("UPDATE ".MAIN_DB_PREFIX."school_teacher SET sync_status = 2, last_error = '".$this->db->escape(dol_substr($error, 0, 2000))."' WHERE rowid = ".$teacherId);
+			$this->db->query("UPDATE ".MAIN_DB_PREFIX."chamilo_teacher SET sync_status = 2, last_error = '".$this->db->escape(dol_substr($error, 0, 2000))."' WHERE rowid = ".$teacherId);
 			return array('ok' => false, 'error' => $error, 'retryable' => $retryable, 'hash' => '');
 		};
 
 		$sql = "SELECT t.rowid, t.fk_user, t.chamilo_user_id, u.login, u.firstname, u.lastname, u.email, u.office_phone, u.statut"
-			." FROM ".MAIN_DB_PREFIX."school_teacher AS t INNER JOIN ".MAIN_DB_PREFIX."user AS u ON u.rowid = t.fk_user WHERE t.rowid = ".$teacherId;
+			." FROM ".MAIN_DB_PREFIX."chamilo_teacher AS t INNER JOIN ".MAIN_DB_PREFIX."user AS u ON u.rowid = t.fk_user WHERE t.rowid = ".$teacherId;
 		$resql = $this->db->query($sql);
 		$t = $resql ? $this->db->fetch_object($resql) : null;
 		if (!$t) {
@@ -188,7 +188,7 @@ class SchoolTeacherSync
 			return $fail($set['error'], true);
 		}
 
-		$this->db->query("UPDATE ".MAIN_DB_PREFIX."school_teacher SET sync_status = 1, last_sync = '".$this->db->idate(dol_now())."', last_error = ".($note === '' ? 'NULL' : "'".$this->db->escape($note)."'")." WHERE rowid = ".$teacherId);
+		$this->db->query("UPDATE ".MAIN_DB_PREFIX."chamilo_teacher SET sync_status = 1, last_sync = '".$this->db->idate(dol_now())."', last_error = ".($note === '' ? 'NULL' : "'".$this->db->escape($note)."'")." WHERE rowid = ".$teacherId);
 		return array('ok' => true, 'error' => '', 'retryable' => false, 'hash' => schoolPayloadHash($payload));
 	}
 
@@ -212,12 +212,12 @@ class SchoolTeacherSync
 		// The courses this target has: itself for a course, its courses for a session.
 		$targets = array();
 		if ($kind === 'course') {
-			$q = $this->db->query("SELECT rowid FROM ".$P."school_course WHERE entity = ".$entity." AND rowid = ".$id);
+			$q = $this->db->query("SELECT rowid FROM ".$P."chamilo_course WHERE entity = ".$entity." AND rowid = ".$id);
 			while ($q && ($o = $this->db->fetch_object($q))) {
 				$targets[(int) $o->rowid] = true;
 			}
 		} else {
-			$q = $this->db->query("SELECT sc.fk_course FROM ".$P."school_session_course AS sc INNER JOIN ".$P."school_session AS s ON s.rowid = sc.fk_session WHERE s.entity = ".$entity." AND s.rowid = ".$id);
+			$q = $this->db->query("SELECT sc.fk_course FROM ".$P."chamilo_session_course AS sc INNER JOIN ".$P."chamilo_session AS s ON s.rowid = sc.fk_session WHERE s.entity = ".$entity." AND s.rowid = ".$id);
 			while ($q && ($o = $this->db->fetch_object($q))) {
 				$targets[(int) $o->fk_course] = true;
 			}
@@ -231,7 +231,7 @@ class SchoolTeacherSync
 			}
 		}
 		$teachers = array();
-		$q = $this->db->query("SELECT rowid FROM ".$P."school_teacher WHERE entity = ".$entity);
+		$q = $this->db->query("SELECT rowid FROM ".$P."chamilo_teacher WHERE entity = ".$entity);
 		while ($q && ($o = $this->db->fetch_object($q))) {
 			$teachers[(int) $o->rowid] = true;
 		}
@@ -243,7 +243,7 @@ class SchoolTeacherSync
 			}
 		}
 
-		$table = $kind === 'course' ? 'school_course_teacher' : 'school_session_teacher';
+		$table = $kind === 'course' ? 'chamilo_course_teacher' : 'chamilo_session_teacher';
 		$current = array();
 		$q = $this->db->query("SELECT fk_course AS cid, fk_teacher, sync_status FROM ".$P.$table." WHERE ".($kind === 'course' ? 'fk_course' : 'fk_session')." = ".$id);
 		while ($q && ($o = $this->db->fetch_object($q))) {
@@ -298,18 +298,18 @@ class SchoolTeacherSync
 	{
 		$P = MAIN_DB_PREFIX;
 		if ($kind === 'course') {
-			$course = $this->one("SELECT chamilo_id FROM ".$P."school_course WHERE rowid = ".$localId);
+			$course = $this->one("SELECT chamilo_id FROM ".$P."chamilo_course WHERE rowid = ".$localId);
 			if (!$course) {
 				return $this->result(false, 'Course '.$localId.' not found', false);
 			}
 			if ((int) $course->chamilo_id <= 0) {
 				return $this->result(false, 'The course is not in Chamilo yet', true);
 			}
-			$rows = $this->assignmentRows("SELECT ct.rowid, ct.sync_status, t.chamilo_user_id, ".(int) $course->chamilo_id." AS cid FROM ".$P."school_course_teacher AS ct INNER JOIN ".$P."school_teacher AS t ON t.rowid = ct.fk_teacher WHERE ct.fk_course = ".$localId);
+			$rows = $this->assignmentRows("SELECT ct.rowid, ct.sync_status, t.chamilo_user_id, ".(int) $course->chamilo_id." AS cid FROM ".$P."chamilo_course_teacher AS ct INNER JOIN ".$P."chamilo_teacher AS t ON t.rowid = ct.fk_teacher WHERE ct.fk_course = ".$localId);
 			$sid = 0;
-			$table = 'school_course_teacher';
+			$table = 'chamilo_course_teacher';
 		} else {
-			$session = $this->one("SELECT chamilo_id FROM ".$P."school_session WHERE rowid = ".$localId);
+			$session = $this->one("SELECT chamilo_id FROM ".$P."chamilo_session WHERE rowid = ".$localId);
 			if (!$session) {
 				return $this->result(false, 'Session '.$localId.' not found', false);
 			}
@@ -317,8 +317,8 @@ class SchoolTeacherSync
 				return $this->result(false, 'The session is not in Chamilo yet', true);
 			}
 			$sid = (int) $session->chamilo_id;
-			$table = 'school_session_teacher';
-			$rows = $this->assignmentRows("SELECT st.rowid, st.sync_status, t.chamilo_user_id, c.chamilo_id AS cid FROM ".$P."school_session_teacher AS st INNER JOIN ".$P."school_teacher AS t ON t.rowid = st.fk_teacher INNER JOIN ".$P."school_course AS c ON c.rowid = st.fk_course WHERE st.fk_session = ".$localId);
+			$table = 'chamilo_session_teacher';
+			$rows = $this->assignmentRows("SELECT st.rowid, st.sync_status, t.chamilo_user_id, c.chamilo_id AS cid FROM ".$P."chamilo_session_teacher AS st INNER JOIN ".$P."chamilo_teacher AS t ON t.rowid = st.fk_teacher INNER JOIN ".$P."chamilo_course AS c ON c.rowid = st.fk_course WHERE st.fk_session = ".$localId);
 		}
 
 		$byCourse = array();
@@ -434,7 +434,7 @@ class SchoolTeacherSync
 	 */
 	private function saveChamiloIds(int $teacherId, int $chamiloId, string $username): void
 	{
-		$this->db->query("UPDATE ".MAIN_DB_PREFIX."school_teacher SET chamilo_user_id = ".$chamiloId.", chamilo_username = ".($username === '' ? 'NULL' : "'".$this->db->escape($username)."'")." WHERE rowid = ".$teacherId);
+		$this->db->query("UPDATE ".MAIN_DB_PREFIX."chamilo_teacher SET chamilo_user_id = ".$chamiloId.", chamilo_username = ".($username === '' ? 'NULL' : "'".$this->db->escape($username)."'")." WHERE rowid = ".$teacherId);
 	}
 
 	/**

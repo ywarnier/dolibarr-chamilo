@@ -54,7 +54,7 @@ $dateOrNull = static function (string $raw): ?string {
 
 $class = null;
 if ($id > 0) {
-	$resql = $db->query("SELECT * FROM {$P}school_class WHERE entity = {$entity} AND rowid = ".$id);
+	$resql = $db->query("SELECT * FROM {$P}chamilo_class WHERE entity = {$entity} AND rowid = ".$id);
 	$class = $resql ? ($db->fetch_object($resql) ?: null) : null;
 	if (!$class) {
 		accessforbidden();
@@ -128,7 +128,7 @@ $formOpen = static function (string $act, array $hidden = array()) use ($id): st
 };
 $teacherOptions = static function (?int $selected) use ($db, $P, $entity): string {
 	$html = '<option value="0">&nbsp;</option>';
-	$q = $db->query("SELECT t.rowid, u.firstname, u.lastname, u.login FROM {$P}school_teacher AS t INNER JOIN {$P}user AS u ON u.rowid = t.fk_user WHERE t.entity = {$entity} ORDER BY u.lastname, u.firstname");
+	$q = $db->query("SELECT t.rowid, u.firstname, u.lastname, u.login FROM {$P}chamilo_teacher AS t INNER JOIN {$P}user AS u ON u.rowid = t.fk_user WHERE t.entity = {$entity} ORDER BY u.lastname, u.firstname");
 	while ($q && ($o = $db->fetch_object($q))) {
 		$html .= '<option value="'.((int) $o->rowid).'"'.($selected === (int) $o->rowid ? ' selected' : '').'>'.dol_escape_htmltag(trim($o->firstname.' '.$o->lastname) ?: (string) $o->login).'</option>';
 	}
@@ -189,7 +189,7 @@ $today = dol_print_date(dol_now(), '%Y-%m-%d');
 print '<br>'.load_fiche_titre($langs->trans('SchoolMembers'), '', '');
 print '<div class="opacitymedium">'.$langs->trans('SchoolMembersHelp').'</div><br>';
 print '<table class="noborder centpercent"><tr class="liste_titre"><td>'.$langs->trans('SchoolStudent').'</td><td>'.$langs->trans('SchoolMemberFrom').'</td><td>'.$langs->trans('SchoolMemberUntil').'</td><td>'.$langs->trans('SchoolChamiloAccount').'</td><td></td></tr>';
-$mq = $db->query("SELECT m.rowid, m.date_start, m.date_end, s.rowid AS sid, s.ref, s.firstname, s.lastname, s.chamilo_user_id FROM {$P}school_class_student AS m INNER JOIN {$P}school_student AS s ON s.rowid = m.fk_student WHERE m.fk_class = {$id} ORDER BY (m.date_end IS NOT NULL), s.lastname, s.firstname, m.date_start");
+$mq = $db->query("SELECT m.rowid, m.date_start, m.date_end, s.rowid AS sid, s.ref, s.firstname, s.lastname, s.chamilo_user_id FROM {$P}chamilo_class_student AS m INNER JOIN {$P}chamilo_student AS s ON s.rowid = m.fk_student WHERE m.fk_class = {$id} ORDER BY (m.date_end IS NOT NULL), s.lastname, s.firstname, m.date_start");
 $nb = 0;
 $currentIds = array();
 while ($mq && ($m = $db->fetch_object($mq))) {
@@ -212,7 +212,7 @@ if ($nb === 0) {
 print '</table>';
 if ($canWrite) {
 	print '<br>'.$formOpen('addstudent').'<select name="studentid"><option value="0">&nbsp;</option>';
-	$sq = $db->query("SELECT rowid, ref, firstname, lastname FROM {$P}school_student WHERE entity = {$entity} AND status = 1 ORDER BY lastname, firstname");
+	$sq = $db->query("SELECT rowid, ref, firstname, lastname FROM {$P}chamilo_student WHERE entity = {$entity} AND status = 1 ORDER BY lastname, firstname");
 	while ($sq && ($o = $db->fetch_object($sq))) {
 		if (!isset($currentIds[(int) $o->rowid])) {
 			print '<option value="'.((int) $o->rowid).'">'.dol_escape_htmltag($o->ref.' '.$o->firstname.' '.$o->lastname).'</option>';
@@ -226,7 +226,7 @@ print '<br><br>'.load_fiche_titre($langs->trans('SchoolClassSessions'), '', '');
 print '<div class="opacitymedium">'.$langs->trans('SchoolClassSessionsHelp').'</div><br>';
 print '<table class="noborder centpercent"><tr class="liste_titre"><td>'.$langs->trans('SchoolSession').'</td><td>'.$langs->trans('SchoolDisplayDates').'</td><td>'.$langs->trans('SchoolChamiloId').'</td><td></td></tr>';
 $linked = array();
-$cq = $db->query("SELECT s.rowid, s.chamilo_id, s.display_start, s.display_end, p.label FROM {$P}school_class_session AS cs INNER JOIN {$P}school_session AS s ON s.rowid = cs.fk_session INNER JOIN {$P}product AS p ON p.rowid = s.fk_product WHERE cs.fk_class = {$id} ORDER BY p.label");
+$cq = $db->query("SELECT s.rowid, s.chamilo_id, s.display_start, s.display_end, p.label FROM {$P}chamilo_class_session AS cs INNER JOIN {$P}chamilo_session AS s ON s.rowid = cs.fk_session INNER JOIN {$P}product AS p ON p.rowid = s.fk_product WHERE cs.fk_class = {$id} ORDER BY p.label");
 $nbs = 0;
 while ($cq && ($o = $db->fetch_object($cq))) {
 	$nbs++;
@@ -244,7 +244,7 @@ if ($nbs === 0) {
 print '</table>';
 if ($canWrite) {
 	print '<br>'.$formOpen('addsession').'<select name="sessionid"><option value="0">&nbsp;</option>';
-	$sq = $db->query("SELECT s.rowid, p.label FROM {$P}school_session AS s INNER JOIN {$P}product AS p ON p.rowid = s.fk_product WHERE s.entity = {$entity} ORDER BY p.label");
+	$sq = $db->query("SELECT s.rowid, p.label FROM {$P}chamilo_session AS s INNER JOIN {$P}product AS p ON p.rowid = s.fk_product WHERE s.entity = {$entity} ORDER BY p.label");
 	while ($sq && ($o = $db->fetch_object($sq))) {
 		if (!isset($linked[(int) $o->rowid])) {
 			print '<option value="'.((int) $o->rowid).'">'.dol_escape_htmltag($o->label).'</option>';
@@ -257,7 +257,7 @@ if ($canWrite) {
 print '<br><br>'.load_fiche_titre($langs->trans('SchoolActivities'), '', '');
 print '<div class="opacitymedium">'.$langs->trans('SchoolActivitiesHelp').'</div><br>';
 print '<table class="noborder centpercent"><tr class="liste_titre"><td>'.$langs->trans('SchoolActivity').'</td><td>'.$langs->trans('Date').'</td><td class="right">'.$langs->trans('SchoolPricePerStudent').'</td><td>'.$langs->trans('Status').'</td><td></td></tr>';
-$aq = $db->query("SELECT a.rowid, a.label, a.date_activity, a.unit_price, a.status, p.label AS product_label FROM {$P}school_class_activity AS a LEFT JOIN {$P}product AS p ON p.rowid = a.fk_product WHERE a.fk_class = {$id} ORDER BY a.date_activity DESC, a.rowid DESC");
+$aq = $db->query("SELECT a.rowid, a.label, a.date_activity, a.unit_price, a.status, p.label AS product_label FROM {$P}chamilo_class_activity AS a LEFT JOIN {$P}product AS p ON p.rowid = a.fk_product WHERE a.fk_class = {$id} ORDER BY a.date_activity DESC, a.rowid DESC");
 $nba = 0;
 while ($aq && ($o = $db->fetch_object($aq))) {
 	$nba++;

@@ -56,14 +56,14 @@ print '<br><br>';
 print '<div class="opacitymedium">'.$langs->trans('SchoolSessionsImportHint').' <a href="'.dol_buildpath('/school/course_list.php', 1).'">'.$langs->trans('SchoolCourses').'</a></div><br>';
 
 $sql = "SELECT s.rowid, s.chamilo_id, s.display_start, s.display_end, s.access_start, s.access_end, s.sync_status, s.last_error, p.rowid AS pid, p.ref, p.label,"
-	." (SELECT COUNT(*) FROM ".MAIN_DB_PREFIX."school_session_course AS sc WHERE sc.fk_session = s.rowid) AS nbcourses"
-	." FROM ".MAIN_DB_PREFIX."school_session AS s INNER JOIN ".MAIN_DB_PREFIX."product AS p ON p.rowid = s.fk_product"
+	." (SELECT COUNT(*) FROM ".MAIN_DB_PREFIX."chamilo_session_course AS sc WHERE sc.fk_session = s.rowid) AS nbcourses"
+	." FROM ".MAIN_DB_PREFIX."chamilo_session AS s INNER JOIN ".MAIN_DB_PREFIX."product AS p ON p.rowid = s.fk_product"
 	." WHERE s.entity = ".((int) $conf->entity)." ORDER BY s.display_start DESC, p.label";
 $resql = $db->query($sql);
 
 // Coaches of each session (one name once, even when it coaches several of the session's courses).
 $coaches = array();
-$tq = $db->query("SELECT st.fk_session, u.firstname, u.lastname, u.login FROM ".MAIN_DB_PREFIX."school_session_teacher AS st INNER JOIN ".MAIN_DB_PREFIX."school_teacher AS t ON t.rowid = st.fk_teacher INNER JOIN ".MAIN_DB_PREFIX."user AS u ON u.rowid = t.fk_user WHERE st.sync_status <> 3 ORDER BY u.lastname");
+$tq = $db->query("SELECT st.fk_session, u.firstname, u.lastname, u.login FROM ".MAIN_DB_PREFIX."chamilo_session_teacher AS st INNER JOIN ".MAIN_DB_PREFIX."chamilo_teacher AS t ON t.rowid = st.fk_teacher INNER JOIN ".MAIN_DB_PREFIX."user AS u ON u.rowid = t.fk_user WHERE st.sync_status <> 3 ORDER BY u.lastname");
 while ($tq && ($x = $db->fetch_object($tq))) {
 	$coaches[(int) $x->fk_session][dol_escape_htmltag(trim($x->firstname.' '.$x->lastname) ?: $x->login)] = true;
 }

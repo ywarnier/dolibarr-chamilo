@@ -97,7 +97,7 @@ To revoke access: `php bin/console chamilo:security:generate-external-api-key <u
 
 ## The synchronization queue
 
-Each change that has to reach Chamilo is a job in `llx_school_syncqueue`:
+Each change that has to reach Chamilo is a job in `llx_chamilo_syncqueue`:
 
 | Status | Meaning |
 |---|---|
@@ -143,18 +143,18 @@ Created by the module and kept when it is disabled:
 
 | Table | Content |
 |---|---|
-| `llx_school_course`, `llx_school_session`, `llx_school_session_course` | The Dolibarr side of Chamilo courses and sessions (Dolibarr product, Chamilo id, language, dates, sync state) |
-| `llx_school_teacher`, `llx_school_course_teacher`, `llx_school_session_teacher` | Teachers (Dolibarr users) and what they teach or coach |
-| `llx_school_student`, `llx_school_student_parent` | Students, and their parents (Dolibarr third parties) with the share of the cost each parent pays |
-| `llx_school_enrolment` | Individual enrolments of a student in a course or session |
-| `llx_school_class`, `llx_school_class_student`, `llx_school_class_session` | Classes, their members and the sessions they follow |
-| `llx_school_class_activity`, `llx_school_class_activity_invoice` | Extra activities of a class and what was invoiced to which parent |
-| `llx_school_guardian` | The Chamilo account of a parent who follows children (one per contact) |
-| `llx_school_enrolment_invoice` | What was invoiced for each enrolment, to which third party and in which share |
-| `llx_school_room` | The resources used as rooms: floor and Chamilo room id (the capacity is the resource's `max_users`) |
-| `llx_school_occurrence`, `llx_school_attendance` | The dates of the schedule (linked to an agenda event and a room) and the Chamilo attendance sheet of each course and session |
-| `llx_school_presence` | The presences read back from Chamilo, by date and student |
-| `llx_school_syncqueue` | The synchronization queue and its log |
+| `llx_chamilo_course`, `llx_chamilo_session`, `llx_chamilo_session_course` | The Dolibarr side of Chamilo courses and sessions (Dolibarr product, Chamilo id, language, dates, sync state) |
+| `llx_chamilo_teacher`, `llx_chamilo_course_teacher`, `llx_chamilo_session_teacher` | Teachers (Dolibarr users) and what they teach or coach |
+| `llx_chamilo_student`, `llx_chamilo_student_parent` | Students, and their parents (Dolibarr third parties) with the share of the cost each parent pays |
+| `llx_chamilo_enrolment` | Individual enrolments of a student in a course or session |
+| `llx_chamilo_class`, `llx_chamilo_class_student`, `llx_chamilo_class_session` | Classes, their members and the sessions they follow |
+| `llx_chamilo_class_activity`, `llx_chamilo_class_activity_invoice` | Extra activities of a class and what was invoiced to which parent |
+| `llx_chamilo_guardian` | The Chamilo account of a parent who follows children (one per contact) |
+| `llx_chamilo_enrolment_invoice` | What was invoiced for each enrolment, to which third party and in which share |
+| `llx_chamilo_room` | The resources used as rooms: floor and Chamilo room id (the capacity is the resource's `max_users`) |
+| `llx_chamilo_occurrence`, `llx_chamilo_attendance` | The dates of the schedule (linked to an agenda event and a room) and the Chamilo attendance sheet of each course and session |
+| `llx_chamilo_presence` | The presences read back from Chamilo, by date and student |
+| `llx_chamilo_syncqueue` | The synchronization queue and its log |
 
 Teachers are Dolibarr users flagged as employees (**Home > Users and groups**): there is no separate teacher record to maintain.
 
@@ -174,7 +174,7 @@ A class is mirrored in Chamilo as a class (user group). Chamilo itself enrols th
 - **Nothing is invoiced twice.** What was invoiced is recorded. A recorded invoice that has been **deleted** or **abandoned** no longer counts, so its items can be invoiced again. If only one of two payers' invoices is deleted, only that payer's part is offered again, and the other is not invoiced twice.
 - **Not done.** Orders are not created, only invoices; multi-currency and per-customer prices are not handled; a price discount is entered by editing the draft.
 
-The activities of a class are kept in `llx_school_class_activity` and what was invoiced for each in `llx_school_class_activity_invoice`; for enrolments, in `llx_school_enrolment_invoice`.
+The activities of a class are kept in `llx_chamilo_class_activity` and what was invoiced for each in `llx_chamilo_class_activity_invoice`; for enrolments, in `llx_chamilo_enrolment_invoice`.
 
 ## MCP tools
 
@@ -285,14 +285,14 @@ Cost: roughly one request per student, teacher and session checked, so use the a
 
 ## Rooms and schedule
 
-Rooms are rows of **Dolibarr's Resources module** (which the module depends on), flagged as rooms in `llx_school_room` with a floor; the capacity is the resource's own `max_users`. A date of the schedule is an agenda event (`llx_actioncomm`, type *Other*) with the room booked in `llx_element_resources` as busy and the teachers assigned, linked to `llx_school_occurrence`. Deleting an occurrence deletes the event and its bookings.
+Rooms are rows of **Dolibarr's Resources module** (which the module depends on), flagged as rooms in `llx_chamilo_room` with a floor; the capacity is the resource's own `max_users`. A date of the schedule is an agenda event (`llx_actioncomm`, type *Other*) with the room booked in `llx_element_resources` as busy and the teachers assigned, linked to `llx_chamilo_occurrence`. Deleting an occurrence deletes the event and its bookings.
 
 - **Conflicts.** The room check is strict at the ends (a lesson may start when the previous one ends) and ignores cancelled dates. Capacity is only checked when set. Teacher conflicts are warnings.
-- **In Chamilo.** One attendance sheet is kept per session and course (`llx_school_attendance`); each date is identified there by its exact start. A date is created, moved (start, end and room) or removed through the queue (job types `room` and `occurrence`). If Chamilo is not ready (session or course not yet created, no branch), the job waits and tries again; a missing sheet is recreated.
+- **In Chamilo.** One attendance sheet is kept per session and course (`llx_chamilo_attendance`); each date is identified there by its exact start. A date is created, moved (start, end and room) or removed through the queue (job types `room` and `occurrence`). If Chamilo is not ready (session or course not yet created, no branch), the job waits and tries again; a missing sheet is recreated.
 - **Taken attendance is protected.** If Chamilo says attendance was done for a date, the module does not move or remove it there; the room alone may change. The Dolibarr date then stays marked as waiting and shows the reason.
 - **Branch.** A Chamilo room needs a branch. The setup page offers the branches of Chamilo; *Automatic* picks the only one and fails with a clear message when there are several.
-- **Attendance read back.** Chamilo owns the results. At the end of each synchronization run, up to 20 dates that have taken place are read (`GET /api/c_attendance_calendars/{id}/sheet`), the least recently read first, and stored in `llx_school_presence` by student (Chamilo user id to `llx_school_student.chamilo_user_id`; other users such as teachers are ignored). A date is read again after 30 minutes until Chamilo reports its attendance as taken (`attendance_done`), then it is left alone. Presence codes are Chamilo's: 0 absent, 1 present, 2 late by less than 15 minutes, 3 late by more, 4 absent with a reason. A date that Chamilo no longer has, or an answer that is not understood, is skipped and read again later; what was stored stays. **Synchronize now** also reads attendance.
-- **Upgrading an existing database.** `ALTER TABLE llx_school_occurrence ADD COLUMN attendance_done smallint DEFAULT 0 NOT NULL, ADD COLUMN last_pull datetime;` and create `llx_school_presence` from `sql/llx_school.sql`.
+- **Attendance read back.** Chamilo owns the results. At the end of each synchronization run, up to 20 dates that have taken place are read (`GET /api/c_attendance_calendars/{id}/sheet`), the least recently read first, and stored in `llx_chamilo_presence` by student (Chamilo user id to `llx_chamilo_student.chamilo_user_id`; other users such as teachers are ignored). A date is read again after 30 minutes until Chamilo reports its attendance as taken (`attendance_done`), then it is left alone. Presence codes are Chamilo's: 0 absent, 1 present, 2 late by less than 15 minutes, 3 late by more, 4 absent with a reason. A date that Chamilo no longer has, or an answer that is not understood, is skipped and read again later; what was stored stays. **Synchronize now** also reads attendance.
+- **Upgrading an existing database.** `ALTER TABLE llx_chamilo_occurrence ADD COLUMN attendance_done smallint DEFAULT 0 NOT NULL, ADD COLUMN last_pull datetime;` and create `llx_chamilo_presence` from `sql/llx_chamilo.sql`.
 
 ## Announcements to parents
 
@@ -314,7 +314,7 @@ The same selector, **Parents of the students of a class**, is also offered when 
 
 ## Troubleshooting
 
-Start with the connection test on the setup page, then the School home page (queue counts), then the **Error** state of a session (hover for the message), then `last_error` of the job in `llx_school_syncqueue`.
+Start with the connection test on the setup page, then the School home page (queue counts), then the **Error** state of a session (hover for the message), then `last_error` of the job in `llx_chamilo_syncqueue`.
 
 | Message or symptom | Meaning |
 |---|---|

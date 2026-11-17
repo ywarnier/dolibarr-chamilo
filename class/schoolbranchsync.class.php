@@ -45,10 +45,10 @@ class SchoolBranchSync
 	{
 		$P = MAIN_DB_PREFIX;
 		$fail = function (string $error, bool $retryable) use ($branchId, $P): array {
-			$this->db->query("UPDATE ".$P."school_branch SET sync_status = 2, last_error = '".$this->db->escape(dol_substr($error, 0, 2000))."' WHERE rowid = ".$branchId);
+			$this->db->query("UPDATE ".$P."chamilo_branch SET sync_status = 2, last_error = '".$this->db->escape(dol_substr($error, 0, 2000))."' WHERE rowid = ".$branchId);
 			return array('ok' => false, 'error' => $error, 'retryable' => $retryable, 'hash' => '');
 		};
-		$resql = $this->db->query("SELECT rowid, label, description, admin_name, admin_email, admin_phone, chamilo_branch_id FROM ".$P."school_branch WHERE rowid = ".$branchId);
+		$resql = $this->db->query("SELECT rowid, label, description, admin_name, admin_email, admin_phone, chamilo_branch_id FROM ".$P."chamilo_branch WHERE rowid = ".$branchId);
 		$b = $resql ? $this->db->fetch_object($resql) : null;
 		if (!$b) {
 			return array('ok' => false, 'error' => 'Branch '.$branchId.' not found', 'retryable' => false, 'hash' => '');
@@ -69,14 +69,14 @@ class SchoolBranchSync
 			if ($chamiloId <= 0) {
 				return $fail('Create branch: Chamilo did not return an id', false);
 			}
-			$this->db->query("UPDATE ".$P."school_branch SET chamilo_branch_id = ".$chamiloId." WHERE rowid = ".$branchId);
+			$this->db->query("UPDATE ".$P."chamilo_branch SET chamilo_branch_id = ".$chamiloId." WHERE rowid = ".$branchId);
 		} else {
 			$res = $client->request('PATCH', '/api/branches/'.$chamiloId, array(), $payload);
 			if (!$res['ok']) {
 				return $fail($res['status'] === 404 ? 'The Chamilo branch no longer exists' : 'Update branch: '.$res['error'], $res['status'] !== 404 && $res['retryable']);
 			}
 		}
-		$this->db->query("UPDATE ".$P."school_branch SET sync_status = 1, last_sync = '".$this->db->idate(dol_now())."', last_error = NULL WHERE rowid = ".$branchId);
+		$this->db->query("UPDATE ".$P."chamilo_branch SET sync_status = 1, last_sync = '".$this->db->idate(dol_now())."', last_error = NULL WHERE rowid = ".$branchId);
 		return array('ok' => true, 'error' => '', 'retryable' => false, 'hash' => schoolPayloadHash($payload));
 	}
 
@@ -89,7 +89,7 @@ class SchoolBranchSync
 	 */
 	public function ensure(ChamiloClient $client, int $branchId)
 	{
-		$resql = $this->db->query("SELECT chamilo_branch_id FROM ".MAIN_DB_PREFIX."school_branch WHERE rowid = ".$branchId);
+		$resql = $this->db->query("SELECT chamilo_branch_id FROM ".MAIN_DB_PREFIX."chamilo_branch WHERE rowid = ".$branchId);
 		$b = $resql ? $this->db->fetch_object($resql) : null;
 		if (!$b) {
 			return 'The branch of the room does not exist';
@@ -101,7 +101,7 @@ class SchoolBranchSync
 		if (!$res['ok']) {
 			return $res['error'];
 		}
-		$resql = $this->db->query("SELECT chamilo_branch_id FROM ".MAIN_DB_PREFIX."school_branch WHERE rowid = ".$branchId);
+		$resql = $this->db->query("SELECT chamilo_branch_id FROM ".MAIN_DB_PREFIX."chamilo_branch WHERE rowid = ".$branchId);
 		$b = $resql ? $this->db->fetch_object($resql) : null;
 		return $b && (int) $b->chamilo_branch_id > 0 ? (int) $b->chamilo_branch_id : 'The branch could not be created in Chamilo';
 	}

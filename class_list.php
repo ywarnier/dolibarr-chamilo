@@ -60,7 +60,7 @@ print '<a href="'.dol_escape_htmltag($_SERVER['PHP_SELF']).'?mainmenu=school&lef
 
 $today = dol_print_date(dol_now(), '%Y-%m-%d');
 $members = array();
-$mq = $db->query("SELECT fk_class, date_start, date_end FROM ".MAIN_DB_PREFIX."school_class_student");
+$mq = $db->query("SELECT fk_class, date_start, date_end FROM ".MAIN_DB_PREFIX."chamilo_class_student");
 while ($mq && ($m = $db->fetch_object($mq))) {
 	if (schoolIsCurrentMember($m->date_start ? (string) $m->date_start : null, $m->date_end ? (string) $m->date_end : null, $today)) {
 		$members[(int) $m->fk_class] = ($members[(int) $m->fk_class] ?? 0) + 1;
@@ -68,7 +68,7 @@ while ($mq && ($m = $db->fetch_object($mq))) {
 }
 
 $sql = "SELECT c.rowid, c.ref, c.label, c.level, c.date_start, c.date_end, c.status, c.chamilo_id, c.sync_status, c.last_error, u.firstname, u.lastname, u.login"
-	." FROM ".MAIN_DB_PREFIX."school_class AS c LEFT JOIN ".MAIN_DB_PREFIX."school_teacher AS t ON t.rowid = c.fk_homeroom_teacher LEFT JOIN ".MAIN_DB_PREFIX."user AS u ON u.rowid = t.fk_user"
+	." FROM ".MAIN_DB_PREFIX."chamilo_class AS c LEFT JOIN ".MAIN_DB_PREFIX."chamilo_teacher AS t ON t.rowid = c.fk_homeroom_teacher LEFT JOIN ".MAIN_DB_PREFIX."user AS u ON u.rowid = t.fk_user"
 	." WHERE c.entity = ".((int) $conf->entity).($showArchived ? '' : " AND c.status = 1")." ORDER BY c.label";
 $resql = $db->query($sql);
 

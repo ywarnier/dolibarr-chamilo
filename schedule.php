@@ -55,19 +55,19 @@ $when = static function (int $ts) use ($langs): string {
 $title = '';
 $courses = array();
 if ($sessionId > 0) {
-	$q = $db->query("SELECT p.label FROM {$P}school_session AS s INNER JOIN {$P}product AS p ON p.rowid = s.fk_product WHERE s.entity = {$entity} AND s.rowid = ".$sessionId);
+	$q = $db->query("SELECT p.label FROM {$P}chamilo_session AS s INNER JOIN {$P}product AS p ON p.rowid = s.fk_product WHERE s.entity = {$entity} AND s.rowid = ".$sessionId);
 	$o = $q ? $db->fetch_object($q) : null;
 	if (!$o) {
 		accessforbidden();
 	}
 	$title = (string) $o->label;
-	$q = $db->query("SELECT c.rowid, p.label FROM {$P}school_session_course AS sc INNER JOIN {$P}school_course AS c ON c.rowid = sc.fk_course INNER JOIN {$P}product AS p ON p.rowid = c.fk_product WHERE sc.fk_session = {$sessionId} ORDER BY p.label");
+	$q = $db->query("SELECT c.rowid, p.label FROM {$P}chamilo_session_course AS sc INNER JOIN {$P}chamilo_course AS c ON c.rowid = sc.fk_course INNER JOIN {$P}product AS p ON p.rowid = c.fk_product WHERE sc.fk_session = {$sessionId} ORDER BY p.label");
 	while ($q && ($o = $db->fetch_object($q))) {
 		$courses[(int) $o->rowid] = (string) $o->label;
 	}
 	$courseId = 0;
 } elseif ($courseId > 0) {
-	$q = $db->query("SELECT p.label FROM {$P}school_course AS c INNER JOIN {$P}product AS p ON p.rowid = c.fk_product WHERE c.entity = {$entity} AND c.rowid = ".$courseId);
+	$q = $db->query("SELECT p.label FROM {$P}chamilo_course AS c INNER JOIN {$P}product AS p ON p.rowid = c.fk_product WHERE c.entity = {$entity} AND c.rowid = ".$courseId);
 	$o = $q ? $db->fetch_object($q) : null;
 	if (!$o) {
 		accessforbidden();
@@ -79,7 +79,7 @@ $focused = $sessionId > 0 || $courseId > 0;
 
 // Rooms, for the forms.
 $roomOptions = array();
-$q = $db->query("SELECT r.rowid, x.ref FROM {$P}school_room AS r INNER JOIN {$P}resource AS x ON x.rowid = r.fk_resource WHERE r.entity = {$entity} ORDER BY x.ref");
+$q = $db->query("SELECT r.rowid, x.ref FROM {$P}chamilo_room AS r INNER JOIN {$P}resource AS x ON x.rowid = r.fk_resource WHERE r.entity = {$entity} ORDER BY x.ref");
 while ($q && ($o = $db->fetch_object($q))) {
 	$roomOptions[(int) $o->rowid] = (string) $o->ref;
 }
@@ -161,13 +161,13 @@ if ($focused) {
 	$where = "o.status = ".SchoolSchedule::ACTIVE." AND o.date_start >= '".$db->idate($today)."'".(GETPOSTINT('room') > 0 ? " AND o.fk_room = ".GETPOSTINT('room') : '');
 }
 $sql = "SELECT o.rowid, o.fk_session, o.fk_course, o.fk_room, o.date_start, o.date_end, o.status, o.sync_status, o.last_error, o.attendance_done,"
-	." (SELECT COUNT(*) FROM {$P}school_presence AS pr WHERE pr.fk_occurrence = o.rowid AND pr.presence = 1) AS n_present,"
-	." (SELECT COUNT(*) FROM {$P}school_presence AS pr WHERE pr.fk_occurrence = o.rowid AND pr.presence IN (2, 3)) AS n_late,"
-	." (SELECT COUNT(*) FROM {$P}school_presence AS pr WHERE pr.fk_occurrence = o.rowid AND pr.presence IN (0, 4)) AS n_absent,"
+	." (SELECT COUNT(*) FROM {$P}chamilo_presence AS pr WHERE pr.fk_occurrence = o.rowid AND pr.presence = 1) AS n_present,"
+	." (SELECT COUNT(*) FROM {$P}chamilo_presence AS pr WHERE pr.fk_occurrence = o.rowid AND pr.presence IN (2, 3)) AS n_late,"
+	." (SELECT COUNT(*) FROM {$P}chamilo_presence AS pr WHERE pr.fk_occurrence = o.rowid AND pr.presence IN (0, 4)) AS n_absent,"
 	." pc.label AS course_label, ps.label AS session_label, x.ref AS room_ref"
-	." FROM {$P}school_occurrence AS o INNER JOIN {$P}school_course AS c ON c.rowid = o.fk_course INNER JOIN {$P}product AS pc ON pc.rowid = c.fk_product"
-	." LEFT JOIN {$P}school_session AS s ON s.rowid = o.fk_session AND o.fk_session > 0 LEFT JOIN {$P}product AS ps ON ps.rowid = s.fk_product"
-	." LEFT JOIN {$P}school_room AS r ON r.rowid = o.fk_room LEFT JOIN {$P}resource AS x ON x.rowid = r.fk_resource"
+	." FROM {$P}chamilo_occurrence AS o INNER JOIN {$P}chamilo_course AS c ON c.rowid = o.fk_course INNER JOIN {$P}product AS pc ON pc.rowid = c.fk_product"
+	." LEFT JOIN {$P}chamilo_session AS s ON s.rowid = o.fk_session AND o.fk_session > 0 LEFT JOIN {$P}product AS ps ON ps.rowid = s.fk_product"
+	." LEFT JOIN {$P}chamilo_room AS r ON r.rowid = o.fk_room LEFT JOIN {$P}resource AS x ON x.rowid = r.fk_resource"
 	." WHERE o.entity = {$entity} AND ".$where." ORDER BY (o.status = ".SchoolSchedule::TO_REMOVE."), o.date_start LIMIT 300";
 $resql = $db->query($sql);
 

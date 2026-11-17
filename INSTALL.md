@@ -37,7 +37,7 @@ The web server must be able to read the module directory through the link.
 1. Log in to Dolibarr as an administrator.
 2. Go to **Home > Setup > Modules/Applications**, find **School** and enable it.
 
-Enabling creates the `llx_school_*` tables, registers the rights and the menu, and declares the scheduled job. Disabling the module removes the menu and the rights and **keeps the tables and their data**. The scheduled job stays registered but does nothing while the module is off. Enabling the module again restores everything without duplicating the job.
+Enabling creates the `llx_chamilo_*` tables, registers the rights and the menu, and declares the scheduled job. Disabling the module removes the menu and the rights and **keeps the tables and their data**. The scheduled job stays registered but does nothing while the module is off. Enabling the module again restores everything without duplicating the job.
 
 ## 3. Prepare Chamilo
 
@@ -97,7 +97,7 @@ The module has no update scripts yet. The schema is created when the module is e
 
 ## Uninstalling
 
-Disable the module. To also remove its data, drop the `llx_school_*` tables yourself. The extra fields and values created in Chamilo are not removed, because the Chamilo API cannot delete them.
+Disable the module. To also remove its data, drop the `llx_chamilo_*` tables yourself. The extra fields and values created in Chamilo are not removed, because the Chamilo API cannot delete them.
 
 ## Chamilo side
 

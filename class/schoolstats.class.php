@@ -50,15 +50,15 @@ class SchoolStats
 		$e = (int) $conf->entity;
 		$today = date('Y-m-d', dol_now());
 		return array(
-			'active_students' => $this->count("SELECT COUNT(*) FROM {$P}school_student WHERE entity = {$e} AND status = 1"),
-			'active_teachers' => $this->count("SELECT COUNT(*) FROM {$P}school_teacher AS t INNER JOIN {$P}user AS u ON u.rowid = t.fk_user WHERE t.entity = {$e} AND u.statut = 1"),
-			'active_parents' => $this->count("SELECT COUNT(*) FROM {$P}school_guardian AS g INNER JOIN {$P}socpeople AS c ON c.rowid = g.fk_socpeople WHERE g.entity = {$e} AND c.statut = 1"),
-			'courses' => $this->count("SELECT COUNT(*) FROM {$P}school_course WHERE entity = {$e}"),
-			'sessions' => $this->count("SELECT COUNT(*) FROM {$P}school_session WHERE entity = {$e}"),
+			'active_students' => $this->count("SELECT COUNT(*) FROM {$P}chamilo_student WHERE entity = {$e} AND status = 1"),
+			'active_teachers' => $this->count("SELECT COUNT(*) FROM {$P}chamilo_teacher AS t INNER JOIN {$P}user AS u ON u.rowid = t.fk_user WHERE t.entity = {$e} AND u.statut = 1"),
+			'active_parents' => $this->count("SELECT COUNT(*) FROM {$P}chamilo_guardian AS g INNER JOIN {$P}socpeople AS c ON c.rowid = g.fk_socpeople WHERE g.entity = {$e} AND c.statut = 1"),
+			'courses' => $this->count("SELECT COUNT(*) FROM {$P}chamilo_course WHERE entity = {$e}"),
+			'sessions' => $this->count("SELECT COUNT(*) FROM {$P}chamilo_session WHERE entity = {$e}"),
 			'running_sessions' => $this->runningSessions($today, $today),
-			'enrolments' => $this->count("SELECT COUNT(*) FROM {$P}school_enrolment WHERE entity = {$e} AND status = 1"),
-			'classes' => $this->count("SELECT COUNT(*) FROM {$P}school_class WHERE entity = {$e} AND status = 1"),
-			'upcoming_dates' => $this->count("SELECT COUNT(*) FROM {$P}school_occurrence WHERE entity = {$e} AND status = 0 AND date_start >= '".$this->db->idate(dol_now())."' AND date_start < '".$this->db->idate(dol_now() + 7 * 86400)."'"),
+			'enrolments' => $this->count("SELECT COUNT(*) FROM {$P}chamilo_enrolment WHERE entity = {$e} AND status = 1"),
+			'classes' => $this->count("SELECT COUNT(*) FROM {$P}chamilo_class WHERE entity = {$e} AND status = 1"),
+			'upcoming_dates' => $this->count("SELECT COUNT(*) FROM {$P}chamilo_occurrence WHERE entity = {$e} AND status = 0 AND date_start >= '".$this->db->idate(dol_now())."' AND date_start < '".$this->db->idate(dol_now() + 7 * 86400)."'"),
 		);
 	}
 
@@ -82,10 +82,10 @@ class SchoolStats
 			$vals[] = (int) $now[$f];
 			$upd[] = $f.' = VALUES('.$f.')';
 		}
-		$this->db->query("INSERT INTO {$P}school_stat (entity, month, ".implode(', ', $cols).") VALUES ({$e}, '".$month."', ".implode(', ', $vals).") ON DUPLICATE KEY UPDATE ".implode(', ', $upd));
+		$this->db->query("INSERT INTO {$P}chamilo_stat (entity, month, ".implode(', ', $cols).") VALUES ({$e}, '".$month."', ".implode(', ', $vals).") ON DUPLICATE KEY UPDATE ".implode(', ', $upd));
 
 		// The months before our first row: sessions in progress come from their dates; the other figures are unknown.
-		$first = $this->db->query("SELECT MIN(month) FROM {$P}school_stat WHERE entity = {$e} AND active_students IS NOT NULL");
+		$first = $this->db->query("SELECT MIN(month) FROM {$P}chamilo_stat WHERE entity = {$e} AND active_students IS NOT NULL");
 		$row = $first ? $this->db->fetch_row($first) : null;
 		$firstMonth = $row && $row[0] ? (string) $row[0] : $month;
 		for ($i = 1; $i <= 11; $i++) {
@@ -95,7 +95,7 @@ class SchoolStats
 				continue;
 			}
 			$last = date('Y-m-t', $ts);
-			$this->db->query("INSERT IGNORE INTO {$P}school_stat (entity, month, running_sessions) VALUES ({$e}, '".$m."', ".$this->runningSessions($m, $last).")");
+			$this->db->query("INSERT IGNORE INTO {$P}chamilo_stat (entity, month, running_sessions) VALUES ({$e}, '".$m."', ".$this->runningSessions($m, $last).")");
 		}
 		return $now;
 	}
@@ -109,7 +109,7 @@ class SchoolStats
 		global $conf;
 		$P = MAIN_DB_PREFIX;
 		$known = array();
-		$r = $this->db->query("SELECT * FROM {$P}school_stat WHERE entity = ".((int) $conf->entity));
+		$r = $this->db->query("SELECT * FROM {$P}chamilo_stat WHERE entity = ".((int) $conf->entity));
 		while ($r && ($o = $this->db->fetch_object($r))) {
 			$known[substr((string) $o->month, 0, 7)] = $o;
 		}
@@ -138,7 +138,7 @@ class SchoolStats
 		$P = MAIN_DB_PREFIX;
 		$start = "COALESCE(access_start, display_start)";
 		$end = "COALESCE(access_end, display_end)";
-		return $this->count("SELECT COUNT(*) FROM {$P}school_session WHERE entity = ".((int) $conf->entity)." AND ".$start." IS NOT NULL AND ".$start." < DATE_ADD('".$this->db->escape($to)."', INTERVAL 1 DAY) AND (".$end." IS NULL OR ".$end." >= '".$this->db->escape($from)."')");
+		return $this->count("SELECT COUNT(*) FROM {$P}chamilo_session WHERE entity = ".((int) $conf->entity)." AND ".$start." IS NOT NULL AND ".$start." < DATE_ADD('".$this->db->escape($to)."', INTERVAL 1 DAY) AND (".$end." IS NULL OR ".$end." >= '".$this->db->escape($from)."')");
 	}
 
 	/**

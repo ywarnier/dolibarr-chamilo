@@ -60,7 +60,7 @@ class SchoolAttendancePull
 		$P = MAIN_DB_PREFIX;
 		$now = dol_now();
 		$report = array('checked' => 0, 'updated' => 0, 'errors' => array());
-		$sql = "SELECT rowid FROM ".$P."school_occurrence WHERE entity = ".((int) $conf->entity)
+		$sql = "SELECT rowid FROM ".$P."chamilo_occurrence WHERE entity = ".((int) $conf->entity)
 			." AND status = ".SchoolSchedule::ACTIVE." AND chamilo_calendar_id IS NOT NULL AND attendance_done = 0"
 			." AND date_end <= '".$this->db->idate($now)."'"
 			." AND (last_pull IS NULL OR last_pull <= '".$this->db->idate($now - self::REREAD_MINUTES * 60)."')"
@@ -94,13 +94,13 @@ class SchoolAttendancePull
 		global $conf;
 		$P = MAIN_DB_PREFIX;
 		$entity = (int) $conf->entity;
-		$resql = $this->db->query("SELECT chamilo_calendar_id FROM ".$P."school_occurrence WHERE rowid = ".$occurrenceId." AND entity = ".$entity);
+		$resql = $this->db->query("SELECT chamilo_calendar_id FROM ".$P."chamilo_occurrence WHERE rowid = ".$occurrenceId." AND entity = ".$entity);
 		$o = $resql ? $this->db->fetch_object($resql) : null;
 		if (!$o || !$o->chamilo_calendar_id) {
 			return 'not sent to Chamilo yet';
 		}
 		// Whatever happens, the date goes to the back of the line.
-		$this->db->query("UPDATE ".$P."school_occurrence SET last_pull = '".$this->db->idate(dol_now())."' WHERE rowid = ".$occurrenceId);
+		$this->db->query("UPDATE ".$P."chamilo_occurrence SET last_pull = '".$this->db->idate(dol_now())."' WHERE rowid = ".$occurrenceId);
 
 		$res = $client->request('GET', '/api/c_attendance_calendars/'.((int) $o->chamilo_calendar_id).'/sheet');
 		if (!$res['ok']) {
@@ -114,20 +114,20 @@ class SchoolAttendancePull
 		$students = array();
 		$ids = array_map('intval', array_keys($parsed['presences']));
 		if ($ids) {
-			$q = $this->db->query("SELECT rowid, chamilo_user_id FROM ".$P."school_student WHERE entity = ".$entity." AND chamilo_user_id IN (".implode(',', $ids).")");
+			$q = $this->db->query("SELECT rowid, chamilo_user_id FROM ".$P."chamilo_student WHERE entity = ".$entity." AND chamilo_user_id IN (".implode(',', $ids).")");
 			while ($q && ($s = $this->db->fetch_object($q))) {
 				$students[(int) $s->chamilo_user_id] = (int) $s->rowid;
 			}
 		}
 
 		$this->db->begin();
-		$this->db->query("DELETE FROM ".$P."school_presence WHERE fk_occurrence = ".$occurrenceId);
+		$this->db->query("DELETE FROM ".$P."chamilo_presence WHERE fk_occurrence = ".$occurrenceId);
 		foreach ($parsed['presences'] as $chamiloUser => $presence) {
 			if (isset($students[$chamiloUser])) {
-				$this->db->query("INSERT INTO ".$P."school_presence (entity, fk_occurrence, fk_student, presence) VALUES (".$entity.", ".$occurrenceId.", ".$students[$chamiloUser].", ".((int) $presence).")");
+				$this->db->query("INSERT INTO ".$P."chamilo_presence (entity, fk_occurrence, fk_student, presence) VALUES (".$entity.", ".$occurrenceId.", ".$students[$chamiloUser].", ".((int) $presence).")");
 			}
 		}
-		$this->db->query("UPDATE ".$P."school_occurrence SET attendance_done = ".($parsed['done'] ? 1 : 0)." WHERE rowid = ".$occurrenceId);
+		$this->db->query("UPDATE ".$P."chamilo_occurrence SET attendance_done = ".($parsed['done'] ? 1 : 0)." WHERE rowid = ".$occurrenceId);
 		$this->db->commit();
 		return '';
 	}

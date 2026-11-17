@@ -63,7 +63,7 @@ class SchoolBilling
 	{
 		$P = MAIN_DB_PREFIX;
 		$out = array();
-		$resql = $this->db->query("SELECT sp.fk_soc, sp.payer_share, s.nom FROM {$P}school_student_parent AS sp INNER JOIN {$P}societe AS s ON s.rowid = sp.fk_soc WHERE sp.fk_student = ".$studentId." AND sp.is_payer = 1 AND sp.chamilo_follow <> ".SchoolStudent::UNFOLLOW." ORDER BY sp.rowid");
+		$resql = $this->db->query("SELECT sp.fk_soc, sp.payer_share, s.nom FROM {$P}chamilo_student_parent AS sp INNER JOIN {$P}societe AS s ON s.rowid = sp.fk_soc WHERE sp.fk_student = ".$studentId." AND sp.is_payer = 1 AND sp.chamilo_follow <> ".SchoolStudent::UNFOLLOW." ORDER BY sp.rowid");
 		while ($resql && ($o = $this->db->fetch_object($resql))) {
 			$out[(int) $o->fk_soc] = array('soc' => (int) $o->fk_soc, 'name' => (string) $o->nom, 'share' => (float) $o->payer_share);
 		}
@@ -106,7 +106,7 @@ class SchoolBilling
 			return 'SchoolErrSharesTotal';
 		}
 		foreach ($shares as $soc => $share) {
-			$this->db->query("UPDATE ".MAIN_DB_PREFIX."school_student_parent SET payer_share = ".((float) $share)." WHERE fk_student = ".$studentId." AND fk_soc = ".((int) $soc)." AND is_payer = 1");
+			$this->db->query("UPDATE ".MAIN_DB_PREFIX."chamilo_student_parent SET payer_share = ".((float) $share)." WHERE fk_student = ".$studentId." AND fk_soc = ".((int) $soc)." AND is_payer = 1");
 		}
 		return '';
 	}
@@ -123,9 +123,9 @@ class SchoolBilling
 		$sql = "SELECT e.rowid AS eid, e.fk_student, e.fk_session, e.fk_course, st.ref, st.firstname, st.lastname,"
 			." COALESCE(ps.label, pc.label) AS label, COALESCE(ps.rowid, pc.rowid) AS pid, COALESCE(ps.price, pc.price) AS price, COALESCE(ps.price_base_type, pc.price_base_type) AS base, COALESCE(ps.tva_tx, pc.tva_tx) AS tva,"
 			." s.display_start, s.display_end"
-			." FROM {$P}school_enrolment AS e INNER JOIN {$P}school_student AS st ON st.rowid = e.fk_student"
-			." LEFT JOIN {$P}school_session AS s ON s.rowid = e.fk_session LEFT JOIN {$P}product AS ps ON ps.rowid = s.fk_product"
-			." LEFT JOIN {$P}school_course AS c ON c.rowid = e.fk_course LEFT JOIN {$P}product AS pc ON pc.rowid = c.fk_product"
+			." FROM {$P}chamilo_enrolment AS e INNER JOIN {$P}chamilo_student AS st ON st.rowid = e.fk_student"
+			." LEFT JOIN {$P}chamilo_session AS s ON s.rowid = e.fk_session LEFT JOIN {$P}product AS ps ON ps.rowid = s.fk_product"
+			." LEFT JOIN {$P}chamilo_course AS c ON c.rowid = e.fk_course LEFT JOIN {$P}product AS pc ON pc.rowid = c.fk_product"
 			." WHERE e.entity = ".((int) $conf->entity)." AND e.status <> ".SchoolStudent::TO_REMOVE." ORDER BY st.lastname, st.firstname, e.rowid";
 		$out = array();
 		$resql = $this->db->query($sql);
@@ -165,14 +165,14 @@ class SchoolBilling
 	public function activityParticipants(int $activityId): array
 	{
 		$P = MAIN_DB_PREFIX;
-		$resql = $this->db->query("SELECT a.*, c.label AS class_label FROM {$P}school_class_activity AS a INNER JOIN {$P}school_class AS c ON c.rowid = a.fk_class WHERE a.rowid = ".$activityId);
+		$resql = $this->db->query("SELECT a.*, c.label AS class_label FROM {$P}chamilo_class_activity AS a INNER JOIN {$P}chamilo_class AS c ON c.rowid = a.fk_class WHERE a.rowid = ".$activityId);
 		$a = $resql ? $this->db->fetch_object($resql) : null;
 		if (!$a) {
 			return array('activity' => null, 'participants' => array());
 		}
 		$day = $a->date_activity ? substr((string) $a->date_activity, 0, 10) : dol_print_date(dol_now(), '%Y-%m-%d');
 		$out = array();
-		$q = $this->db->query("SELECT m.fk_student, m.date_start, m.date_end, s.ref, s.firstname, s.lastname FROM {$P}school_class_student AS m INNER JOIN {$P}school_student AS s ON s.rowid = m.fk_student WHERE m.fk_class = ".((int) $a->fk_class)." ORDER BY s.lastname, s.firstname");
+		$q = $this->db->query("SELECT m.fk_student, m.date_start, m.date_end, s.ref, s.firstname, s.lastname FROM {$P}chamilo_class_student AS m INNER JOIN {$P}chamilo_student AS s ON s.rowid = m.fk_student WHERE m.fk_class = ".((int) $a->fk_class)." ORDER BY s.lastname, s.firstname");
 		while ($q && ($m = $this->db->fetch_object($q))) {
 			if (!schoolIsCurrentMember($m->date_start ? (string) $m->date_start : null, $m->date_end ? (string) $m->date_end : null, $day)) {
 				continue;
@@ -388,10 +388,10 @@ class SchoolBilling
 			foreach ($lines as $line) {
 				$i = $line['item'];
 				if ($i['kind'] === self::KIND_ACTIVITY) {
-					$sql = "INSERT INTO {$P}school_class_activity_invoice (fk_activity, fk_student, fk_soc, share, amount, fk_facture) VALUES ("
+					$sql = "INSERT INTO {$P}chamilo_class_activity_invoice (fk_activity, fk_student, fk_soc, share, amount, fk_facture) VALUES ("
 						.((int) $i['fk_activity']).", ".((int) $i['student']).", ".((int) $socId).", ".((float) $line['share']).", ".((float) $line['amount']).", ".((int) $id).")";
 				} else {
-					$sql = "INSERT INTO {$P}school_enrolment_invoice (fk_student, fk_session, fk_course, fk_soc, share, amount, fk_facture, datec) VALUES ("
+					$sql = "INSERT INTO {$P}chamilo_enrolment_invoice (fk_student, fk_session, fk_course, fk_soc, share, amount, fk_facture, datec) VALUES ("
 						.((int) $i['student']).", ".($i['fk_session'] ? (int) $i['fk_session'] : 'NULL').", ".($i['fk_course'] ? (int) $i['fk_course'] : 'NULL').", ".((int) $socId).", ".((float) $line['share']).", ".((float) $line['amount']).", ".((int) $id).", '".$this->db->idate(dol_now())."')";
 				}
 				if (!$this->db->query($sql)) {
@@ -445,16 +445,16 @@ class SchoolBilling
 				return array('id' => 0, 'error' => 'SchoolErrNotFound');
 			}
 		}
-		$c = $this->db->query("SELECT rowid FROM {$P}school_class WHERE rowid = ".$classId);
+		$c = $this->db->query("SELECT rowid FROM {$P}chamilo_class WHERE rowid = ".$classId);
 		if (!$c || !$this->db->fetch_object($c)) {
 			return array('id' => 0, 'error' => 'SchoolErrNotFound');
 		}
-		$sql = "INSERT INTO {$P}school_class_activity (entity, fk_class, label, date_activity, fk_product, unit_price, status, datec, fk_user_creat) VALUES ("
+		$sql = "INSERT INTO {$P}chamilo_class_activity (entity, fk_class, label, date_activity, fk_product, unit_price, status, datec, fk_user_creat) VALUES ("
 			.((int) $conf->entity).", ".$classId.", '".$this->db->escape(trim($label))."', '".$this->db->escape($date)."', ".($product > 0 ? $product : 'NULL').", ".$price.", 0, '".$this->db->idate(dol_now())."', ".((int) ($user->id ?? 0)).")";
 		if (!$this->db->query($sql)) {
 			return array('id' => 0, 'error' => $this->db->lasterror());
 		}
-		return array('id' => (int) $this->db->last_insert_id($P.'school_class_activity'), 'error' => '');
+		return array('id' => (int) $this->db->last_insert_id($P.'chamilo_class_activity'), 'error' => '');
 	}
 
 	/**
@@ -466,13 +466,13 @@ class SchoolBilling
 	public function deleteActivity(int $activityId): string
 	{
 		$P = MAIN_DB_PREFIX;
-		$q = $this->db->query("SELECT COUNT(*) AS n FROM {$P}school_class_activity_invoice AS ai INNER JOIN {$P}facture AS f ON f.rowid = ai.fk_facture WHERE ai.fk_activity = ".$activityId." AND f.fk_statut <> 3");
+		$q = $this->db->query("SELECT COUNT(*) AS n FROM {$P}chamilo_class_activity_invoice AS ai INNER JOIN {$P}facture AS f ON f.rowid = ai.fk_facture WHERE ai.fk_activity = ".$activityId." AND f.fk_statut <> 3");
 		$o = $q ? $this->db->fetch_object($q) : null;
 		if ($o && (int) $o->n > 0) {
 			return 'SchoolErrActivityInvoiced';
 		}
-		$this->db->query("DELETE FROM {$P}school_class_activity_invoice WHERE fk_activity = ".$activityId);
-		$this->db->query("DELETE FROM {$P}school_class_activity WHERE rowid = ".$activityId);
+		$this->db->query("DELETE FROM {$P}chamilo_class_activity_invoice WHERE fk_activity = ".$activityId);
+		$this->db->query("DELETE FROM {$P}chamilo_class_activity WHERE rowid = ".$activityId);
 		return '';
 	}
 
@@ -515,11 +515,11 @@ class SchoolBilling
 	{
 		$P = MAIN_DB_PREFIX;
 		if ($kind === self::KIND_ACTIVITY) {
-			$sql = "SELECT ai.fk_soc, SUM(ai.share) AS share FROM {$P}school_class_activity_invoice AS ai INNER JOIN {$P}facture AS f ON f.rowid = ai.fk_facture"
+			$sql = "SELECT ai.fk_soc, SUM(ai.share) AS share FROM {$P}chamilo_class_activity_invoice AS ai INNER JOIN {$P}facture AS f ON f.rowid = ai.fk_facture"
 				." WHERE ai.fk_activity = ".$activityId." AND ai.fk_student = ".$studentId." AND f.fk_statut <> 3 GROUP BY ai.fk_soc";
 		} else {
 			$target = $sessionId > 0 ? "ei.fk_session = ".$sessionId : "ei.fk_course = ".$courseId;
-			$sql = "SELECT ei.fk_soc, SUM(ei.share) AS share FROM {$P}school_enrolment_invoice AS ei INNER JOIN {$P}facture AS f ON f.rowid = ei.fk_facture"
+			$sql = "SELECT ei.fk_soc, SUM(ei.share) AS share FROM {$P}chamilo_enrolment_invoice AS ei INNER JOIN {$P}facture AS f ON f.rowid = ei.fk_facture"
 				." WHERE ei.fk_student = ".$studentId." AND ".$target." AND f.fk_statut <> 3 GROUP BY ei.fk_soc";
 		}
 		$out = array();
@@ -548,6 +548,6 @@ class SchoolBilling
 				break;
 			}
 		}
-		$this->db->query("UPDATE ".MAIN_DB_PREFIX."school_class_activity SET status = ".($all ? 1 : 0)." WHERE rowid = ".$activityId);
+		$this->db->query("UPDATE ".MAIN_DB_PREFIX."chamilo_class_activity SET status = ".($all ? 1 : 0)." WHERE rowid = ".$activityId);
 	}
 }

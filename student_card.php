@@ -58,7 +58,7 @@ $birthdate = static function (string $raw): ?int {
 
 $student = null;
 if ($id > 0) {
-	$resql = $db->query("SELECT * FROM {$P}school_student WHERE entity = {$entity} AND rowid = ".$id);
+	$resql = $db->query("SELECT * FROM {$P}chamilo_student WHERE entity = {$entity} AND rowid = ".$id);
 	$student = $resql ? ($db->fetch_object($resql) ?: null) : null;
 	if (!$student) {
 		accessforbidden();
@@ -169,7 +169,7 @@ if ($canWrite) {
 print '<br>'.load_fiche_titre($langs->trans('SchoolParents'), '', '');
 print '<div class="opacitymedium">'.$langs->trans('SchoolParentsHelp').'</div><br>';
 print '<table class="noborder centpercent"><tr class="liste_titre"><td>'.$langs->trans('ThirdParty').'</td><td>'.$langs->trans('Contact').'</td><td>'.$langs->trans('SchoolRelation').'</td><td>'.$langs->trans('SchoolPayer').'</td><td>'.$langs->trans('SchoolPayerShare').'</td><td>'.$langs->trans('SchoolFollowsInChamilo').'</td><td></td></tr>';
-$pq = $db->query("SELECT sp.*, s.nom FROM {$P}school_student_parent AS sp INNER JOIN {$P}societe AS s ON s.rowid = sp.fk_soc WHERE sp.fk_student = {$id} ORDER BY sp.is_payer DESC, s.nom");
+$pq = $db->query("SELECT sp.*, s.nom FROM {$P}chamilo_student_parent AS sp INNER JOIN {$P}societe AS s ON s.rowid = sp.fk_soc WHERE sp.fk_student = {$id} ORDER BY sp.is_payer DESC, s.nom");
 $nbp = 0;
 while ($pq && ($l = $db->fetch_object($pq))) {
 	if ((int) $l->chamilo_follow === SchoolStudent::UNFOLLOW) {
@@ -207,9 +207,9 @@ if ($canWrite) {
 	// Only third parties that are parents: linked to a student already, or with a contact that is a parent. Not every third party.
 	$parentOptions = array();
 	$pq2 = $db->query("SELECT DISTINCT s.rowid, s.nom FROM {$P}societe AS s WHERE s.entity IN (".getEntity('societe').") AND s.status = 1"
-		." AND (s.rowid IN (SELECT fk_soc FROM {$P}school_student_parent WHERE chamilo_follow <> ".SchoolStudent::UNFOLLOW.")"
-		." OR s.rowid IN (SELECT c.fk_soc FROM {$P}school_guardian AS g INNER JOIN {$P}socpeople AS c ON c.rowid = g.fk_socpeople))"
-		." AND s.rowid NOT IN (SELECT fk_soc FROM {$P}school_student_parent WHERE fk_student = {$id}) ORDER BY s.nom");
+		." AND (s.rowid IN (SELECT fk_soc FROM {$P}chamilo_student_parent WHERE chamilo_follow <> ".SchoolStudent::UNFOLLOW.")"
+		." OR s.rowid IN (SELECT c.fk_soc FROM {$P}chamilo_guardian AS g INNER JOIN {$P}socpeople AS c ON c.rowid = g.fk_socpeople))"
+		." AND s.rowid NOT IN (SELECT fk_soc FROM {$P}chamilo_student_parent WHERE fk_student = {$id}) ORDER BY s.nom");
 	while ($pq2 && ($x = $db->fetch_object($pq2))) {
 		$parentOptions[(int) $x->rowid] = $x->nom;
 	}
@@ -224,8 +224,8 @@ if ($canWrite) {
 print '<br><br>'.load_fiche_titre($langs->trans('SchoolEnrolments'), '', '');
 print '<table class="noborder centpercent"><tr class="liste_titre"><td>'.$langs->trans('SchoolEnrolledIn').'</td><td>'.$langs->trans('SchoolSyncStatus').'</td><td></td></tr>';
 $eq = $db->query("SELECT e.rowid, e.status, e.sync_status, e.last_error, e.fk_session, e.fk_course, ps.label AS session_label, pc.label AS course_label"
-	." FROM {$P}school_enrolment AS e LEFT JOIN {$P}school_session AS s ON s.rowid = e.fk_session LEFT JOIN {$P}product AS ps ON ps.rowid = s.fk_product"
-	." LEFT JOIN {$P}school_course AS c ON c.rowid = e.fk_course LEFT JOIN {$P}product AS pc ON pc.rowid = c.fk_product WHERE e.fk_student = {$id} ORDER BY e.rowid");
+	." FROM {$P}chamilo_enrolment AS e LEFT JOIN {$P}chamilo_session AS s ON s.rowid = e.fk_session LEFT JOIN {$P}product AS ps ON ps.rowid = s.fk_product"
+	." LEFT JOIN {$P}chamilo_course AS c ON c.rowid = e.fk_course LEFT JOIN {$P}product AS pc ON pc.rowid = c.fk_product WHERE e.fk_student = {$id} ORDER BY e.rowid");
 $nbe = 0;
 while ($eq && ($e = $db->fetch_object($eq))) {
 	$nbe++;
@@ -251,13 +251,13 @@ if ($nbe === 0) {
 print '</table>';
 if ($canWrite) {
 	print '<br>'.$formOpen('enrol').'<select name="target"><option value="">&nbsp;</option>';
-	$sq = $db->query("SELECT s.rowid, p.label FROM {$P}school_session AS s INNER JOIN {$P}product AS p ON p.rowid = s.fk_product WHERE s.entity = {$entity} AND s.chamilo_id IS NOT NULL ORDER BY p.label");
+	$sq = $db->query("SELECT s.rowid, p.label FROM {$P}chamilo_session AS s INNER JOIN {$P}product AS p ON p.rowid = s.fk_product WHERE s.entity = {$entity} AND s.chamilo_id IS NOT NULL ORDER BY p.label");
 	print '<optgroup label="'.dol_escape_htmltag($langs->trans('SchoolSessions')).'">';
 	while ($sq && ($o = $db->fetch_object($sq))) {
 		print '<option value="s:'.((int) $o->rowid).'">'.dol_escape_htmltag($o->label).'</option>';
 	}
 	print '</optgroup><optgroup label="'.dol_escape_htmltag($langs->trans('SchoolCourses')).'">';
-	$cq = $db->query("SELECT c.rowid, p.label FROM {$P}school_course AS c INNER JOIN {$P}product AS p ON p.rowid = c.fk_product WHERE c.entity = {$entity} AND c.chamilo_id IS NOT NULL ORDER BY p.label");
+	$cq = $db->query("SELECT c.rowid, p.label FROM {$P}chamilo_course AS c INNER JOIN {$P}product AS p ON p.rowid = c.fk_product WHERE c.entity = {$entity} AND c.chamilo_id IS NOT NULL ORDER BY p.label");
 	while ($cq && ($o = $db->fetch_object($cq))) {
 		print '<option value="c:'.((int) $o->rowid).'">'.dol_escape_htmltag($o->label).'</option>';
 	}
@@ -268,8 +268,8 @@ if ($canWrite) {
 print '<br><br>'.load_fiche_titre($langs->trans('SchoolAttendance'), '', '');
 $codes = array();
 $aq = $db->query("SELECT pr.presence, o.date_start, o.attendance_done, pc.label AS course_label, ps.label AS session_label"
-	." FROM {$P}school_presence AS pr INNER JOIN {$P}school_occurrence AS o ON o.rowid = pr.fk_occurrence INNER JOIN {$P}school_course AS c ON c.rowid = o.fk_course INNER JOIN {$P}product AS pc ON pc.rowid = c.fk_product"
-	." LEFT JOIN {$P}school_session AS s ON s.rowid = o.fk_session AND o.fk_session > 0 LEFT JOIN {$P}product AS ps ON ps.rowid = s.fk_product"
+	." FROM {$P}chamilo_presence AS pr INNER JOIN {$P}chamilo_occurrence AS o ON o.rowid = pr.fk_occurrence INNER JOIN {$P}chamilo_course AS c ON c.rowid = o.fk_course INNER JOIN {$P}product AS pc ON pc.rowid = c.fk_product"
+	." LEFT JOIN {$P}chamilo_session AS s ON s.rowid = o.fk_session AND o.fk_session > 0 LEFT JOIN {$P}product AS ps ON ps.rowid = s.fk_product"
 	." WHERE pr.fk_student = {$id} AND pr.entity = {$entity} ORDER BY o.date_start DESC LIMIT 200");
 $attRows = array();
 while ($aq && ($a = $db->fetch_object($aq))) {

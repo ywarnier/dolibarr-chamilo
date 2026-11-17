@@ -60,7 +60,7 @@ class SchoolSessionSync
 		$entity = (int) $conf->entity;
 
 		$next = 1;
-		$resql = $this->db->query("SELECT MAX(rowid) AS m FROM ".MAIN_DB_PREFIX."school_session");
+		$resql = $this->db->query("SELECT MAX(rowid) AS m FROM ".MAIN_DB_PREFIX."chamilo_session");
 		if ($resql && ($o = $this->db->fetch_object($resql))) {
 			$next = ((int) $o->m) + 1;
 		}
@@ -79,15 +79,15 @@ class SchoolSessionSync
 		$ts = function (?int $t): string {
 			return $t === null ? 'NULL' : "'".$this->db->idate($t)."'";
 		};
-		$sql = "INSERT INTO ".MAIN_DB_PREFIX."school_session (entity, fk_product, display_start, display_end, access_start, access_end, sync_status, datec, fk_user_creat) VALUES ("
+		$sql = "INSERT INTO ".MAIN_DB_PREFIX."chamilo_session (entity, fk_product, display_start, display_end, access_start, access_end, sync_status, datec, fk_user_creat) VALUES ("
 			.$entity.", ".$made['id'].", ".$ts($data['display_start']).", ".$ts($data['display_end']).", ".$ts($data['access_start'] ?? $data['display_start']).", ".$ts($data['access_end'] ?? $data['display_end']).", 0, '"
 			.$this->db->idate(dol_now())."', ".((int) $this->user->id).")";
 		if (!$this->db->query($sql)) {
 			return array('id' => 0, 'error' => $this->db->lasterror());
 		}
-		$id = (int) $this->db->last_insert_id(MAIN_DB_PREFIX.'school_session');
+		$id = (int) $this->db->last_insert_id(MAIN_DB_PREFIX.'chamilo_session');
 		foreach ($data['course_ids'] as $courseId) {
-			$this->db->query("INSERT INTO ".MAIN_DB_PREFIX."school_session_course (fk_session, fk_course) VALUES (".$id.", ".((int) $courseId).")");
+			$this->db->query("INSERT INTO ".MAIN_DB_PREFIX."chamilo_session_course (fk_session, fk_course) VALUES (".$id.", ".((int) $courseId).")");
 		}
 		(new SyncQueue($this->db))->enqueue('session', $id, 'create');
 		return array('id' => $id, 'error' => '');
@@ -103,11 +103,11 @@ class SchoolSessionSync
 	public function push(ChamiloClient $client, int $localId): array
 	{
 		$fail = function (string $error, bool $retryable) use ($localId): array {
-			$this->db->query("UPDATE ".MAIN_DB_PREFIX."school_session SET sync_status = 2, last_error = '".$this->db->escape(dol_substr($error, 0, 2000))."' WHERE rowid = ".$localId);
+			$this->db->query("UPDATE ".MAIN_DB_PREFIX."chamilo_session SET sync_status = 2, last_error = '".$this->db->escape(dol_substr($error, 0, 2000))."' WHERE rowid = ".$localId);
 			return array('ok' => false, 'error' => $error, 'retryable' => $retryable, 'hash' => '');
 		};
 
-		$resql = $this->db->query("SELECT s.*, p.label, p.price FROM ".MAIN_DB_PREFIX."school_session AS s INNER JOIN ".MAIN_DB_PREFIX."product AS p ON p.rowid = s.fk_product WHERE s.rowid = ".$localId);
+		$resql = $this->db->query("SELECT s.*, p.label, p.price FROM ".MAIN_DB_PREFIX."chamilo_session AS s INNER JOIN ".MAIN_DB_PREFIX."product AS p ON p.rowid = s.fk_product WHERE s.rowid = ".$localId);
 		$s = $resql ? $this->db->fetch_object($resql) : null;
 		if (!$s) {
 			return array('ok' => false, 'error' => 'School session '.$localId.' not found', 'retryable' => false, 'hash' => '');
@@ -131,7 +131,7 @@ class SchoolSessionSync
 			if ($chamiloId <= 0) {
 				return $fail('Create session: Chamilo did not return an id', false);
 			}
-			$this->db->query("UPDATE ".MAIN_DB_PREFIX."school_session SET chamilo_id = ".$chamiloId." WHERE rowid = ".$localId);
+			$this->db->query("UPDATE ".MAIN_DB_PREFIX."chamilo_session SET chamilo_id = ".$chamiloId." WHERE rowid = ".$localId);
 		} else {
 			$res = $client->request('PATCH', '/api/sessions/'.$chamiloId, array(), $payload);
 			if (!$res['ok']) {
@@ -141,7 +141,7 @@ class SchoolSessionSync
 
 		// 2. Courses: add the ones Chamilo does not have yet.
 		$wanted = array();
-		$cres = $this->db->query("SELECT c.chamilo_id FROM ".MAIN_DB_PREFIX."school_session_course AS sc INNER JOIN ".MAIN_DB_PREFIX."school_course AS c ON c.rowid = sc.fk_course WHERE sc.fk_session = ".$localId." AND c.chamilo_id IS NOT NULL");
+		$cres = $this->db->query("SELECT c.chamilo_id FROM ".MAIN_DB_PREFIX."chamilo_session_course AS sc INNER JOIN ".MAIN_DB_PREFIX."chamilo_course AS c ON c.rowid = sc.fk_course WHERE sc.fk_session = ".$localId." AND c.chamilo_id IS NOT NULL");
 		while ($cres && ($o = $this->db->fetch_object($cres))) {
 			$wanted[(int) $o->chamilo_id] = (int) $o->chamilo_id;
 		}
@@ -175,7 +175,7 @@ class SchoolSessionSync
 			}
 		}
 
-		$this->db->query("UPDATE ".MAIN_DB_PREFIX."school_session SET sync_status = 1, last_sync = '".$this->db->idate(dol_now())."', last_error = NULL WHERE rowid = ".$localId);
+		$this->db->query("UPDATE ".MAIN_DB_PREFIX."chamilo_session SET sync_status = 1, last_sync = '".$this->db->idate(dol_now())."', last_error = NULL WHERE rowid = ".$localId);
 		return array('ok' => true, 'error' => '', 'retryable' => false, 'hash' => schoolPayloadHash($payload + array('courses' => array_values($wanted))));
 	}
 }

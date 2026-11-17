@@ -63,7 +63,7 @@ class mailing_school_class_parents extends MailingTargets
 		if ($classId <= 0) {
 			return 0;
 		}
-		$c = $this->db->query("SELECT label FROM ".MAIN_DB_PREFIX."school_class WHERE rowid = ".$classId." AND entity = ".((int) $conf->entity));
+		$c = $this->db->query("SELECT label FROM ".MAIN_DB_PREFIX."chamilo_class WHERE rowid = ".$classId." AND entity = ".((int) $conf->entity));
 		$class = $c ? $this->db->fetch_object($c) : null;
 		if (!$class) {
 			return 0;
@@ -118,7 +118,7 @@ class mailing_school_class_parents extends MailingTargets
 	{
 		global $conf;
 		$all = array();
-		$resql = $this->db->query("SELECT rowid FROM ".MAIN_DB_PREFIX."school_class WHERE entity = ".((int) $conf->entity)." AND status = 1");
+		$resql = $this->db->query("SELECT rowid FROM ".MAIN_DB_PREFIX."chamilo_class WHERE entity = ".((int) $conf->entity)." AND status = 1");
 		$classes = new SchoolClass($this->db);
 		while ($resql && ($o = $this->db->fetch_object($resql))) {
 			foreach (schoolDistinctRecipients($classes->parentLinksOfMembers((int) $o->rowid)) as $r) {
@@ -135,7 +135,7 @@ class mailing_school_class_parents extends MailingTargets
 	{
 		global $conf, $langs;
 		$s = '<select id="filter_school_class" name="filter_school_class" class="flat maxwidth250">';
-		$resql = $this->db->query("SELECT rowid, ref, label FROM ".MAIN_DB_PREFIX."school_class WHERE entity = ".((int) $conf->entity)." AND status = 1 ORDER BY label");
+		$resql = $this->db->query("SELECT rowid, ref, label FROM ".MAIN_DB_PREFIX."chamilo_class WHERE entity = ".((int) $conf->entity)." AND status = 1 ORDER BY label");
 		$n = 0;
 		while ($resql && ($o = $this->db->fetch_object($resql))) {
 			$n++;

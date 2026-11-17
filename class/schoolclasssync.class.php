@@ -55,11 +55,11 @@ class SchoolClassSync
 	{
 		$P = MAIN_DB_PREFIX;
 		$fail = function (string $error, bool $retryable) use ($classId, $P): array {
-			$this->db->query("UPDATE ".$P."school_class SET sync_status = 2, last_error = '".$this->db->escape(dol_substr($error, 0, 2000))."' WHERE rowid = ".$classId);
+			$this->db->query("UPDATE ".$P."chamilo_class SET sync_status = 2, last_error = '".$this->db->escape(dol_substr($error, 0, 2000))."' WHERE rowid = ".$classId);
 			return array('ok' => false, 'error' => $error, 'retryable' => $retryable, 'hash' => '');
 		};
 
-		$resql = $this->db->query("SELECT * FROM ".$P."school_class WHERE rowid = ".$classId);
+		$resql = $this->db->query("SELECT * FROM ".$P."chamilo_class WHERE rowid = ".$classId);
 		$c = $resql ? $this->db->fetch_object($resql) : null;
 		if (!$c) {
 			return array('ok' => false, 'error' => 'Class '.$classId.' not found', 'retryable' => false, 'hash' => '');
@@ -78,7 +78,7 @@ class SchoolClassSync
 				return $fail('Create class: Chamilo did not return an id', false);
 			}
 			// Saved at once, so a retry carries on with the class that now exists instead of creating a second one.
-			$this->db->query("UPDATE ".$P."school_class SET chamilo_id = ".$chamiloId." WHERE rowid = ".$classId);
+			$this->db->query("UPDATE ".$P."chamilo_class SET chamilo_id = ".$chamiloId." WHERE rowid = ".$classId);
 		} else {
 			$res = $client->request('PATCH', '/api/usergroups/'.$chamiloId, array(), $payload);
 			if (!$res['ok']) {
@@ -88,7 +88,7 @@ class SchoolClassSync
 
 		// Sessions the class follows.
 		$sessionIds = array();
-		$sq = $this->db->query("SELECT s.chamilo_id FROM ".$P."school_class_session AS cs INNER JOIN ".$P."school_session AS s ON s.rowid = cs.fk_session WHERE cs.fk_class = ".$classId);
+		$sq = $this->db->query("SELECT s.chamilo_id FROM ".$P."chamilo_class_session AS cs INNER JOIN ".$P."chamilo_session AS s ON s.rowid = cs.fk_session WHERE cs.fk_class = ".$classId);
 		$missing = 0;
 		while ($sq && ($o = $this->db->fetch_object($sq))) {
 			if ((int) $o->chamilo_id > 0) {
@@ -115,7 +115,7 @@ class SchoolClassSync
 		$without = 0;
 		$members = (new SchoolClass($this->db))->currentMemberIds($classId);
 		if ($members) {
-			$uq = $this->db->query("SELECT rowid, chamilo_user_id FROM ".$P."school_student WHERE rowid IN (".implode(',', array_map('intval', $members)).")");
+			$uq = $this->db->query("SELECT rowid, chamilo_user_id FROM ".$P."chamilo_student WHERE rowid IN (".implode(',', array_map('intval', $members)).")");
 			while ($uq && ($o = $this->db->fetch_object($uq))) {
 				if ((int) $o->chamilo_user_id > 0) {
 					$userIds[] = (int) $o->chamilo_user_id;
@@ -130,7 +130,7 @@ class SchoolClassSync
 		}
 
 		$note = $without > 0 ? 'NOTE: '.$without.' member(s) have no Chamilo account yet and were left out; they join when their account is created' : '';
-		$this->db->query("UPDATE ".$P."school_class SET sync_status = 1, last_sync = '".$this->db->idate(dol_now())."', last_error = ".($note === '' ? 'NULL' : "'".$this->db->escape($note)."'")." WHERE rowid = ".$classId);
+		$this->db->query("UPDATE ".$P."chamilo_class SET sync_status = 1, last_sync = '".$this->db->idate(dol_now())."', last_error = ".($note === '' ? 'NULL' : "'".$this->db->escape($note)."'")." WHERE rowid = ".$classId);
 		return array('ok' => true, 'error' => '', 'retryable' => false, 'hash' => schoolPayloadHash(array('class' => $classId, 'sessions' => $sessionIds, 'users' => $userIds)));
 	}
 

@@ -101,7 +101,7 @@ class SchoolCatalogTool extends SchoolMcpTool
 	{
 		$P = MAIN_DB_PREFIX;
 		$rows = array();
-		foreach ($this->rows("SELECT c.rowid, c.chamilo_id, c.code, c.language, c.sync_status, c.last_error, p.ref, p.label, p.price, p.duration FROM {$P}school_course AS c LEFT JOIN {$P}product AS p ON p.rowid = c.fk_product WHERE c.entity = ".$this->entity()." ORDER BY p.label LIMIT ".$this->limit($args)) as $o) {
+		foreach ($this->rows("SELECT c.rowid, c.chamilo_id, c.code, c.language, c.sync_status, c.last_error, p.ref, p.label, p.price, p.duration FROM {$P}chamilo_course AS c LEFT JOIN {$P}product AS p ON p.rowid = c.fk_product WHERE c.entity = ".$this->entity()." ORDER BY p.label LIMIT ".$this->limit($args)) as $o) {
 			$rows[] = array('id' => (int) $o->rowid, 'label' => (string) $o->label, 'ref' => (string) $o->ref, 'code' => (string) $o->code, 'chamilo_id' => $o->chamilo_id !== null ? (int) $o->chamilo_id : null,
 				'language' => (string) $o->language, 'price' => $o->price !== null ? (float) $o->price : null, 'duration' => $o->duration !== null && $o->duration !== '' ? (string) $o->duration : null,
 				'sync_status' => (int) $o->sync_status, 'last_error' => $o->last_error);
@@ -117,9 +117,9 @@ class SchoolCatalogTool extends SchoolMcpTool
 	{
 		$P = MAIN_DB_PREFIX;
 		$rows = array();
-		foreach ($this->rows("SELECT s.rowid, s.chamilo_id, s.display_start, s.display_end, s.sync_status, s.last_error, p.ref, p.label, p.price FROM {$P}school_session AS s LEFT JOIN {$P}product AS p ON p.rowid = s.fk_product WHERE s.entity = ".$this->entity()." ORDER BY s.display_start DESC, s.rowid DESC LIMIT ".$this->limit($args)) as $o) {
+		foreach ($this->rows("SELECT s.rowid, s.chamilo_id, s.display_start, s.display_end, s.sync_status, s.last_error, p.ref, p.label, p.price FROM {$P}chamilo_session AS s LEFT JOIN {$P}product AS p ON p.rowid = s.fk_product WHERE s.entity = ".$this->entity()." ORDER BY s.display_start DESC, s.rowid DESC LIMIT ".$this->limit($args)) as $o) {
 			$courses = array();
-			foreach ($this->rows("SELECT sc.fk_course FROM {$P}school_session_course AS sc WHERE sc.fk_session = ".((int) $o->rowid)) as $c) {
+			foreach ($this->rows("SELECT sc.fk_course FROM {$P}chamilo_session_course AS sc WHERE sc.fk_session = ".((int) $o->rowid)) as $c) {
 				$courses[] = (int) $c->fk_course;
 			}
 			$rows[] = array('id' => (int) $o->rowid, 'label' => (string) $o->label, 'ref' => (string) $o->ref, 'chamilo_id' => $o->chamilo_id !== null ? (int) $o->chamilo_id : null,
@@ -157,7 +157,7 @@ class SchoolCatalogTool extends SchoolMcpTool
 			return $this->fail('SchoolSessionHasNoCourse');
 		}
 		$known = array();
-		foreach ($this->rows("SELECT rowid FROM ".MAIN_DB_PREFIX."school_course WHERE entity = ".$this->entity()." AND rowid IN (".implode(',', $courseIds).")") as $o) {
+		foreach ($this->rows("SELECT rowid FROM ".MAIN_DB_PREFIX."chamilo_course WHERE entity = ".$this->entity()." AND rowid IN (".implode(',', $courseIds).")") as $o) {
 			$known[] = (int) $o->rowid;
 		}
 		if (count($known) !== count($courseIds)) {
@@ -193,12 +193,12 @@ class SchoolCatalogTool extends SchoolMcpTool
 		$P = MAIN_DB_PREFIX;
 		$rows = array();
 		if ($this->argBool($args, 'available')) {
-			foreach ($this->rows("SELECT u.rowid, u.login, u.firstname, u.lastname, u.email FROM {$P}user AS u WHERE u.employee = 1 AND u.statut = 1 AND u.entity IN (0, ".$this->entity().") AND u.rowid NOT IN (SELECT fk_user FROM {$P}school_teacher WHERE entity = ".$this->entity().") ORDER BY u.lastname, u.firstname LIMIT ".$this->limit($args)) as $o) {
+			foreach ($this->rows("SELECT u.rowid, u.login, u.firstname, u.lastname, u.email FROM {$P}user AS u WHERE u.employee = 1 AND u.statut = 1 AND u.entity IN (0, ".$this->entity().") AND u.rowid NOT IN (SELECT fk_user FROM {$P}chamilo_teacher WHERE entity = ".$this->entity().") ORDER BY u.lastname, u.firstname LIMIT ".$this->limit($args)) as $o) {
 				$rows[] = array('user_id' => (int) $o->rowid, 'login' => (string) $o->login, 'name' => trim($o->firstname.' '.$o->lastname), 'email' => (string) $o->email);
 			}
 			return $rows;
 		}
-		foreach ($this->rows("SELECT t.rowid, t.fk_user, t.chamilo_user_id, t.chamilo_username, t.sync_status, t.last_error, u.login, u.firstname, u.lastname FROM {$P}school_teacher AS t INNER JOIN {$P}user AS u ON u.rowid = t.fk_user WHERE t.entity = ".$this->entity()." ORDER BY u.lastname, u.firstname LIMIT ".$this->limit($args)) as $o) {
+		foreach ($this->rows("SELECT t.rowid, t.fk_user, t.chamilo_user_id, t.chamilo_username, t.sync_status, t.last_error, u.login, u.firstname, u.lastname FROM {$P}chamilo_teacher AS t INNER JOIN {$P}user AS u ON u.rowid = t.fk_user WHERE t.entity = ".$this->entity()." ORDER BY u.lastname, u.firstname LIMIT ".$this->limit($args)) as $o) {
 			$rows[] = array('id' => (int) $o->rowid, 'user_id' => (int) $o->fk_user, 'name' => trim($o->firstname.' '.$o->lastname), 'login' => (string) $o->login,
 				'chamilo_user_id' => $o->chamilo_user_id !== null ? (int) $o->chamilo_user_id : null, 'chamilo_username' => $o->chamilo_username, 'sync_status' => (int) $o->sync_status, 'last_error' => $o->last_error);
 		}

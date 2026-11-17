@@ -109,7 +109,7 @@ class SchoolCatalog
 			return array('result' => '', 'error' => 'Course ignored: no id or code');
 		}
 		$entity = (int) $conf->entity;
-		$T = MAIN_DB_PREFIX.'school_course';
+		$T = MAIN_DB_PREFIX.'chamilo_course';
 
 		$row = $this->one("SELECT rowid FROM ".$T." WHERE entity = ".$entity." AND chamilo_id = ".$m['chamilo_id']);
 		if ($row) {
@@ -143,7 +143,7 @@ class SchoolCatalog
 			return array('result' => '', 'error' => 'Session ignored: no id');
 		}
 		$entity = (int) $conf->entity;
-		$T = MAIN_DB_PREFIX.'school_session';
+		$T = MAIN_DB_PREFIX.'chamilo_session';
 		$dates = array();
 		foreach (array('display_start', 'display_end', 'access_start', 'access_end', 'coach_access_start', 'coach_access_end') as $k) {
 			$dates[$k] = $m[$k] === null ? 'NULL' : "'".$this->db->idate($m[$k])."'";
@@ -174,11 +174,11 @@ class SchoolCatalog
 
 		// Courses of the session. A course not imported yet is skipped: it is linked on the next import.
 		foreach ($m['course_ids'] as $chamiloCourseId) {
-			$c = $this->one("SELECT rowid FROM ".MAIN_DB_PREFIX."school_course WHERE entity = ".$entity." AND chamilo_id = ".((int) $chamiloCourseId));
+			$c = $this->one("SELECT rowid FROM ".MAIN_DB_PREFIX."chamilo_course WHERE entity = ".$entity." AND chamilo_id = ".((int) $chamiloCourseId));
 			if ($c) {
-				$link = $this->one("SELECT rowid FROM ".MAIN_DB_PREFIX."school_session_course WHERE fk_session = ".$localId." AND fk_course = ".((int) $c->rowid));
+				$link = $this->one("SELECT rowid FROM ".MAIN_DB_PREFIX."chamilo_session_course WHERE fk_session = ".$localId." AND fk_course = ".((int) $c->rowid));
 				if (!$link) {
-					$this->db->query("INSERT INTO ".MAIN_DB_PREFIX."school_session_course (fk_session, fk_course) VALUES (".$localId.", ".((int) $c->rowid).")");
+					$this->db->query("INSERT INTO ".MAIN_DB_PREFIX."chamilo_session_course (fk_session, fk_course) VALUES (".$localId.", ".((int) $c->rowid).")");
 				}
 			}
 		}
@@ -200,8 +200,8 @@ class SchoolCatalog
 		$entity = (int) $conf->entity;
 
 		$kinds = array(
-			'courses' => array('school_course', 'SCHOOL_EF_COURSE_DOLIBARR_ID', 'SCHOOL_EF_COURSE_PRICE'),
-			'sessions' => array('school_session', 'SCHOOL_EF_SESSION_DOLIBARR_ID', 'SCHOOL_EF_SESSION_PRICE'),
+			'courses' => array('chamilo_course', 'SCHOOL_EF_COURSE_DOLIBARR_ID', 'SCHOOL_EF_COURSE_PRICE'),
+			'sessions' => array('chamilo_session', 'SCHOOL_EF_SESSION_DOLIBARR_ID', 'SCHOOL_EF_SESSION_PRICE'),
 		);
 		foreach ($kinds as $kind => $def) {
 			$idField = getDolGlobalInt($def[1]);

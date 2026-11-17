@@ -35,7 +35,7 @@ See [ChangeLog.md](ChangeLog.md) for what changed in each version.
 
 ## How it works
 
-Dolibarr is the place where things are created and edited. Each change that has to reach Chamilo becomes a job in a queue (`llx_school_syncqueue`). A scheduled job, or the **Synchronize now** button, sends the pending jobs. A job that fails because Chamilo is unreachable is retried with a growing delay; a job that fails for a reason that will not go away (a validation error, a refused permission) stops and shows its error.
+Dolibarr is the place where things are created and edited. Each change that has to reach Chamilo becomes a job in a queue (`llx_chamilo_syncqueue`). A scheduled job, or the **Synchronize now** button, sends the pending jobs. A job that fails because Chamilo is unreachable is retried with a growing delay; a job that fails for a reason that will not go away (a validation error, a refused permission) stops and shows its error.
 
 Chamilo is reached with an **external API key** issued for an administrator service account (`chamilo:security:generate-external-api-key`). No password is stored and no OAuth flow is involved.
 
@@ -64,7 +64,7 @@ The module relies on Chamilo API features that are in Chamilo's `master` branch:
 
 ```text
 core/modules/modSchool.class.php   Module descriptor: rights, menus, cron job, init and remove
-sql/llx_school.sql                 Schema, created on enable and kept on disable
+sql/llx_chamilo.sql                 Schema, created on enable and kept on disable
 class/                             ActionsSchool (hook), mcp/ (the MCP tools), SchoolReconcile, SchoolSyncLog, SchoolAttendancePull, SchoolRoom, SchoolRoomSync, SchoolSchedule, SchoolScheduleSync, SchoolBilling, SchoolClass, SchoolClassSync, ChamiloClient, SyncQueue, SchoolCron, SchoolCatalog, ChamiloSetup, SchoolAccount, SchoolSessionSync, SchoolTeacherSync, SchoolStudent, SchoolStudentSync
 lib/                               school_bootstrap.inc.php (loads Dolibarr), school.lib.php, schoollogic.lib.php (pure rules)
 admin/setup.php                    Connection settings and the "Prepare Chamilo" steps

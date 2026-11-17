@@ -52,11 +52,11 @@ class SchoolRoomSync
 	{
 		$P = MAIN_DB_PREFIX;
 		$fail = function (string $error, bool $retryable) use ($roomId, $P): array {
-			$this->db->query("UPDATE ".$P."school_room SET sync_status = 2, last_error = '".$this->db->escape(dol_substr($error, 0, 2000))."' WHERE rowid = ".$roomId);
+			$this->db->query("UPDATE ".$P."chamilo_room SET sync_status = 2, last_error = '".$this->db->escape(dol_substr($error, 0, 2000))."' WHERE rowid = ".$roomId);
 			return array('ok' => false, 'error' => $error, 'retryable' => $retryable, 'hash' => '');
 		};
 
-		$resql = $this->db->query("SELECT r.rowid, r.fk_branch, r.floor_number, r.chamilo_room_id, x.ref, x.description, x.max_users FROM ".$P."school_room AS r INNER JOIN ".$P."resource AS x ON x.rowid = r.fk_resource WHERE r.rowid = ".$roomId);
+		$resql = $this->db->query("SELECT r.rowid, r.fk_branch, r.floor_number, r.chamilo_room_id, x.ref, x.description, x.max_users FROM ".$P."chamilo_room AS r INNER JOIN ".$P."resource AS x ON x.rowid = r.fk_resource WHERE r.rowid = ".$roomId);
 		$r = $resql ? $this->db->fetch_object($resql) : null;
 		if (!$r) {
 			return array('ok' => false, 'error' => 'Room '.$roomId.' not found', 'retryable' => false, 'hash' => '');
@@ -77,7 +77,7 @@ class SchoolRoomSync
 			if ($chamiloId <= 0) {
 				return $fail('Create room: Chamilo did not return an id', false);
 			}
-			$this->db->query("UPDATE ".$P."school_room SET chamilo_room_id = ".$chamiloId." WHERE rowid = ".$roomId);
+			$this->db->query("UPDATE ".$P."chamilo_room SET chamilo_room_id = ".$chamiloId." WHERE rowid = ".$roomId);
 		} else {
 			// An empty capacity or description is sent as such: clearing it in Dolibarr clears it in Chamilo.
 			$payload += array('capacity' => null);
@@ -95,7 +95,7 @@ class SchoolRoomSync
 			}
 		}
 
-		$this->db->query("UPDATE ".$P."school_room SET sync_status = 1, last_sync = '".$this->db->idate(dol_now())."', last_error = NULL WHERE rowid = ".$roomId);
+		$this->db->query("UPDATE ".$P."chamilo_room SET sync_status = 1, last_sync = '".$this->db->idate(dol_now())."', last_error = NULL WHERE rowid = ".$roomId);
 		return array('ok' => true, 'error' => '', 'retryable' => false, 'hash' => schoolPayloadHash($payload));
 	}
 

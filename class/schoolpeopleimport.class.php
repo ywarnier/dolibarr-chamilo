@@ -59,7 +59,7 @@ class SchoolPeopleImport
 		$users = $this->chamiloUsers($client, 'ROLE_STUDENT', array('ROLE_ADMIN', 'ROLE_TEACHER', 'ROLE_HR'), $rep);
 		foreach ($users as $u) {
 			$cid = (int) $u['id'];
-			if ($this->scalar("SELECT rowid FROM ".$P."school_student WHERE entity = ".$entity." AND chamilo_user_id = ".$cid) > 0) {
+			if ($this->scalar("SELECT rowid FROM ".$P."chamilo_student WHERE entity = ".$entity." AND chamilo_user_id = ".$cid) > 0) {
 				$rep['skipped']++;
 				continue;
 			}
@@ -70,7 +70,7 @@ class SchoolPeopleImport
 			$active = (int) ($u['active'] ?? 1) === 1 ? 1 : 0;
 
 			// Same email, else same name when it is unambiguous, among the students not linked to Chamilo yet.
-			$free = "SELECT rowid FROM ".$P."school_student WHERE entity = ".$entity." AND chamilo_user_id IS NULL AND ";
+			$free = "SELECT rowid FROM ".$P."chamilo_student WHERE entity = ".$entity." AND chamilo_user_id IS NULL AND ";
 			$ids = array();
 			if ($email !== '') {
 				$ids = $this->column($free."LOWER(email) = '".$this->db->escape(dol_strtolower($email))."'");
@@ -84,7 +84,7 @@ class SchoolPeopleImport
 			}
 			if ($ids) {
 				$id = $ids[0];
-				$this->db->query("UPDATE ".$P."school_student SET chamilo_user_id = ".$cid.", chamilo_username = '".$this->db->escape($username)."' WHERE rowid = ".$id);
+				$this->db->query("UPDATE ".$P."chamilo_student SET chamilo_user_id = ".$cid.", chamilo_username = '".$this->db->escape($username)."' WHERE rowid = ".$id);
 				$rep['linked']++;
 			} else {
 				if ($first === '' || $last === '') {
@@ -94,15 +94,15 @@ class SchoolPeopleImport
 				if ($email !== '' && !isValidEmail($email)) {
 					$email = '';
 				}
-				$sql = "INSERT INTO ".$P."school_student (entity, ref, firstname, lastname, email, chamilo_user_id, chamilo_username, status, sync_status, datec, fk_user_creat) VALUES ("
+				$sql = "INSERT INTO ".$P."chamilo_student (entity, ref, firstname, lastname, email, chamilo_user_id, chamilo_username, status, sync_status, datec, fk_user_creat) VALUES ("
 					.$entity.", '".$this->db->escape('tmp'.uniqid())."', '".$this->db->escape($first)."', '".$this->db->escape($last)."', ".($email === '' ? 'NULL' : "'".$this->db->escape($email)."'").", "
 					.$cid.", '".$this->db->escape($username)."', ".$active.", 0, '".$this->db->idate(dol_now())."', ".((int) $this->user->id).")";
 				if (!$this->db->query($sql)) {
 					$rep['errors'][] = $username.': '.$this->db->lasterror();
 					continue;
 				}
-				$id = (int) $this->db->last_insert_id($P.'school_student');
-				$this->db->query("UPDATE ".$P."school_student SET ref = 'STU".str_pad((string) $id, 5, '0', STR_PAD_LEFT)."' WHERE rowid = ".$id);
+				$id = (int) $this->db->last_insert_id($P.'chamilo_student');
+				$this->db->query("UPDATE ".$P."chamilo_student SET ref = 'STU".str_pad((string) $id, 5, '0', STR_PAD_LEFT)."' WHERE rowid = ".$id);
 				$rep['created']++;
 			}
 			// Stamps the Dolibarr reference on the Chamilo account (an update: the account is not created again).
@@ -125,7 +125,7 @@ class SchoolPeopleImport
 		$users = $this->chamiloUsers($client, 'ROLE_TEACHER', array('ROLE_ADMIN', 'ROLE_GLOBAL_ADMIN'), $rep);
 		foreach ($users as $u) {
 			$cid = (int) $u['id'];
-			if ($this->scalar("SELECT rowid FROM ".$P."school_teacher WHERE entity = ".$entity." AND chamilo_user_id = ".$cid) > 0) {
+			if ($this->scalar("SELECT rowid FROM ".$P."chamilo_teacher WHERE entity = ".$entity." AND chamilo_user_id = ".$cid) > 0) {
 				$rep['skipped']++;
 				continue;
 			}
@@ -173,24 +173,24 @@ class SchoolPeopleImport
 				$link = false;
 			}
 
-			$existing = $this->scalar("SELECT rowid FROM ".$P."school_teacher WHERE entity = ".$entity." AND fk_user = ".$userId);
+			$existing = $this->scalar("SELECT rowid FROM ".$P."chamilo_teacher WHERE entity = ".$entity." AND fk_user = ".$userId);
 			if ($existing > 0) {
 				// This user is a teacher with another Chamilo account (or none yet): do not replace it silently.
-				$hasAccount = $this->scalar("SELECT rowid FROM ".$P."school_teacher WHERE rowid = ".$existing." AND chamilo_user_id IS NOT NULL");
+				$hasAccount = $this->scalar("SELECT rowid FROM ".$P."chamilo_teacher WHERE rowid = ".$existing." AND chamilo_user_id IS NOT NULL");
 				if ($hasAccount > 0) {
 					$rep['errors'][] = $username.': the Dolibarr teacher with this email is linked to another Chamilo account already';
 					continue;
 				}
-				$this->db->query("UPDATE ".$P."school_teacher SET chamilo_user_id = ".$cid.", chamilo_username = '".$this->db->escape($username)."' WHERE rowid = ".$existing);
+				$this->db->query("UPDATE ".$P."chamilo_teacher SET chamilo_user_id = ".$cid.", chamilo_username = '".$this->db->escape($username)."' WHERE rowid = ".$existing);
 				$tid = $existing;
 			} else {
-				$sql = "INSERT INTO ".$P."school_teacher (entity, fk_user, chamilo_user_id, chamilo_username, sync_status, datec, fk_user_creat) VALUES ("
+				$sql = "INSERT INTO ".$P."chamilo_teacher (entity, fk_user, chamilo_user_id, chamilo_username, sync_status, datec, fk_user_creat) VALUES ("
 					.$entity.", ".$userId.", ".$cid.", '".$this->db->escape($username)."', 0, '".$this->db->idate(dol_now())."', ".((int) $this->user->id).")";
 				if (!$this->db->query($sql)) {
 					$rep['errors'][] = $username.': '.$this->db->lasterror();
 					continue;
 				}
-				$tid = (int) $this->db->last_insert_id($P.'school_teacher');
+				$tid = (int) $this->db->last_insert_id($P.'chamilo_teacher');
 			}
 			$rep[$link ? 'linked' : 'created']++;
 			(new SyncQueue($this->db))->enqueue('teacher', $tid, 'update');
@@ -222,7 +222,7 @@ class SchoolPeopleImport
 			$email = trim((string) ($u['email'] ?? ''));
 			$username = (string) ($u['username'] ?? '');
 
-			$contactId = (int) $this->scalar("SELECT fk_socpeople FROM ".$P."school_guardian WHERE entity = ".$entity." AND chamilo_user_id = ".$cid);
+			$contactId = (int) $this->scalar("SELECT fk_socpeople FROM ".$P."chamilo_guardian WHERE entity = ".$entity." AND chamilo_user_id = ".$cid);
 			if ($contactId > 0) {
 				$rep['skipped']++;
 			} else {
@@ -275,11 +275,11 @@ class SchoolPeopleImport
 					}
 					$created = true;
 				}
-				$gid = (int) $this->scalar("SELECT rowid FROM ".$P."school_guardian WHERE entity = ".$entity." AND fk_socpeople = ".$contactId);
+				$gid = (int) $this->scalar("SELECT rowid FROM ".$P."chamilo_guardian WHERE entity = ".$entity." AND fk_socpeople = ".$contactId);
 				if ($gid > 0) {
-					$this->db->query("UPDATE ".$P."school_guardian SET chamilo_user_id = ".$cid.", chamilo_username = '".$this->db->escape($username)."', sync_status = 1 WHERE rowid = ".$gid);
+					$this->db->query("UPDATE ".$P."chamilo_guardian SET chamilo_user_id = ".$cid.", chamilo_username = '".$this->db->escape($username)."', sync_status = 1 WHERE rowid = ".$gid);
 				} else {
-					$sql = "INSERT INTO ".$P."school_guardian (entity, fk_socpeople, chamilo_user_id, chamilo_username, sync_status, datec) VALUES ("
+					$sql = "INSERT INTO ".$P."chamilo_guardian (entity, fk_socpeople, chamilo_user_id, chamilo_username, sync_status, datec) VALUES ("
 						.$entity.", ".$contactId.", ".$cid.", '".$this->db->escape($username)."', 1, '".$this->db->idate(dol_now())."')";
 					if (!$this->db->query($sql)) {
 						$rep['errors'][] = $username.': '.$this->db->lasterror();
@@ -321,11 +321,11 @@ class SchoolPeopleImport
 			if ($sid === null) {
 				continue;
 			}
-			$student = (int) $this->scalar("SELECT rowid FROM ".$P."school_student WHERE entity = ".((int) $conf->entity)." AND chamilo_user_id = ".$sid);
+			$student = (int) $this->scalar("SELECT rowid FROM ".$P."chamilo_student WHERE entity = ".((int) $conf->entity)." AND chamilo_user_id = ".$sid);
 			if ($student <= 0) {
 				continue; // the child is not imported (yet)
 			}
-			$link = (int) $this->scalar("SELECT rowid FROM ".$P."school_student_parent WHERE fk_student = ".$student." AND fk_soc = ".$socid);
+			$link = (int) $this->scalar("SELECT rowid FROM ".$P."chamilo_student_parent WHERE fk_student = ".$student." AND fk_soc = ".$socid);
 			if ($link > 0) {
 				continue;
 			}
