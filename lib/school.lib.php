@@ -156,3 +156,61 @@ function schoolPeopleImportButton(string $self): string
 	return '<form method="POST" action="'.dol_escape_htmltag($self).'" class="inline-block"><input type="hidden" name="token" value="'.newToken().'"><input type="hidden" name="action" value="importchamilo">'
 		.'<input type="submit" class="button" value="'.dol_escape_htmltag($langs->trans('SchoolImportFromChamilo')).'"></form> ';
 }
+
+/** Page sizes offered on the lists, and the default one. */
+const SCHOOL_PAGE_SIZES = array(10, 25, 50, 100, 500);
+const SCHOOL_PAGE_DEFAULT = 25;
+
+/**
+ * Page size and page number asked for in the URL.
+ *
+ * @return array{limit:int,page:int,offset:int}
+ */
+function schoolPageParams(): array
+{
+	$limit = GETPOSTINT('limit');
+	if (!in_array($limit, SCHOOL_PAGE_SIZES, true)) {
+		$limit = SCHOOL_PAGE_DEFAULT;
+	}
+	$page = max(1, GETPOSTINT('page'));
+	return array('limit' => $limit, 'page' => $page, 'offset' => ($page - 1) * $limit);
+}
+
+/**
+ * Pager of a list: the range shown, previous and next links, and the page size selector. The page asked for is brought
+ * back to the last page when the list got shorter.
+ *
+ * @param string               $url   Page URL, without query string
+ * @param array<string,string> $query Parameters to keep (menu, search...), without limit and page
+ * @param int                  $total Number of rows in the whole list
+ * @param int                  $limit Page size
+ * @param int                  $page  Page number, from 1
+ * @return string HTML
+ */
+function schoolPager(string $url, array $query, int $total, int $limit, int $page): string
+{
+	global $langs;
+	$pages = max(1, (int) ceil($total / $limit));
+	$page = min(max(1, $page), $pages);
+	$link = static function (int $p) use ($url, $query, $limit): string {
+		return dol_escape_htmltag($url.'?'.http_build_query($query + array('limit' => $limit, 'page' => $p)));
+	};
+
+	$out = '<div class="paginationbar right" style="margin: 6px 0">';
+	$from = $total === 0 ? 0 : ($page - 1) * $limit + 1;
+	$out .= '<span class="opacitymedium">'.$langs->trans('SchoolPagerRange', $from, min($total, $page * $limit), $total).'</span> &nbsp; ';
+	$out .= $page > 1 ? '<a class="paginationprevious" href="'.$link($page - 1).'">&laquo;</a> ' : '<span class="opacitymedium">&laquo;</span> ';
+	$out .= '<span>'.$langs->trans('SchoolPagerPage', $page, $pages).'</span> ';
+	$out .= $page < $pages ? '<a class="paginationnext" href="'.$link($page + 1).'">&raquo;</a> ' : '<span class="opacitymedium">&raquo;</span> ';
+
+	$out .= '<form method="GET" action="'.dol_escape_htmltag($url).'" class="inline-block">';
+	foreach ($query as $k => $v) {
+		$out .= '<input type="hidden" name="'.dol_escape_htmltag((string) $k).'" value="'.dol_escape_htmltag((string) $v).'">';
+	}
+	$out .= '<select name="limit" class="flat" title="'.dol_escape_htmltag($langs->trans('SchoolPagerPerPage')).'" onchange="this.form.submit()">';
+	foreach (SCHOOL_PAGE_SIZES as $size) {
+		$out .= '<option value="'.$size.'"'.($size === $limit ? ' selected' : '').'>'.$size.'</option>';
+	}
+	$out .= '</select><noscript> <input type="submit" class="button smallpaddingimp" value="OK"></noscript></form></div>';
+	return $out;
+}

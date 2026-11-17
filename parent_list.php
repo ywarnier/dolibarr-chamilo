@@ -39,6 +39,12 @@ if (GETPOST('action', 'aZ09') === 'importchamilo') {
 	header('Location: '.$self);
 	exit;
 }
+$self = $_SERVER['PHP_SELF'].'?mainmenu=school&leftmenu=schoolparents';
+if (GETPOST('action', 'aZ09') === 'importchamilo') {
+	schoolRunPeopleImport('parents');
+	header('Location: '.$self);
+	exit;
+}
 
 llxHeader('', $langs->trans('SchoolParents'));
 print load_fiche_titre($langs->trans('SchoolParents'), '', 'fa-user-friends');
@@ -80,9 +86,15 @@ usort($parents, static function (array $a, array $b): int {
 	return strcasecmp(($a['lastname'] ?? '').' '.($a['firstname'] ?? ''), ($b['lastname'] ?? '').' '.($b['firstname'] ?? ''));
 });
 
+$pg = schoolPageParams();
+$total = count($parents);
+$pg['page'] = min($pg['page'], max(1, (int) ceil($total / $pg['limit'])));
+$pgQuery = array('mainmenu' => 'school', 'leftmenu' => 'schoolparents');
+$shown = array_slice($parents, ($pg['page'] - 1) * $pg['limit'], $pg['limit']);
+print schoolPager($_SERVER['PHP_SELF'], $pgQuery, $total, $pg['limit'], $pg['page']);
 print '<table class="noborder centpercent">';
 print '<tr class="liste_titre"><td>'.$langs->trans('Login').'</td><td>'.$langs->trans('Name').'</td><td>'.$langs->trans('Email').'</td><td>'.$langs->trans('Status').'</td></tr>';
-foreach ($parents as $u) {
+foreach ($shown as $u) {
 	$active = (int) ($u['active'] ?? 1) === 1;
 	print '<tr class="oddeven"><td>'.img_picto('', 'user', 'class="pictofixedwidth"').dol_escape_htmltag((string) ($u['username'] ?? '')).' <span class="opacitymedium">#'.((int) $u['id']).'</span></td>';
 	print '<td>'.dol_escape_htmltag(trim(($u['firstname'] ?? '').' '.($u['lastname'] ?? ''))).'</td>';
@@ -93,6 +105,7 @@ if (!$parents && $error === '') {
 	print '<tr class="oddeven"><td colspan="4" class="opacitymedium">'.$langs->trans('SchoolNoParent').'</td></tr>';
 }
 print '</table>';
+print schoolPager($_SERVER['PHP_SELF'], $pgQuery, $total, $pg['limit'], $pg['page']);
 
 llxFooter();
 $db->close();

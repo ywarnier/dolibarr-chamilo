@@ -363,3 +363,6 @@ SchoolPeople=Personas
 SchoolParentsListHelp=Usuarios de Chamilo con el rol de responsable de recursos humanos (RR. HH.), que representa al padre o tutor de un alumno. Solo lectura: Chamilo es la fuente.
 SchoolNoParent=No hay ningún padre en Chamilo.
 SchoolImportPeopleResult=%s creado(s), %s vinculado(s) a una ficha existente, %s ya importado(s)
+SchoolPagerRange=%s–%s de %s
+SchoolPagerPage=Página %s de %s
+SchoolPagerPerPage=Elementos por página

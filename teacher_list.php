@@ -85,9 +85,18 @@ if ($user->hasRight('school', 'sync')) {
 
 $sql = "SELECT u.rowid, u.login, u.firstname, u.lastname, u.email, u.statut, t.rowid AS tid, t.chamilo_user_id, t.chamilo_username, t.sync_status, t.last_error"
 	." FROM ".MAIN_DB_PREFIX."user AS u LEFT JOIN ".MAIN_DB_PREFIX."school_teacher AS t ON t.fk_user = u.rowid AND t.entity = ".((int) $conf->entity)
-	." WHERE u.employee = 1 AND u.entity IN (".getEntity('user').") ORDER BY u.lastname, u.firstname";
+	." WHERE u.employee = 1 AND u.entity IN (".getEntity('user').")";
+$pg = schoolPageParams();
+$total = 0;
+$cq = $db->query("SELECT COUNT(*) FROM ".MAIN_DB_PREFIX."user AS u WHERE u.employee = 1 AND u.entity IN (".getEntity('user').")");
+if ($cq && ($row = $db->fetch_row($cq))) {
+	$total = (int) $row[0];
+}
+$pgQuery = array('mainmenu' => 'school', 'leftmenu' => 'schoolteachers');
+$sql .= " ORDER BY u.lastname, u.firstname".$db->plimit($pg['limit'], min($pg['offset'], max(0, (int) (ceil($total / $pg['limit']) - 1) * $pg['limit'])));
 $resql = $db->query($sql);
 
+print schoolPager($_SERVER['PHP_SELF'], $pgQuery, $total, $pg['limit'], $pg['page']);
 print '<table class="noborder centpercent">';
 print '<tr class="liste_titre"><td>'.$langs->trans('Login').'</td><td>'.$langs->trans('Name').'</td><td>'.$langs->trans('Email').'</td><td>'.$langs->trans('SchoolChamiloAccount').'</td><td>'.$langs->trans('SchoolSyncStatus').'</td><td></td></tr>';
 $nb = 0;
@@ -132,6 +141,7 @@ if ($nb === 0) {
 	print '<tr class="oddeven"><td colspan="6" class="opacitymedium">'.$langs->trans('SchoolNoEmployee').'</td></tr>';
 }
 print '</table>';
+print schoolPager($_SERVER['PHP_SELF'], $pgQuery, $total, $pg['limit'], $pg['page']);
 
 llxFooter();
 $db->close();

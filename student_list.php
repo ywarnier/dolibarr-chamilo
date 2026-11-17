@@ -71,7 +71,14 @@ if ($search !== '') {
 	$like = "'%".$db->escape($db->escapeforlike($search))."%'";
 	$sql .= " AND (s.firstname LIKE ".$like." OR s.lastname LIKE ".$like." OR s.ref LIKE ".$like.")";
 }
-$sql .= " ORDER BY s.lastname, s.firstname";
+$pg = schoolPageParams();
+$total = 0;
+$cq = $db->query(preg_replace('/^SELECT .*? FROM /', 'SELECT COUNT(*) FROM ', $sql, 1));
+if ($cq && ($row = $db->fetch_row($cq))) {
+	$total = (int) $row[0];
+}
+$pgQuery = array('mainmenu' => 'school', 'leftmenu' => 'schoolstudents') + ($search !== '' ? array('search' => $search) : array());
+$sql .= " ORDER BY s.lastname, s.firstname".$db->plimit($pg['limit'], min($pg['offset'], max(0, (int) (ceil($total / $pg['limit']) - 1) * $pg['limit'])));
 $resql = $db->query($sql);
 
 $parents = array();
@@ -80,6 +87,7 @@ while ($pq && ($x = $db->fetch_object($pq))) {
 	$parents[(int) $x->fk_student][] = '<a href="'.DOL_URL_ROOT.'/societe/card.php?socid='.((int) $x->fk_soc).'">'.dol_escape_htmltag($x->nom).'</a>';
 }
 
+print schoolPager($_SERVER['PHP_SELF'], $pgQuery, $total, $pg['limit'], $pg['page']);
 print '<table class="noborder centpercent">';
 print '<tr class="liste_titre"><td>'.$langs->trans('Ref').'</td><td>'.$langs->trans('Name').'</td><td>'.$langs->trans('SchoolBirthdate').'</td><td>'.$langs->trans('SchoolParents').'</td><td>'.$langs->trans('SchoolChamiloAccount').'</td><td>'.$langs->trans('SchoolSyncStatus').'</td></tr>';
 $nb = 0;
@@ -106,6 +114,7 @@ if ($nb === 0) {
 	print '<tr class="oddeven"><td colspan="6" class="opacitymedium">'.$langs->trans('SchoolNoStudentYet').'</td></tr>';
 }
 print '</table>';
+print schoolPager($_SERVER['PHP_SELF'], $pgQuery, $total, $pg['limit'], $pg['page']);
 
 llxFooter();
 $db->close();
