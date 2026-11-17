@@ -44,6 +44,12 @@ if (GETPOST('action', 'aZ09') === 'syncnow') {
 	exit;
 }
 
+if (GETPOST('action', 'aZ09') === 'importchamilo') {
+	schoolRunPeopleImport('students');
+	header('Location: '.$self);
+	exit;
+}
+
 $search = trim(GETPOST('search', 'alphanohtml'));
 
 llxHeader('', $langs->trans('SchoolStudents'));
@@ -54,6 +60,7 @@ print '<input type="text" name="search" value="'.dol_escape_htmltag($search).'" 
 if ($user->hasRight('school', 'write')) {
 	print '<a class="butAction" href="'.dol_buildpath('/school/student_card.php', 1).'?action=create&mainmenu=school&leftmenu=schoolstudents">'.$langs->trans('SchoolNewStudent').'</a> ';
 }
+print schoolPeopleImportButton($self);
 if ($user->hasRight('school', 'sync')) {
 	print '<form method="POST" action="'.dol_escape_htmltag($self).'" class="inline-block"><input type="hidden" name="token" value="'.newToken().'"><input type="hidden" name="action" value="syncnow"><input type="submit" class="button" value="'.dol_escape_htmltag($langs->trans('SchoolSyncNow')).'"></form>';
 }

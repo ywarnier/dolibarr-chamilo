@@ -67,10 +67,17 @@ if ($action === 'syncnow') {
 	exit;
 }
 
+if (GETPOST('action', 'aZ09') === 'importchamilo') {
+	schoolRunPeopleImport('teachers');
+	header('Location: '.$self);
+	exit;
+}
+
 llxHeader('', $langs->trans('SchoolTeachers'));
 print load_fiche_titre($langs->trans('SchoolTeachers'), '', 'fa-chalkboard-teacher');
 print '<div class="opacitymedium">'.$langs->trans('SchoolTeachersHelp').'</div><br>';
 
+print schoolPeopleImportButton($self);
 if ($user->hasRight('school', 'sync')) {
 	print '<form method="POST" action="'.dol_escape_htmltag($self).'" class="inline-block"><input type="hidden" name="token" value="'.newToken().'"><input type="hidden" name="action" value="syncnow">';
 	print '<input type="submit" class="button" value="'.dol_escape_htmltag($langs->trans('SchoolSyncNow')).'"></form><br><br>';

@@ -33,10 +33,17 @@ require_once __DIR__.'/class/chamiloclient.class.php';
  */
 
 schoolStartPage();
+$self = $_SERVER['PHP_SELF'].'?mainmenu=school&leftmenu=schoolparents';
+if (GETPOST('action', 'aZ09') === 'importchamilo') {
+	schoolRunPeopleImport('parents');
+	header('Location: '.$self);
+	exit;
+}
 
 llxHeader('', $langs->trans('SchoolParents'));
 print load_fiche_titre($langs->trans('SchoolParents'), '', 'fa-user-friends');
-print '<div class="opacitymedium">'.$langs->trans('SchoolParentsListHelp').'</div><br>';
+print schoolPeopleImportButton($self);
+print '<span class="opacitymedium">'.$langs->trans('SchoolParentsListHelp').'</span><br><br>';
 
 $client = schoolGetClient();
 if ($client === null) {

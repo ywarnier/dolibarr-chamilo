@@ -353,3 +353,4 @@ SchoolContinue=Continuă
 SchoolPeople=People
 SchoolParentsListHelp=Chamilo users with the Human Resources Manager role, which stands for a student's parent. Read-only: Chamilo is the source.
 SchoolNoParent=No parent in Chamilo.
+SchoolImportPeopleResult=%s created, %s linked to an existing record, %s already imported

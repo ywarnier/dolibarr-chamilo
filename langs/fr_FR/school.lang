@@ -362,3 +362,4 @@ SchoolContinue=Continuer
 SchoolPeople=Personnes
 SchoolParentsListHelp=Utilisateurs Chamilo ayant le rôle de responsable des ressources humaines (RH), qui représente le parent d'un élève. Lecture seule : Chamilo fait foi.
 SchoolNoParent=Aucun parent dans Chamilo.
+SchoolImportPeopleResult=%s créé(s), %s lié(s) à une fiche existante, %s déjà importé(s)

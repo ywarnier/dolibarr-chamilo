@@ -105,3 +105,54 @@ function schoolGetClient(): ?ChamiloClient
 	}
 	return new ChamiloClient($url, $key, getDolGlobalInt('SCHOOL_CHAMILO_ALLOW_LOCAL') > 0);
 }
+
+/**
+ * Run the import of students, teachers or parents from Chamilo, and tell the user what happened.
+ *
+ * @param string $kind 'students', 'teachers' or 'parents'
+ */
+function schoolRunPeopleImport(string $kind): void
+{
+	global $db, $user, $langs;
+	schoolRequireRight('sync');
+	$needs = array(
+		'students' => array('school', 'write'),
+		'teachers' => array('user', 'user', 'creer'),
+		'parents' => array('societe', 'creer'),
+	);
+	if (!isset($needs[$kind])) {
+		accessforbidden();
+	}
+	if ($kind === 'students' ? !$user->hasRight('school', 'write') : ($kind === 'teachers' ? !$user->hasRight('user', 'user', 'creer') : (!$user->hasRight('societe', 'creer') || !$user->hasRight('societe', 'contact', 'creer')))) {
+		accessforbidden();
+	}
+	$client = schoolGetClient();
+	if ($client === null) {
+		setEventMessages($langs->trans('SchoolNotConfigured'), null, 'errors');
+		return;
+	}
+	require_once __DIR__.'/../class/schoolpeopleimport.class.php';
+	$import = new SchoolPeopleImport($db, $user);
+	$method = 'import'.ucfirst($kind);
+	$rep = $import->$method($client);
+	setEventMessages($langs->trans('SchoolImportPeopleResult', $rep['created'], $rep['linked'], $rep['skipped']), null);
+	if ($rep['errors']) {
+		setEventMessages($langs->trans('SchoolImportErrors', count($rep['errors'])), array_slice($rep['errors'], 0, 10), 'errors');
+	}
+}
+
+/**
+ * The "Import from Chamilo" button of the people pages.
+ *
+ * @param string $self Page URL
+ * @return string HTML, empty without the right
+ */
+function schoolPeopleImportButton(string $self): string
+{
+	global $langs, $user;
+	if (!$user->hasRight('school', 'sync')) {
+		return '';
+	}
+	return '<form method="POST" action="'.dol_escape_htmltag($self).'" class="inline-block"><input type="hidden" name="token" value="'.newToken().'"><input type="hidden" name="action" value="importchamilo">'
+		.'<input type="submit" class="button" value="'.dol_escape_htmltag($langs->trans('SchoolImportFromChamilo')).'"></form> ';
+}
