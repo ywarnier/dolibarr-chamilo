@@ -214,3 +214,46 @@ function schoolPager(string $url, array $query, int $total, int $limit, int $pag
 	$out .= '</select><noscript> <input type="submit" class="button smallpaddingimp" value="OK"></noscript></form></div>';
 	return $out;
 }
+
+/**
+ * A bar chart as an inline SVG (no library, scales to the width of the page). A month without a figure (null) leaves a gap.
+ *
+ * @param string                         $title  Title, also the text for assistive technologies
+ * @param list<array{month:string,value:?int}> $points Months (YYYY-MM) and values, oldest first
+ * @return string HTML
+ */
+function schoolBarChart(string $title, array $points): string
+{
+	global $langs;
+	$known = array_filter(array_column($points, 'value'), static function ($v) {
+		return $v !== null;
+	});
+	$out = '<div class="schoolchart"><div class="schoolchart-title">'.dol_escape_htmltag($title).'</div>';
+	if (!$known) {
+		return $out.'<div class="opacitymedium">'.$langs->trans('SchoolChartNoData').'</div></div>';
+	}
+	$max = max(1, (int) max($known));
+	$w = 600;
+	$h = 190;
+	$top = 22;
+	$bottom = 26;
+	$n = count($points);
+	$slot = $w / max(1, $n);
+	$barw = max(4, $slot * 0.6);
+	$plot = $h - $top - $bottom;
+	$svg = '<svg viewBox="0 0 '.$w.' '.$h.'" width="100%" role="img" aria-label="'.dol_escape_htmltag($title).'" style="max-width:720px;height:auto">';
+	$svg .= '<line x1="0" y1="'.($h - $bottom).'" x2="'.$w.'" y2="'.($h - $bottom).'" stroke="currentColor" stroke-opacity="0.25"/>';
+	foreach ($points as $i => $p) {
+		$x = $i * $slot + ($slot - $barw) / 2;
+		$month = (int) substr($p['month'], 5, 2);
+		$label = $langs->trans('MonthShort'.sprintf('%02d', $month)).' '.substr($p['month'], 2, 2);
+		if ($p['value'] !== null) {
+			$bh = $p['value'] / $max * $plot;
+			$svg .= '<g><title>'.dol_escape_htmltag($label.': '.$p['value']).'</title>';
+			$svg .= '<rect x="'.round($x, 1).'" y="'.round($h - $bottom - $bh, 1).'" width="'.round($barw, 1).'" height="'.round($bh, 1).'" rx="2" fill="var(--colortextlink, #0b5ed7)" fill-opacity="0.85"/>';
+			$svg .= '<text x="'.round($x + $barw / 2, 1).'" y="'.round($h - $bottom - $bh - 5, 1).'" text-anchor="middle" font-size="11" fill="currentColor">'.$p['value'].'</text></g>';
+		}
+		$svg .= '<text x="'.round($x + $barw / 2, 1).'" y="'.($h - 8).'" text-anchor="middle" font-size="10" fill="currentColor" fill-opacity="0.7">'.dol_escape_htmltag($label).'</text>';
+	}
+	return $out.$svg.'</svg></div>';
+}

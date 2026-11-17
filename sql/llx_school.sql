@@ -360,3 +360,22 @@ CREATE TABLE llx_school_class_activity_invoice (
 	KEY idx_school_activity_invoice_activity (fk_activity),
 	KEY idx_school_activity_invoice_facture (fk_facture)
 ) ENGINE=innodb;
+
+-- One row per month with the figures of the Home page, kept so that the evolution can be drawn. The row of the current
+-- month is updated each time the figures are read, so a past month keeps its last value. A figure that could not be
+-- known for a month is NULL.
+CREATE TABLE llx_school_stat (
+	rowid integer AUTO_INCREMENT PRIMARY KEY,
+	entity integer DEFAULT 1 NOT NULL,
+	month date NOT NULL,
+	active_students integer,
+	active_teachers integer,
+	active_parents integer,
+	courses integer,
+	sessions integer,
+	running_sessions integer,
+	enrolments integer,
+	classes integer,
+	tms timestamp DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+	UNIQUE KEY uk_school_stat_month (entity, month)
+) ENGINE=innodb;

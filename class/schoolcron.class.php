@@ -31,6 +31,7 @@ require_once __DIR__.'/schoolclasssync.class.php';
 require_once __DIR__.'/schoolroomsync.class.php';
 require_once __DIR__.'/schoolschedulesync.class.php';
 require_once __DIR__.'/schoolattendancepull.class.php';
+require_once __DIR__.'/schoolstats.class.php';
 
 /**
  * Cron entry points. Dolibarr instantiates the class with $db, calls the method and reads $output and $error.
@@ -89,6 +90,7 @@ class SchoolCron
 
 		// What Chamilo recorded comes back after what Dolibarr sends, so a new date is not read before it exists.
 		$pull = (new SchoolAttendancePull($this->db))->run($client);
+		(new SchoolStats($this->db))->snapshot();
 		$this->output .= '; attendance: '.$pull['updated'].' of '.$pull['checked'].' dates read'.($pull['errors'] ? ', '.count($pull['errors']).' not readable' : '');
 		return 0;
 	}

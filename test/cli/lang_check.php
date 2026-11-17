@@ -129,7 +129,12 @@ foreach ($iterator as $file) {
 		}
 	}
 }
+// Keys of Dolibarr's own language files, used by prefix.
+$coreKeyPrefixes = array('MonthShort');
 foreach (array_keys($prefixes) as $prefix) {
+	if (in_array($prefix, $coreKeyPrefixes, true)) {
+		continue;
+	}
 	$n = 0;
 	foreach ($source['keys'] as $k => $v) {
 		$n += strpos($k, $prefix) === 0 ? 1 : 0;
