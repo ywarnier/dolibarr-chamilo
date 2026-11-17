@@ -43,7 +43,7 @@ class SchoolSyncLog
 	 */
 	public static function types(): array
 	{
-		return array('session', 'teacher', 'course_teachers', 'session_teachers', 'student', 'enrolment', 'class', 'room', 'occurrence');
+		return array('session', 'teacher', 'course_teachers', 'session_teachers', 'student', 'guardian', 'enrolment', 'class', 'room', 'occurrence');
 	}
 
 	/**
@@ -122,6 +122,9 @@ class SchoolSyncLog
 			case 'student':
 				$o = $one("SELECT firstname, lastname FROM {$P}school_student WHERE rowid = ".$id);
 				return $o ? array('label' => trim($o->firstname.' '.$o->lastname), 'url' => $base('student_card.php', '?id='.$id)) : $gone;
+			case 'guardian':
+				$o = $one("SELECT c.firstname, c.lastname FROM {$P}school_guardian AS g INNER JOIN {$P}socpeople AS c ON c.rowid = g.fk_socpeople WHERE g.rowid = ".$id);
+				return $o ? array('label' => trim($o->firstname.' '.$o->lastname), 'url' => $base('parent_list.php')) : $gone;
 			case 'enrolment':
 				$o = $one("SELECT st.rowid AS sid, st.firstname, st.lastname, ps.label AS session_label, pc.label AS course_label FROM {$P}school_enrolment AS e INNER JOIN {$P}school_student AS st ON st.rowid = e.fk_student"
 					." LEFT JOIN {$P}school_session AS s ON s.rowid = e.fk_session LEFT JOIN {$P}product AS ps ON ps.rowid = s.fk_product"

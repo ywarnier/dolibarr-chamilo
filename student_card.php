@@ -204,7 +204,19 @@ if ($nbp === 0) {
 }
 print '</table>';
 if ($canWrite) {
-	print '<br>'.$formOpen('addparent').$form->select_company('', 'socid', '', 'SelectThirdParty', 0, 0, array(), 0, 'minwidth250').' <input type="submit" class="button" value="'.dol_escape_htmltag($langs->trans('SchoolAddParent')).'"></form>';
+	// Only third parties that are parents: linked to a student already, or with a contact that is a parent. Not every third party.
+	$parentOptions = array();
+	$pq2 = $db->query("SELECT DISTINCT s.rowid, s.nom FROM {$P}societe AS s WHERE s.entity IN (".getEntity('societe').") AND s.status = 1"
+		." AND (s.rowid IN (SELECT fk_soc FROM {$P}school_student_parent WHERE chamilo_follow <> ".SchoolStudent::UNFOLLOW.")"
+		." OR s.rowid IN (SELECT c.fk_soc FROM {$P}school_guardian AS g INNER JOIN {$P}socpeople AS c ON c.rowid = g.fk_socpeople))"
+		." AND s.rowid NOT IN (SELECT fk_soc FROM {$P}school_student_parent WHERE fk_student = {$id}) ORDER BY s.nom");
+	while ($pq2 && ($x = $db->fetch_object($pq2))) {
+		$parentOptions[(int) $x->rowid] = $x->nom;
+	}
+	$parentSelect = $form->selectarray('socid', $parentOptions, '', $langs->trans('SchoolChooseParent'), 0, 0, '', 0, 0, 0, '', 'minwidth250', 1);
+}
+if ($canWrite) {
+	print '<br>'.$formOpen('addparent').$parentSelect.' <input type="submit" class="button" value="'.dol_escape_htmltag($langs->trans('SchoolAddParent')).'"></form>';
 	print ' <span class="opacitymedium">'.$langs->trans('SchoolAddParentHelp').'</span>';
 }
 

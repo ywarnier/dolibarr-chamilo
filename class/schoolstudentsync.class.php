@@ -388,6 +388,34 @@ class SchoolStudentSync
 	}
 
 	/**
+	 * Create (or link) the Chamilo account of a parent created from Dolibarr. The "follows" relations are made by the
+	 * push of each child, which is queued when the child is linked to the parent.
+	 *
+	 * @param ChamiloClient $client     Client
+	 * @param int           $guardianId School guardian id
+	 * @param bool|null     $sendEmail  See push()
+	 * @return array{ok:bool,error:string,retryable:bool,hash:string}
+	 */
+	public function pushGuardian(ChamiloClient $client, int $guardianId, ?bool $sendEmail = null): array
+	{
+		$P = MAIN_DB_PREFIX;
+		$sql = "SELECT g.fk_socpeople, c.email AS contact_email, c.firstname AS contact_firstname, c.lastname AS contact_lastname, s.nom AS soc_name"
+			." FROM ".$P."school_guardian AS g INNER JOIN ".$P."socpeople AS c ON c.rowid = g.fk_socpeople LEFT JOIN ".$P."societe AS s ON s.rowid = c.fk_soc WHERE g.rowid = ".$guardianId;
+		$resql = $this->db->query($sql);
+		$l = $resql ? $this->db->fetch_object($resql) : null;
+		if (!$l) {
+			return array('ok' => false, 'error' => 'Parent '.$guardianId.' not found', 'retryable' => false, 'hash' => '');
+		}
+		if (trim((string) $l->contact_email) === '') {
+			$error = 'The parent has no email address: it is needed to create the Chamilo account';
+			$this->db->query("UPDATE ".$P."school_guardian SET sync_status = 2, last_error = '".$this->db->escape($error)."' WHERE rowid = ".$guardianId);
+			return array('ok' => false, 'error' => $error, 'retryable' => false, 'hash' => '');
+		}
+		$res = $this->guardianAccount(new SchoolAccount($client), (array) $l, $sendEmail);
+		return array('ok' => $res['ok'], 'error' => $res['error'], 'retryable' => $res['retryable'], 'hash' => '');
+	}
+
+	/**
 	 * Id of the "follows" relation between a student and a parent in Chamilo, null when there is none.
 	 *
 	 * @param ChamiloClient $client     Client

@@ -113,6 +113,9 @@ class SchoolCron
 		if ($job['type'] === 'student' && in_array($job['action'], array('create', 'update'), true)) {
 			return (new SchoolStudentSync($this->db))->push($client, (int) $job['object_id']);
 		}
+		if ($job['type'] === 'guardian' && in_array($job['action'], array('create', 'update'), true)) {
+			return (new SchoolStudentSync($this->db))->pushGuardian($client, (int) $job['object_id']);
+		}
 		if ($job['type'] === 'enrolment' && in_array($job['action'], array('create', 'update', 'delete'), true)) {
 			return (new SchoolStudentSync($this->db))->pushEnrolment($client, (int) $job['object_id']);
 		}
