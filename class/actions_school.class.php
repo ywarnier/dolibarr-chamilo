@@ -79,4 +79,58 @@ class ActionsSchool extends CommonHookActions
 		));
 		return 0;
 	}
+
+	/**
+	 * The branch of a room, on the card of a resource (creation, edition and view): a resource of the type Room, or one
+	 * that is a room of the school, shows the branch and lets the user change it. The save is done by the trigger.
+	 *
+	 * @param array<string,mixed> $parameters Hook parameters
+	 * @param object              $object     The resource
+	 * @param string              $action     Action
+	 * @param HookManager         $hookmanager Hook manager
+	 * @return int 0, so that the other attributes are shown too
+	 */
+	public function formObjectOptions($parameters, &$object, &$action, $hookmanager)
+	{
+		global $langs, $user;
+		if (!is_array($parameters) || strpos((string) ($parameters['context'] ?? ''), 'resource_card') === false || !isModEnabled('school') || !$user->hasRight('school', 'read')) {
+			return 0;
+		}
+		$langs->load('school@school');
+		$P = MAIN_DB_PREFIX;
+		$id = (int) ($object->id ?? 0);
+		$room = null;
+		if ($id > 0) {
+			$r = $this->db->query("SELECT fk_branch FROM ".$P."school_room WHERE fk_resource = ".$id);
+			$room = $r ? ($this->db->fetch_object($r) ?: null) : null;
+		}
+		$isRoomType = ($object->fk_code_type_resource ?? '') === 'RES_ROOMS';
+		$editing = in_array($action, array('create', 'edit'), true);
+		if (!$room && !$isRoomType && $action !== 'create') {
+			return 0;
+		}
+
+		$options = array();
+		$b = $this->db->query("SELECT rowid, label FROM ".$P."school_branch ORDER BY label");
+		while ($b && ($o = $this->db->fetch_object($b))) {
+			$options[(int) $o->rowid] = $o->label;
+		}
+		$current = $room ? (int) $room->fk_branch : 0;
+		$label = $langs->trans('SchoolRoomBranch');
+		$out = '<tr><td>'.$label.'</td><td>';
+		if ($editing && $user->hasRight('school', 'write')) {
+			$selected = GETPOSTISSET('school_branch_id') ? GETPOSTINT('school_branch_id') : $current;
+			$out .= '<select name="school_branch_id" id="school_branch_id" class="minwidth200"><option value="0">'.dol_escape_htmltag($langs->trans('SchoolNoBranch')).'</option>';
+			foreach ($options as $bid => $name) {
+				$out .= '<option value="'.$bid.'"'.($bid === $selected ? ' selected' : '').'>'.dol_escape_htmltag($name).'</option>';
+			}
+			$out .= '</select> <span class="opacitymedium">'.$langs->trans('SchoolRoomBranchHelp').'</span>';
+		} elseif ($current > 0 && isset($options[$current])) {
+			$out .= '<a href="'.dol_buildpath('/school/room_list.php', 1).'?mainmenu=school&leftmenu=schoolrooms&branch='.$current.'">'.dol_escape_htmltag($options[$current]).'</a>';
+		} elseif (!$room) {
+			$out .= '<span class="opacitymedium">'.$langs->trans('SchoolRoomNotARoomYet').'</span>';
+		}
+		$this->resprints = $out.'</td></tr>';
+		return 0;
+	}
 }

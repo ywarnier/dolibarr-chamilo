@@ -61,7 +61,7 @@ class modSchool extends DolibarrModules
 			'theme' => 0,
 			'css' => array(),
 			'js' => array(),
-			'hooks' => array('aimcp'),
+			'hooks' => array('aimcp', 'resource_card'),
 			'moduleforexternal' => 0,
 		);
 
@@ -290,6 +290,20 @@ class modSchool extends DolibarrModules
 			'langs' => 'school@school',
 			'position' => 1100 + $r,
 			'enabled' => "isModEnabled('school') && isModEnabled('resource')",
+			'perms' => $canRead,
+			'target' => '',
+			'user' => 0,
+		);
+		$this->menu[$r++] = array(
+			'fk_menu' => 'fk_mainmenu=school',
+			'type' => 'left',
+			'titre' => 'SchoolBranches',
+			'mainmenu' => 'school',
+			'leftmenu' => 'schoolbranches',
+			'url' => '/school/branch_list.php',
+			'langs' => 'school@school',
+			'position' => 1100 + $r,
+			'enabled' => "isModEnabled('school')",
 			'perms' => $canRead,
 			'target' => '',
 			'user' => 0,

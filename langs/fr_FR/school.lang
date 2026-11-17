@@ -396,3 +396,5 @@ SchoolRoomBranch=Site
 SchoolRoomsOfBranch=Salles du site %s
 SchoolAllRooms=Toutes les salles
 SchoolJobType_branch=Site
+SchoolRoomBranchHelp=Le site de la salle, qui est aussi sa branche dans Chamilo. En choisir un fait d'une ressource de type Room une salle de l'école.
+SchoolRoomNotARoomYet=Pas encore une salle de l'école : modifiez la ressource pour choisir un site.

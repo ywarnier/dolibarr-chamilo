@@ -200,6 +200,36 @@ class SchoolRoom
 	}
 
 	/**
+	 * Set the branch of a resource of the type Room, from the resource card. A room of the school gets the branch; a
+	 * resource of the type Room that is not a room of the school yet becomes one when a branch is chosen.
+	 *
+	 * @param int $resourceId Dolibarr resource id
+	 * @param int $branchId   School branch id, 0 for none
+	 * @return string '' when done, else a language key or a database message
+	 */
+	public function setBranchOfResource(int $resourceId, int $branchId): string
+	{
+		global $conf;
+		$P = MAIN_DB_PREFIX;
+		$r = $this->db->query("SELECT rowid, fk_branch, floor_number FROM ".$P."school_room WHERE entity = ".((int) $conf->entity)." AND fk_resource = ".$resourceId);
+		$room = $r ? $this->db->fetch_object($r) : null;
+		if ($room) {
+			if ((int) $room->fk_branch === max(0, $branchId)) {
+				return '';
+			}
+			return $this->update((int) $room->rowid, null, $room->floor_number !== null ? (int) $room->floor_number : null, max(0, $branchId));
+		}
+		if ($branchId <= 0) {
+			return '';
+		}
+		$t = $this->db->query("SELECT rowid FROM ".$P."resource WHERE rowid = ".$resourceId." AND fk_code_type_resource = '".self::RESOURCE_TYPE."'");
+		if (!$t || !$this->db->fetch_object($t)) {
+			return '';
+		}
+		return $this->adopt($resourceId, null, null, $branchId)['error'];
+	}
+
+	/**
 	 * @param int $branchId School branch id
 	 * @return bool Whether the branch exists
 	 */

@@ -387,3 +387,5 @@ SchoolRoomBranch=Branch
 SchoolRoomsOfBranch=Rooms of the branch %s
 SchoolAllRooms=All rooms
 SchoolJobType_branch=Branch
+SchoolRoomBranchHelp=The site of the room, which is also its branch in Chamilo. Choosing one makes a resource of the type Room a room of the school.
+SchoolRoomNotARoomYet=Not a room of the school yet: edit the resource to choose a branch.

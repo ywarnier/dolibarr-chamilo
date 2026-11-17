@@ -19,7 +19,7 @@ declare(strict_types=1);
 /**
  * \file    core/triggers/interface_50_modSchool_SchoolTriggers.class.php
  * \ingroup school
- * \brief   Sends changes of a teacher's Dolibarr user to Chamilo.
+ * \brief   Sends changes of a teacher's Dolibarr user to Chamilo, and saves the branch chosen on the card of a room resource.
  */
 
 require_once DOL_DOCUMENT_ROOT.'/core/triggers/dolibarrtriggers.class.php';
@@ -56,6 +56,17 @@ class InterfaceSchoolTriggers extends DolibarrTriggers
 	{
 		if (!isModEnabled('school')) {
 			return 0;
+		}
+		// The branch field of the card of a resource of the type Room: saved once the resource itself is saved.
+		if (in_array($action, array('RESOURCE_CREATE', 'RESOURCE_MODIFY'), true) && !empty($object->id) && GETPOSTISSET('school_branch_id') && $user->hasRight('school', 'write')) {
+			require_once __DIR__.'/../../class/schoolroom.class.php';
+			$error = (new SchoolRoom($this->db))->setBranchOfResource((int) $object->id, GETPOSTINT('school_branch_id'));
+			if ($error !== '') {
+				$langs->load('school@school');
+				setEventMessages(strpos($error, 'School') === 0 ? $langs->trans($error) : $error, null, 'errors');
+				return 0;
+			}
+			return 1;
 		}
 		if (!in_array($action, array('USER_MODIFY', 'USER_ENABLEDISABLE'), true) || !($object instanceof User) || empty($object->id)) {
 			return 0;
