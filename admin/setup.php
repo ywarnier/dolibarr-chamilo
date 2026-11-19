@@ -55,6 +55,8 @@ if ($action === 'save') {
 		if ($key !== '') {
 			schoolSetApiKey($db, $key);
 		}
+		// The role belongs to the key and the portal: it is read again at the next test or synchronization.
+		dolibarr_set_const($db, 'SCHOOL_CHAMILO_KEY_ROLE_AT', '0', 'chaine', 0, '', (int) $conf->entity);
 		setEventMessages($langs->trans('RecordSaved'), null);
 	}
 	header('Location: '.$_SERVER['PHP_SELF']);
@@ -68,7 +70,17 @@ if ($action === 'test') {
 	} else {
 		$res = $client->ping();
 		if ($res['ok']) {
-			setEventMessages($langs->trans('SchoolConnectionOk'), null);
+			// A session manager can read sessions too: the role tells it from an administrator.
+			$who = $client->keyRole();
+			dolibarr_set_const($db, 'SCHOOL_CHAMILO_KEY_ROLE', $who['role'], 'chaine', 0, '', (int) $conf->entity);
+			dolibarr_set_const($db, 'SCHOOL_CHAMILO_KEY_ROLE_AT', (string) dol_now(), 'chaine', 0, '', (int) $conf->entity);
+			if ($who['role'] === 'session_manager') {
+				setEventMessages($langs->trans('SchoolConnectionSessionManager'), null, 'warnings');
+			} elseif ($who['role'] === 'other') {
+				setEventMessages($langs->trans('SchoolConnectionNotAdmin'), null, 'errors');
+			} else {
+				setEventMessages($langs->trans('SchoolConnectionOk'), null);
+			}
 		} elseif ($res['status'] === 401) {
 			setEventMessages($langs->trans('SchoolConnectionKeyRefused', $res['error']), null, 'errors');
 		} elseif ($res['status'] === 403) {
@@ -139,6 +151,9 @@ if ($branchSet > 0 && !$branchSeen) {
 	print '<option value="'.$branchSet.'" selected>#'.$branchSet.'</option>';
 }
 print '</select></td></tr>';
+$keyRole = getDolGlobalString('SCHOOL_CHAMILO_KEY_ROLE');
+$roleLabels = array('admin' => 'SchoolKeyRoleAdmin', 'session_manager' => 'SchoolKeyRoleSessionManager', 'other' => 'SchoolKeyRoleOther');
+print '<tr class="oddeven"><td>'.$langs->trans('SchoolKeyRole').'<br><span class="opacitymedium">'.$langs->trans('SchoolKeyRoleHelp').'</span></td><td>'.(isset($roleLabels[$keyRole]) ? $langs->trans($roleLabels[$keyRole]) : '<span class="opacitymedium">'.$langs->trans('SchoolKeyRoleUnknown').'</span>').'</td></tr>';
 print '</table>';
 print '<div class="center"><input type="submit" class="button button-save" value="'.dol_escape_htmltag($langs->trans('Save')).'"></div>';
 print '</form>';

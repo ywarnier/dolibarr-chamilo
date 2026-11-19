@@ -389,4 +389,15 @@ class SchoolLogicTest extends TestCase
 		// 0 and empty are not the same thing for a flag.
 		$this->assertArrayHasKey('active', schoolCompareFields(array('active' => 0), array()));
 	}
+
+	public function testKeyRoleTellsAnAdministratorFromASessionManager(): void
+	{
+		$this->assertSame('admin', schoolKeyRoleFromRoles(array('ROLE_ADMIN', 'ROLE_USER')));
+		$this->assertSame('admin', schoolKeyRoleFromRoles(array('ROLE_USER', 'ROLE_GLOBAL_ADMIN')));
+		$this->assertSame('session_manager', schoolKeyRoleFromRoles(array('ROLE_SESSION_MANAGER', 'ROLE_USER')));
+		// An account that is both is an administrator: the broader role wins.
+		$this->assertSame('admin', schoolKeyRoleFromRoles(array('ROLE_SESSION_MANAGER', 'ROLE_ADMIN')));
+		$this->assertSame('other', schoolKeyRoleFromRoles(array('ROLE_TEACHER', 'ROLE_USER')));
+		$this->assertSame('other', schoolKeyRoleFromRoles(array()));
+	}
 }

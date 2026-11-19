@@ -675,3 +675,19 @@ function schoolCompareFields(array $expected, array $actual): array
 	}
 	return $diff;
 }
+
+/**
+ * What the account of the Chamilo key can do, from its roles ("GET /api/me"). Only an administrator can send changes to
+ * Chamilo (create sessions, accounts, enrolments, rooms...). A session manager can read the sessions and courses it is
+ * assigned to (and the whole portal when Chamilo is set to let it manage all sessions), and nothing more.
+ *
+ * @param array<int,mixed> $roles Roles of the account
+ * @return string 'admin', 'session_manager' or 'other'
+ */
+function schoolKeyRoleFromRoles(array $roles): string
+{
+	if (in_array('ROLE_ADMIN', $roles, true) || in_array('ROLE_GLOBAL_ADMIN', $roles, true)) {
+		return 'admin';
+	}
+	return in_array('ROLE_SESSION_MANAGER', $roles, true) ? 'session_manager' : 'other';
+}

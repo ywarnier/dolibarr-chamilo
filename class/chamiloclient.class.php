@@ -175,4 +175,21 @@ class ChamiloClient
 	{
 		return $this->request('GET', '/api/sessions', array('itemsPerPage' => 1));
 	}
+
+	/**
+	 * The role of the account the key belongs to ("GET /api/me"), which tells what the module may do with it. A session
+	 * manager passes ping() since it can read sessions, so the role is what tells it from an administrator.
+	 *
+	 * @return array{ok:bool,status:int,role:string,error:string,retryable:bool} role is admin, session_manager, other, or '' when unknown
+	 */
+	public function keyRole(): array
+	{
+		require_once __DIR__.'/../lib/schoollogic.lib.php';
+		$res = $this->request('GET', '/api/me');
+		$role = '';
+		if ($res['ok'] && is_array($res['data']) && isset($res['data']['roles']) && is_array($res['data']['roles'])) {
+			$role = schoolKeyRoleFromRoles($res['data']['roles']);
+		}
+		return array('ok' => $res['ok'], 'status' => $res['status'], 'role' => $role, 'error' => $res['error'], 'retryable' => $res['retryable']);
+	}
 }

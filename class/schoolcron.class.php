@@ -67,6 +67,24 @@ class SchoolCron
 			return 0;
 		}
 
+		// Only an administrator's key can send changes to Chamilo. The role is read again once a day; when it cannot be read
+		// (Chamilo unreachable) the synchronization goes on and each job reports its own error.
+		require_once DOL_DOCUMENT_ROOT.'/core/lib/admin.lib.php';
+		$role = getDolGlobalString('SCHOOL_CHAMILO_KEY_ROLE');
+		if ($role === '' || dol_now() - getDolGlobalInt('SCHOOL_CHAMILO_KEY_ROLE_AT') > 86400) {
+			$who = $client->keyRole();
+			if ($who['role'] !== '') {
+				$role = $who['role'];
+				dolibarr_set_const($this->db, 'SCHOOL_CHAMILO_KEY_ROLE', $role, 'chaine', 0, '', (int) $GLOBALS['conf']->entity);
+				dolibarr_set_const($this->db, 'SCHOOL_CHAMILO_KEY_ROLE_AT', (string) dol_now(), 'chaine', 0, '', (int) $GLOBALS['conf']->entity);
+			}
+		}
+		if ($role !== '' && $role !== 'admin') {
+			(new SchoolStats($this->db))->snapshot();
+			$this->output = 'School sync skipped: the Chamilo key belongs to '.($role === 'session_manager' ? 'a session manager, who can only read' : 'an account that is not an administrator').'; an administrator key is needed to send changes';
+			return 0;
+		}
+
 		$queue = new SyncQueue($this->db);
 		$queue->releaseStuck();
 		$queue->purgeDone(getDolGlobalInt('SCHOOL_LOG_KEEP_DAYS', 30));

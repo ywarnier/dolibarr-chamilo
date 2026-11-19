@@ -93,6 +93,8 @@ Assign them in **Home > Setup > Users and groups** (a user or a group, tab *Perm
 
 The key belongs to a Chamilo account, and the module acts with that account's permissions. It must be an **administrator**: creating sessions and extra fields, changing courses and managing class subscriptions are administrator operations in Chamilo's API. Use a dedicated account (for example `dolibarr-sync`), not a person's account, so that revoking the key or deactivating the account stops the synchronization without affecting anyone.
 
+**What about a session manager?** Since Chamilo's change "Scope session manager API read access" (commit `0cf5b6f`), a key of a *session manager* account can read the sessions and courses it is assigned to (the whole portal when Chamilo lets session managers manage all sessions) and call the enrolment notification, but it still cannot create or change anything: sessions, accounts, rooms and enrolments stay administrator-only. The module therefore reads the role of the key (`GET /api/me`) when the connection is tested and once a day, shows it on the setup page, and **sends nothing to Chamilo unless the key is an administrator's**: the queue stays waiting and the synchronization says why. The connection test used to pass for a session manager (it can read sessions); it now reports it as read only.
+
 To revoke access: `php bin/console chamilo:security:generate-external-api-key <username> --access-url-id=1 --revoke`, or turn off `security.external_api_enabled` in Chamilo, which stops every external key at once.
 
 ## The synchronization queue
