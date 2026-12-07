@@ -411,3 +411,10 @@ SchoolKeyRoleAdmin=Administrator
 SchoolKeyRoleSessionManager=Session manager (read only)
 SchoolKeyRoleOther=Not an administrator
 SchoolKeyRoleUnknown=Not known yet: test the connection
+
+# Orders and contextual help
+SchoolHelpToggle=Zobraziť alebo skryť vysvetlivky k tejto stránke
+SchoolHomeHelp=Táto stránka je prehľadom školy. Ukazuje, koľko študentov, učiteľov a rodičov je aktívnych, koľko existuje kurzov a lekcií a ako sa tieto čísla vyvíjajú mesiac po mesiaci, ako aj stav synchronizácie s Chamilo. Pozrite sa na ňu ako na prvú: rastúci rad neúspešných úloh znamená, že niečo medzi Dolibarr a Chamilo vyžaduje vašu pozornosť. Ponuka vľavo obsahuje zvyšok: osoby, výučbu, fakturáciu a nástroje, ktoré udržiavajú oba systémy v súlade.
+SchoolStudentsHelp=Študent je osoba, ktorá absolvuje kurzy. Študenti sa evidujú tu, nie ako tretie strany Dolibarr, pretože dieťa neplatí: tretími stranami sú rodičia a tým sa fakturuje. Vytvorením študenta sa vytvorí aj jeho účet v Chamilo, kde výučba prebieha. Otvorte študenta, aby ste prepojili rodičov, určili, kto platí a v akom pomere, a zapísali študenta do kurzov a relácií.
+SchoolCoursesHelp=Kurzy sú katalóg vyučovaný v Chamilo. Každý kurz sa stáva službou v Dolibarr, takže môže mať cenu a dá sa fakturovať alebo objednať. Tento zoznam potrebujete na stanovenie cien kurzov a na priradenie učiteľov ku každému kurzu. Import kurzov z Chamilo prinesie nové kurzy; cena sa zapisuje späť do Chamilo pre internetový obchod.
+SchoolSessionsHelp=Relácia je kurz (alebo viac kurzov) vyučovaný počas určitého obdobia, s vlastnou cenou a vlastnými skupinami. Zápisy, rozvrh, učebne a dochádzka sa viažu na relácie. Relácie potrebujete na predaj obdobia výučby a na zostavenie rozvrhu. Relácia vytvorená tu sa vytvorí aj v Chamilo a importované relácie sa objavia po importe.

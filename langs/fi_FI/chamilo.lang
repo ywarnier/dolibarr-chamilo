@@ -411,3 +411,10 @@ SchoolKeyRoleAdmin=Administrator
 SchoolKeyRoleSessionManager=Session manager (read only)
 SchoolKeyRoleOther=Not an administrator
 SchoolKeyRoleUnknown=Not known yet: test the connection
+
+# Orders and contextual help
+SchoolHelpToggle=Näytä tai piilota tämän sivun selitykset
+SchoolHomeHelp=Tämä sivu on koulun etusivu. Se näyttää, kuinka monta oppilasta, opettajaa ja huoltajaa on aktiivisena, kuinka monta kurssia ja jaksoa on sekä miten ne kehittyvät kuukausittain, ja Chamilo-synkronoinnin tilan. Katso se ensimmäisenä: kasvava epäonnistuneiden töiden jono tarkoittaa, että jokin Dolibarrin ja Chamilon välillä vaatii huomiotasi. Vasemman reunan valikosta pääset muualle: henkilöt, opetus, laskutus ja työkalut, joilla järjestelmät pidetään yhtenevinä.
+SchoolStudentsHelp=Oppilas on henkilö, joka opiskelee kursseilla. Oppilaat tallennetaan tänne eikä Dolibarrin kolmansina osapuolina, koska lapsi ei ole maksaja: huoltajat ovat kolmansia osapuolia ja heille laskutetaan. Oppilaan luominen luo myös tunnuksen Chamiloon, jossa opetus tapahtuu. Avaa oppilas liittääksesi huoltajat, määrittääksesi kuka maksaa ja missä suhteessa sekä ilmoittaaksesi oppilaan kursseille ja jaksoille.
+SchoolCoursesHelp=Kurssit ovat Chamilossa opetettava valikoima. Jokaisesta tulee Dolibarriin palvelu, jolle voi asettaa hinnan ja jota voi laskuttaa tai tilata. Tarvitset tämän luettelon kurssien hinnoitteluun ja opettajien määrittämiseen kullekin kurssille. Tuo kurssit Chamilosta lisätäksesi uudet; hinta kirjoitetaan takaisin Chamiloon verkkokauppaa varten.
+SchoolSessionsHelp=Jakso on kurssi (tai useampi kurssi), joka pidetään tietyn ajanjakson aikana ja jolla on oma hintansa ja omat ryhmänsä. Ilmoittautumiset, aikataulu, tilat ja läsnäolot liittyvät jaksoihin. Tarvitset jaksoja myydäksesi opetusjakson ja täyttääksesi lukujärjestyksen. Tässä luotu jakso luodaan myös Chamiloon, ja tuodut jaksot ilmestyvät tuonnin jälkeen.

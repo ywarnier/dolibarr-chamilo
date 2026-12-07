@@ -41,13 +41,13 @@ if (GETPOST('action', 'aZ09') === 'importchamilo') {
 }
 
 $P = MAIN_DB_PREFIX;
-llxHeader('', $langs->trans('SchoolParents'));
+llxHeader('', $langs->trans('SchoolParents'), '', '', 0, 0, '', array(SCHOOL_CSS));
 print load_fiche_titre($langs->trans('SchoolParents'), '', 'fa-user-friends');
 if ($user->hasRight('chamilo', 'write') && $user->hasRight('societe', 'creer') && $user->hasRight('societe', 'contact', 'creer')) {
 	print '<a class="butAction" href="'.dol_buildpath('/chamilo/parent_card.php', 1).'?action=create&mainmenu=chamilo&leftmenu=schoolparents">'.$langs->trans('SchoolNewParent').'</a> ';
 }
 print schoolPeopleImportButton($self);
-print '<span class="opacitymedium">'.$langs->trans('SchoolParentsListHelp').'</span><br><br>';
+print ''.schoolHelp($langs->trans('SchoolParentsListHelp'), 'span').'<br><br>';
 
 // The Chamilo side. /api/users has no filter on the status but exposes the roles: read the pages and keep ROLE_HR (status 4).
 $chamiloParents = array();
@@ -151,6 +151,8 @@ if (!$list && $error === '') {
 }
 print '</table>';
 print schoolPager($_SERVER['PHP_SELF'], $pgQuery, $total, $pg['limit'], $pg['page']);
+
+schoolHelpToggle();
 
 llxFooter();
 $db->close();

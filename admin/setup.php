@@ -119,7 +119,7 @@ if ($action === 'setupfields' || $action === 'pushidentity') {
 	exit;
 }
 
-llxHeader('', $langs->trans('SchoolSetup'));
+llxHeader('', $langs->trans('SchoolSetup'), '', '', 0, 0, '', array(SCHOOL_CSS));
 print load_fiche_titre($langs->trans('SchoolSetup'), '', 'title_setup');
 
 print '<form method="POST" action="'.dol_escape_htmltag($_SERVER['PHP_SELF']).'">';
@@ -127,13 +127,13 @@ print '<input type="hidden" name="token" value="'.newToken().'">';
 print '<input type="hidden" name="action" value="save">';
 print '<table class="noborder centpercent">';
 print '<tr class="liste_titre"><td colspan="2">'.$langs->trans('SchoolChamiloConnection').'</td></tr>';
-print '<tr class="oddeven"><td class="titlefield">'.$langs->trans('SchoolChamiloUrl').'<br><span class="opacitymedium">'.$langs->trans('SchoolChamiloUrlHelp').'</span></td>';
+print '<tr class="oddeven"><td class="titlefield">'.$langs->trans('SchoolChamiloUrl').''.schoolHelp($langs->trans('SchoolChamiloUrlHelp'), 'span', true).'</td>';
 print '<td><input type="text" class="minwidth400" name="SCHOOL_CHAMILO_URL" value="'.dol_escape_htmltag(getDolGlobalString('SCHOOL_CHAMILO_URL')).'" placeholder="https://campus.example.com"></td></tr>';
-print '<tr class="oddeven"><td>'.$langs->trans('SchoolChamiloApiKey').'<br><span class="opacitymedium">'.$langs->trans('SchoolChamiloApiKeyHelp').'</span></td>';
+print '<tr class="oddeven"><td>'.$langs->trans('SchoolChamiloApiKey').''.schoolHelp($langs->trans('SchoolChamiloApiKeyHelp'), 'span', true).'</td>';
 print '<td><input type="password" class="minwidth400" name="SCHOOL_CHAMILO_API_KEY" value="" autocomplete="new-password" placeholder="'.(schoolGetApiKey() !== '' ? dol_escape_htmltag($langs->trans('SchoolKeyStored')) : 'chamilo_ext_...').'"></td></tr>';
-print '<tr class="oddeven"><td>'.$langs->trans('SchoolAllowLocal').'<br><span class="opacitymedium">'.$langs->trans('SchoolAllowLocalHelp').'</span></td>';
+print '<tr class="oddeven"><td>'.$langs->trans('SchoolAllowLocal').''.schoolHelp($langs->trans('SchoolAllowLocalHelp'), 'span', true).'</td>';
 print '<td><input type="checkbox" name="SCHOOL_CHAMILO_ALLOW_LOCAL" value="1"'.(getDolGlobalInt('SCHOOL_CHAMILO_ALLOW_LOCAL') ? ' checked' : '').'></td></tr>';
-print '<tr class="oddeven"><td>'.$langs->trans('SchoolBranch').'<br><span class="opacitymedium">'.$langs->trans('SchoolBranchHelp').'</span></td><td><select name="SCHOOL_CHAMILO_BRANCH_ID"><option value="0">'.$langs->trans('SchoolBranchAuto').'</option>';
+print '<tr class="oddeven"><td>'.$langs->trans('SchoolBranch').''.schoolHelp($langs->trans('SchoolBranchHelp'), 'span', true).'</td><td><select name="SCHOOL_CHAMILO_BRANCH_ID"><option value="0">'.$langs->trans('SchoolBranchAuto').'</option>';
 $branchClient = schoolGetClient();
 $branchSet = getDolGlobalInt('SCHOOL_CHAMILO_BRANCH_ID');
 $branchSeen = false;
@@ -153,7 +153,7 @@ if ($branchSet > 0 && !$branchSeen) {
 print '</select></td></tr>';
 $keyRole = getDolGlobalString('SCHOOL_CHAMILO_KEY_ROLE');
 $roleLabels = array('admin' => 'SchoolKeyRoleAdmin', 'session_manager' => 'SchoolKeyRoleSessionManager', 'other' => 'SchoolKeyRoleOther');
-print '<tr class="oddeven"><td>'.$langs->trans('SchoolKeyRole').'<br><span class="opacitymedium">'.$langs->trans('SchoolKeyRoleHelp').'</span></td><td>'.(isset($roleLabels[$keyRole]) ? $langs->trans($roleLabels[$keyRole]) : '<span class="opacitymedium">'.$langs->trans('SchoolKeyRoleUnknown').'</span>').'</td></tr>';
+print '<tr class="oddeven"><td>'.$langs->trans('SchoolKeyRole').''.schoolHelp($langs->trans('SchoolKeyRoleHelp'), 'span', true).'</td><td>'.(isset($roleLabels[$keyRole]) ? $langs->trans($roleLabels[$keyRole]) : '<span class="opacitymedium">'.$langs->trans('SchoolKeyRoleUnknown').'</span>').'</td></tr>';
 print '</table>';
 print '<div class="center"><input type="submit" class="button button-save" value="'.dol_escape_htmltag($langs->trans('Save')).'"></div>';
 print '</form>';
@@ -178,6 +178,8 @@ foreach (array_keys(ChamiloSetup::requiredFields()) as $const) {
 }
 print dol_escape_htmltag(implode('  ', $ids)).'</td></tr>';
 print '</table>';
+
+schoolHelpToggle();
 
 llxFooter();
 $db->close();

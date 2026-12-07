@@ -101,7 +101,7 @@ if ($action === 'invoice' && $selected) {
 	}
 }
 
-llxHeader('', $langs->trans('SchoolBilling'));
+llxHeader('', $langs->trans('SchoolBilling'), '', '', 0, 0, '', array(SCHOOL_CSS));
 print load_fiche_titre($langs->trans($activity ? 'SchoolInvoiceActivity' : 'SchoolBilling').($activity ? ' : '.dol_escape_htmltag($activity->label) : ''), $activity ? '<a href="'.dol_buildpath('/chamilo/class_card.php', 1).'?id='.((int) $activity->fk_class).'&mainmenu=chamilo&leftmenu=schoolclasses">'.dol_escape_htmltag($activity->class_label).'</a>' : '', 'fa-file-invoice');
 
 // ---- Result
@@ -115,7 +115,7 @@ if ($result !== null) {
 			$so->fetch((int) $socId);
 			print '<tr class="oddeven"><td><a href="'.DOL_URL_ROOT.'/societe/card.php?socid='.((int) $socId).'">'.dol_escape_htmltag($so->name).'</a></td><td><a href="'.DOL_URL_ROOT.'/compta/facture/card.php?id='.((int) $factureId).'">'.img_picto('', 'bill', 'class="pictofixedwidth"').dol_escape_htmltag($f->ref).'</a> <span class="opacitymedium">('.$langs->trans('BillShortStatusDraft').')</span></td><td class="right">'.$money((float) $f->total_ht).'</td></tr>';
 		}
-		print '</table><div class="opacitymedium">'.$langs->trans('SchoolInvoicesDraftHelp').'</div>';
+		print '</table>'.schoolHelp($langs->trans('SchoolInvoicesDraftHelp'), 'div');
 	} else {
 		print '<div class="warning">'.$langs->trans('SchoolNothingInvoiced').'</div>';
 	}
@@ -123,6 +123,7 @@ if ($result !== null) {
 		print '<br><div class="error">'.$langs->trans('SchoolInvoicesFailed').'<br>'.implode('<br>', array_map('dol_escape_htmltag', $result['errors'])).'</div>';
 	}
 	print '<br><a class="butAction" href="'.dol_escape_htmltag($here).'">'.$langs->trans('SchoolContinue').'</a>';
+	schoolHelpToggle();
 	llxFooter();
 	$db->close();
 	exit;
@@ -131,7 +132,7 @@ if ($result !== null) {
 // ---- Step 2: review
 if ($action === 'review' && $selected) {
 	$plan = $billing->plan(array_values($selected), $overrides);
-	print '<div class="opacitymedium">'.$langs->trans('SchoolReviewHelp').'</div><br>';
+	print schoolHelp($langs->trans('SchoolReviewHelp'));
 	if ($plan['errors']) {
 		print '<div class="error">'.implode('<br>', array_map('dol_escape_htmltag', array_map($translateError, $plan['errors']))).'</div><br>';
 	}
@@ -154,7 +155,7 @@ if ($action === 'review' && $selected) {
 	}
 	if ($multi) {
 		print load_fiche_titre($langs->trans('SchoolSharesToSet'), '', '');
-		print '<div class="opacitymedium">'.$langs->trans('SchoolSharesHelp').'</div><table class="noborder centpercent"><tr class="liste_titre"><td>'.$langs->trans('SchoolStudent').'</td><td>'.$langs->trans('SchoolPayerShare').'</td></tr>';
+		print schoolHelp($langs->trans('SchoolSharesHelp'), 'div').'<table class="noborder centpercent"><tr class="liste_titre"><td>'.$langs->trans('SchoolStudent').'</td><td>'.$langs->trans('SchoolPayerShare').'</td></tr>';
 		foreach ($multi as $studentId => $m) {
 			$proposed = $overrides[$studentId] ?? $billing->proposedShares($studentId);
 			print '<tr class="oddeven"><td>'.dol_escape_htmltag($m['name']).'</td><td>';
@@ -163,7 +164,7 @@ if ($action === 'review' && $selected) {
 			}
 			print '</td></tr>';
 		}
-		print '</table><div class="opacitymedium">'.$langs->trans('SchoolSharesRemembered').'</div><br>';
+		print '</table>'.schoolHelp($langs->trans('SchoolSharesRemembered')).'';
 	}
 
 	print load_fiche_titre($langs->trans('SchoolInvoicesToCreate'), '', '');
@@ -187,13 +188,14 @@ if ($action === 'review' && $selected) {
 		print '<button type="submit" class="button button-save" name="action" value="invoice">'.$langs->trans('SchoolCreateDraftInvoices', count($plan['invoices'])).'</button> ';
 	}
 	print '<a class="button button-cancel" href="'.dol_escape_htmltag($here).'">'.$langs->trans('Cancel').'</a></div></form>';
+	schoolHelpToggle();
 	llxFooter();
 	$db->close();
 	exit;
 }
 
 // ---- Step 1: choose
-print '<div class="opacitymedium">'.$langs->trans($activity ? 'SchoolChooseParticipantsHelp' : 'SchoolChooseEnrolmentsHelp').'</div><br>';
+print schoolHelp($langs->trans($activity ? 'SchoolChooseParticipantsHelp' : 'SchoolChooseEnrolmentsHelp'));
 if ($activity) {
 	print '<div>'.$langs->trans('SchoolActivityPrice').' : <b>'.$money((float) ($items[0]['amount'] ?? $activity->unit_price)).'</b> &mdash; '.dol_print_date($db->jdate($activity->date_activity), 'day').'</div><br>';
 }
@@ -245,6 +247,8 @@ if ($nb > 0) {
 	print '<br><div class="center"><input type="submit" class="button" value="'.dol_escape_htmltag($langs->trans('SchoolReview')).'"></div>';
 }
 print '</form>';
+
+schoolHelpToggle();
 
 llxFooter();
 $db->close();

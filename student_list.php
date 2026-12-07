@@ -52,8 +52,9 @@ if (GETPOST('action', 'aZ09') === 'importchamilo') {
 
 $search = trim(GETPOST('search', 'alphanohtml'));
 
-llxHeader('', $langs->trans('SchoolStudents'));
+llxHeader('', $langs->trans('SchoolStudents'), '', '', 0, 0, '', array(SCHOOL_CSS));
 print load_fiche_titre($langs->trans('SchoolStudents'), '', 'fa-user-graduate');
+print schoolHelp($langs->trans('SchoolStudentsHelp'));
 
 print '<form method="GET" action="'.dol_escape_htmltag($_SERVER['PHP_SELF']).'" class="inline-block"><input type="hidden" name="mainmenu" value="chamilo"><input type="hidden" name="leftmenu" value="schoolstudents">';
 print '<input type="text" name="search" value="'.dol_escape_htmltag($search).'" placeholder="'.dol_escape_htmltag($langs->trans('Search')).'"> <input type="submit" class="button" value="'.dol_escape_htmltag($langs->trans('Search')).'"></form> ';
@@ -115,6 +116,8 @@ if ($nb === 0) {
 }
 print '</table>';
 print schoolPager($_SERVER['PHP_SELF'], $pgQuery, $total, $pg['limit'], $pg['page']);
+
+schoolHelpToggle();
 
 llxFooter();
 $db->close();

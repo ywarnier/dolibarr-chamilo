@@ -411,3 +411,10 @@ SchoolKeyRoleAdmin=Administrator
 SchoolKeyRoleSessionManager=Session manager (read only)
 SchoolKeyRoleOther=Not an administrator
 SchoolKeyRoleUnknown=Not known yet: test the connection
+
+# Orders and contextual help
+SchoolHelpToggle=Näita või peida selle lehe selgitused
+SchoolHomeHelp=See leht on kooli töölaud. See näitab, kui palju õpilasi, õpetajaid ja lapsevanemaid on aktiivsed, kui palju on kursusi ja sessioone ning kuidas need kuude lõikes muutuvad, samuti Chamilo sünkroonimise seisu. Vaadake seda esimesena: kasvav ebaõnnestunud tööde järjekord tähendab, et midagi Dolibarri ja Chamilo vahel vajab tähelepanu. Vasakpoolne menüü viib ülejäänu juurde: inimesed, õpetamine, arveldus ja tööriistad mõlema süsteemi kooskõlas hoidmiseks.
+SchoolStudentsHelp=Õpilane on isik, kes osaleb kursustel. Õpilasi hoitakse siin, mitte Dolibarri kolmandate osapooltena, sest laps ei ole see, kes maksab: kolmandad osapooled on lapsevanemad ja arved esitatakse neile. Õpilase loomisel luuakse ka konto Chamilos, kus õpe toimub. Avage õpilane, et siduda lapsevanemad, määrata kes maksab ja millises osas, ning registreerida õpilane kursustele ja sessioonidele.
+SchoolCoursesHelp=Kursused on Chamilos õpetatav kataloog. Iga kursus muutub Dolibarris teenuseks, seega võib sellel olla hind ning seda saab arvega esitada või tellida. Seda nimekirja on vaja kursuste hindade määramiseks ja iga kursuse õpetajate lisamiseks. Uute kursuste toomiseks importige kursused Chamilost; hind kirjutatakse tagasi Chamilosse e-poe jaoks.
+SchoolSessionsHelp=Sessioon on kursus (või mitu), mida antakse teatud perioodil, oma hinna ja oma gruppidega. Registreeringud, tunniplaan, ruumid ja kohalolek sõltuvad sessioonidest. Sessioone on vaja õppeperioodi müümiseks ja tunniplaani täitmiseks. Siin loodud sessioon luuakse ka Chamilos ning imporditud sessioonid ilmuvad pärast importi.

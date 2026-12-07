@@ -420,3 +420,10 @@ SchoolKeyRoleAdmin=Administrator
 SchoolKeyRoleSessionManager=Session manager (read only)
 SchoolKeyRoleOther=Not an administrator
 SchoolKeyRoleUnknown=Not known yet: test the connection
+
+# Orders and contextual help
+SchoolHelpToggle=Diskouez pe kuzhat displegadennoù ar bajenn-mañ
+SchoolHomeHelp=Ar bajenn-mañ eo taolenn-vourzh ar skol. Diskouez a ra pet skolaer, kelenner ha kerent a zo oberiant, pet kentel ha estez a zo ha penaos e cheñchont miz ha miz, hag ivez stad ar sinkronekadur gant Chamilo. Sellit outi da gentañ: ma kresk renk al labourioù c'hwitet e talv eo ret deoc'h reiñ pled d'un dra bennak etre Dolibarr ha Chamilo. Ar meuziad a-gleiz a ro an hollad all: tud, deskadurezh, fakturiñ hag an ostilhoù evit derc'hel an div reizhiad e glad.
+SchoolStudentsHelp=Un skolaer zo ur person a heuilh kentelioù. Ar skolidi a vez miret amañ, ha n'int ket tredanvezidi Dolibarr, rak ar bugel n'eo ket an hini a baee: ar gerent eo an tredanvezidi hag int a resev ar fakturennoù. Krouiñ ur skolaer a grou ivez ur gont e Chamilo, el lec'h ma vez graet an deskadurezh. Digorit ur skolaer evit liammañ ar gerent, lavaret piv a baee hag e pe ranngad, ha enskrivañ ar skolaer er c'hentelioù hag an estezioù.
+SchoolCoursesHelp=Ar c'hentelioù eo ar c'hatalog a vez kelennet e Chamilo. Pep hini a zeu da vezañ ur servij e Dolibarr, setu e c'hall kaout ur priz ha bezañ fakturet pe urzhiet. Ret eo deoc'h kaout ar roll-mañ evit lakaat priz d'ar c'hentelioù ha reiñ e gelennerien da bep kentel. Enporzhiit ar c'hentelioù eus Chamilo evit degas re nevez; ar priz a vez skrivet en-dro e Chamilo evit ar stal en linenn.
+SchoolSessionsHelp=Un estez zo ur c'hentel (pe meur a hini) kelennet a-hed ur prantad, gant e briz hag e strolladoù dezhañ. An enskrivadurioù, an daolenn-eur, ar saloù hag ar presañs a ya gant an estezioù. Ret eo deoc'h kaout estezioù evit gwerzhañ ur prantad deskadurezh ha leuniañ un daolenn-eur. Un estez krouet amañ a vez krouet e Chamilo ivez, hag an hini enporzhiet a zeu war wel goude un enporzhiadur.

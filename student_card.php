@@ -115,22 +115,23 @@ $formOpen = static function (string $act, array $hidden = array()) use ($id): st
 // ---- Creation form
 if (!$student) {
 	schoolRequireRight('write');
-	llxHeader('', $langs->trans('SchoolNewStudent'));
+	llxHeader('', $langs->trans('SchoolNewStudent'), '', '', 0, 0, '', array(SCHOOL_CSS));
 	print load_fiche_titre($langs->trans('SchoolNewStudent'), '', 'fa-user-graduate');
 	print '<form method="POST" action="'.dol_escape_htmltag($_SERVER['PHP_SELF']).'"><input type="hidden" name="token" value="'.newToken().'"><input type="hidden" name="action" value="add">';
 	print '<table class="border centpercent">';
 	print '<tr><td class="titlefieldcreate fieldrequired">'.$langs->trans('Firstname').'</td><td><input type="text" name="firstname" value="'.dol_escape_htmltag(GETPOST('firstname', 'alphanohtml')).'" required></td></tr>';
 	print '<tr><td class="fieldrequired">'.$langs->trans('Lastname').'</td><td><input type="text" name="lastname" value="'.dol_escape_htmltag(GETPOST('lastname', 'alphanohtml')).'" required></td></tr>';
 	print '<tr><td>'.$langs->trans('SchoolBirthdate').'</td><td><input type="date" name="birthdate" value="'.dol_escape_htmltag(GETPOST('birthdate', 'alphanohtml')).'"></td></tr>';
-	print '<tr><td>'.$langs->trans('Email').'</td><td><input type="text" class="minwidth300" name="email" value="'.dol_escape_htmltag(GETPOST('email', 'alphanohtml')).'"> <span class="opacitymedium">'.$langs->trans('SchoolStudentEmailHelp').'</span></td></tr>';
+	print '<tr><td>'.$langs->trans('Email').'</td><td><input type="text" class="minwidth300" name="email" value="'.dol_escape_htmltag(GETPOST('email', 'alphanohtml')).'"> '.schoolHelp($langs->trans('SchoolStudentEmailHelp'), 'span').'</td></tr>';
 	print '</table><div class="center"><input type="submit" class="button button-save" value="'.dol_escape_htmltag($langs->trans('Create')).'"> <a class="button button-cancel" href="'.dol_escape_htmltag($listUrl).'">'.$langs->trans('Cancel').'</a></div></form>';
+	schoolHelpToggle();
 	llxFooter();
 	$db->close();
 	exit;
 }
 
 // ---- Card
-llxHeader('', $student->ref.' '.$student->firstname.' '.$student->lastname);
+llxHeader('', $student->ref.' '.$student->firstname.' '.$student->lastname, '', '', 0, 0, '', array(SCHOOL_CSS));
 print load_fiche_titre($student->ref.' &mdash; '.dol_escape_htmltag($student->firstname.' '.$student->lastname), '<a href="'.dol_escape_htmltag($listUrl).'">'.$langs->trans('BackToList').'</a>', 'fa-user-graduate');
 
 // Student
@@ -140,8 +141,8 @@ $dis = $canWrite ? '' : ' disabled';
 print '<tr><td class="titlefield fieldrequired">'.$langs->trans('Firstname').'</td><td><input type="text" name="firstname" value="'.dol_escape_htmltag($student->firstname).'" required'.$dis.'></td></tr>';
 print '<tr><td class="fieldrequired">'.$langs->trans('Lastname').'</td><td><input type="text" name="lastname" value="'.dol_escape_htmltag($student->lastname).'" required'.$dis.'></td></tr>';
 print '<tr><td>'.$langs->trans('SchoolBirthdate').'</td><td><input type="date" name="birthdate" value="'.($student->birthdate ? dol_print_date($db->jdate($student->birthdate), '%Y-%m-%d') : '').'"'.$dis.'></td></tr>';
-print '<tr><td>'.$langs->trans('Email').'</td><td><input type="text" class="minwidth300" name="email" value="'.dol_escape_htmltag((string) $student->email).'"'.$dis.'> <span class="opacitymedium">'.$langs->trans('SchoolStudentEmailHelp').'</span></td></tr>';
-print '<tr><td>'.$langs->trans('SchoolActive').'</td><td><input type="checkbox" name="active" value="1"'.((int) $student->status === 1 ? ' checked' : '').$dis.'> <span class="opacitymedium">'.$langs->trans('SchoolActiveHelp').'</span></td></tr>';
+print '<tr><td>'.$langs->trans('Email').'</td><td><input type="text" class="minwidth300" name="email" value="'.dol_escape_htmltag((string) $student->email).'"'.$dis.'> '.schoolHelp($langs->trans('SchoolStudentEmailHelp'), 'span').'</td></tr>';
+print '<tr><td>'.$langs->trans('SchoolActive').'</td><td><input type="checkbox" name="active" value="1"'.((int) $student->status === 1 ? ' checked' : '').$dis.'> '.schoolHelp($langs->trans('SchoolActiveHelp'), 'span').'</td></tr>';
 print '<tr><td>'.$langs->trans('SchoolChamiloAccount').'</td><td>';
 if ($student->chamilo_user_id) {
 	print dol_escape_htmltag((string) $student->chamilo_username).' <span class="opacitymedium">#'.((int) $student->chamilo_user_id).'</span> &mdash; ';
@@ -167,7 +168,7 @@ if ($canWrite) {
 
 // Parents
 print '<br>'.load_fiche_titre($langs->trans('SchoolParents'), '', '');
-print '<div class="opacitymedium">'.$langs->trans('SchoolParentsHelp').'</div><br>';
+print schoolHelp($langs->trans('SchoolParentsHelp'));
 print '<table class="noborder centpercent"><tr class="liste_titre"><td>'.$langs->trans('ThirdParty').'</td><td>'.$langs->trans('Contact').'</td><td>'.$langs->trans('SchoolRelation').'</td><td>'.$langs->trans('SchoolPayer').'</td><td>'.$langs->trans('SchoolPayerShare').'</td><td>'.$langs->trans('SchoolFollowsInChamilo').'</td><td></td></tr>';
 $pq = $db->query("SELECT sp.*, s.nom FROM {$P}chamilo_student_parent AS sp INNER JOIN {$P}societe AS s ON s.rowid = sp.fk_soc WHERE sp.fk_student = {$id} ORDER BY sp.is_payer DESC, s.nom");
 $nbp = 0;
@@ -217,7 +218,7 @@ if ($canWrite) {
 }
 if ($canWrite) {
 	print '<br>'.$formOpen('addparent').$parentSelect.' <input type="submit" class="button" value="'.dol_escape_htmltag($langs->trans('SchoolAddParent')).'"></form>';
-	print ' <span class="opacitymedium">'.$langs->trans('SchoolAddParentHelp').'</span>';
+	print ' '.schoolHelp($langs->trans('SchoolAddParentHelp'), 'span').'';
 }
 
 // Enrolments
@@ -287,6 +288,8 @@ if ($attRows) {
 } else {
 	print '<div class="opacitymedium">'.$langs->trans('SchoolNoAttendanceYet').'</div>';
 }
+
+schoolHelpToggle();
 
 llxFooter();
 $db->close();

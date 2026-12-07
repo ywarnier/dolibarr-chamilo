@@ -1,0 +1,34 @@
+/* Explanations longer than 12 words are hidden until the "?" button of the page is clicked. */
+.school-help {
+	display: none;
+}
+
+.school-show-help p.school-help,
+.school-show-help div.school-help,
+.school-show-help ul.school-help {
+	display: block;
+}
+
+.school-show-help span.school-help,
+.school-show-help br.school-help {
+	display: inline;
+}
+
+button.school-help-toggle {
+	background: none;
+	border: 0;
+	cursor: pointer;
+	font-size: 1.4em;
+	padding: 0 0.3em;
+	color: inherit;
+}
+
+button.school-help-toggle[aria-pressed="true"] {
+	color: var(--colortextlink, #0b5ed7);
+}
+
+button.school-help-toggle-fixed {
+	position: absolute;
+	top: 0.5em;
+	right: 1em;
+}

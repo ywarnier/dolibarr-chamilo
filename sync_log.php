@@ -74,9 +74,9 @@ $post = static function (string $act, string $label, array $extra = array(), str
 	return $html.'<input type="submit" class="'.$class.'" value="'.dol_escape_htmltag($label).'"></form>';
 };
 
-llxHeader('', $langs->trans('SchoolSyncLog'));
+llxHeader('', $langs->trans('SchoolSyncLog'), '', '', 0, 0, '', array(SCHOOL_CSS));
 print load_fiche_titre($langs->trans('SchoolSyncLog'), '', 'fa-sync');
-print '<div class="opacitymedium">'.$langs->trans('SchoolSyncLogHelp', getDolGlobalInt('SCHOOL_LOG_KEEP_DAYS', 30)).'</div><br>';
+print schoolHelp($langs->trans('SchoolSyncLogHelp', getDolGlobalInt('SCHOOL_LOG_KEEP_DAYS', 30)));
 if (schoolGetClient() === null) {
 	print '<div class="warning">'.$langs->trans('SchoolNotConfigured').'</div><br>';
 }
@@ -148,6 +148,8 @@ if ($pages > 1) {
 	}
 	print '</div>';
 }
+
+schoolHelpToggle();
 
 llxFooter();
 $db->close();

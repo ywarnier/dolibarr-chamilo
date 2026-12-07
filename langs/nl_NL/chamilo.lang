@@ -420,3 +420,10 @@ SchoolKeyRoleAdmin=Administrator
 SchoolKeyRoleSessionManager=Session manager (read only)
 SchoolKeyRoleOther=Not an administrator
 SchoolKeyRoleUnknown=Not known yet: test the connection
+
+# Orders and contextual help
+SchoolHelpToggle=De uitleg van deze pagina tonen of verbergen
+SchoolHomeHelp=Deze pagina is het dashboard van de school. Het toont hoeveel leerlingen, docenten en ouders actief zijn, hoeveel cursussen en sessies er zijn en hoe die zich maand na maand ontwikkelen, en de status van de synchronisatie met Chamilo. Kijk hier eerst: een groeiende wachtrij van mislukte taken betekent dat er tussen Dolibarr en Chamilo iets uw aandacht nodig heeft. Het menu links geeft toegang tot de rest: personen, onderwijs, facturatie en de hulpmiddelen om beide systemen op elkaar af te stemmen.
+SchoolStudentsHelp=Een leerling is een persoon die cursussen volgt. Leerlingen worden hier bewaard en niet als Dolibarr-derde partijen, omdat een kind niet degene is die betaalt: de ouders zijn de derde partijen en krijgen de factuur. Een leerling aanmaken maakt ook het account in Chamilo aan, waar het onderwijs plaatsvindt. Open een leerling om de ouders te koppelen, aan te geven wie betaalt en in welke verhouding, en de leerling in te schrijven voor cursussen en sessies.
+SchoolCoursesHelp=De cursussen vormen de catalogus van wat in Chamilo wordt gegeven. Elke cursus wordt een dienst in Dolibarr, zodat er een prijs aan kan hangen en hij gefactureerd of besteld kan worden. U hebt deze lijst nodig om de cursussen een prijs te geven en elke cursus zijn docenten toe te wijzen. Importeer de cursussen uit Chamilo om nieuwe binnen te halen; de prijs wordt teruggeschreven naar Chamilo voor de webshop.
+SchoolSessionsHelp=Een sessie is een cursus (of meerdere) die gedurende een periode wordt gegeven, met een eigen prijs en eigen groepen. De inschrijvingen, het rooster, de lokalen en de aanwezigheid hangen allemaal aan sessies. U hebt sessies nodig om een onderwijsperiode te verkopen en een rooster te vullen. Een sessie die hier wordt aangemaakt, wordt ook in Chamilo aangemaakt; geïmporteerde sessies verschijnen na een import.

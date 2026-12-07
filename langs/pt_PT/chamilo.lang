@@ -420,3 +420,10 @@ SchoolKeyRoleAdmin=Administrator
 SchoolKeyRoleSessionManager=Session manager (read only)
 SchoolKeyRoleOther=Not an administrator
 SchoolKeyRoleUnknown=Not known yet: test the connection
+
+# Orders and contextual help
+SchoolHelpToggle=Mostrar ou ocultar as explicações desta página
+SchoolHomeHelp=Esta página é o painel de controlo da escola. Mostra quantos alunos, professores e pais estão ativos, quantos cursos e sessões existem e como evoluem de mês para mês, bem como o estado da sincronização com o Chamilo. Consulte-a em primeiro lugar: uma fila crescente de tarefas falhadas significa que algo entre o Dolibarr e o Chamilo requer a sua atenção. O menu à esquerda disponibiliza o resto: pessoas, ensino, faturação e as ferramentas para manter os dois sistemas em concordância.
+SchoolStudentsHelp=Um aluno é uma pessoa que frequenta cursos. Os alunos são guardados aqui e não como terceiros do Dolibarr, porque uma criança não é quem paga: os pais são os terceiros e são eles que recebem a fatura. Ao criar um aluno, cria-se também a conta no Chamilo, onde decorre o ensino. Abra um aluno para associar os pais, indicar quem paga e em que proporção, e inscrever o aluno em cursos e sessões.
+SchoolCoursesHelp=Os cursos são o catálogo lecionado no Chamilo. Cada um torna-se um serviço no Dolibarr, para poder ter um preço e ser faturado ou encomendado. Precisa desta lista para definir o preço dos cursos e atribuir os professores a cada curso. Importe os cursos do Chamilo para trazer os novos; o preço é gravado de volta no Chamilo para a loja online.
+SchoolSessionsHelp=Uma sessão é um curso (ou vários) lecionado durante um período, com o seu próprio preço e os seus próprios grupos. As inscrições, o horário, as salas e a assiduidade dependem das sessões. Precisa das sessões para vender um período de ensino e para preencher um horário. Uma sessão criada aqui é também criada no Chamilo, e as importadas aparecem após uma importação.

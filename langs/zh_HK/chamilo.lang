@@ -420,3 +420,10 @@ SchoolKeyRoleAdmin=Administrator
 SchoolKeyRoleSessionManager=Session manager (read only)
 SchoolKeyRoleOther=Not an administrator
 SchoolKeyRoleUnknown=Not known yet: test the connection
+
+# Orders and contextual help
+SchoolHelpToggle=顯示或隱藏此頁面的說明
+SchoolHomeHelp=此頁面是學校的儀表板。它顯示有多少學生、教師和家長處於啟用狀態，有多少課程和課程梯次，以及這些數字逐月的變化，並顯示與 Chamilo 的同步狀態。請優先查看此頁面：若失敗的工作佇列持續增加，表示 Dolibarr 與 Chamilo 之間有需要您注意的問題。左側選單提供其餘功能：人員、教學、帳單，以及讓兩個系統保持一致的工具。
+SchoolStudentsHelp=學生是修讀課程的人。學生保存在此處，而不是作為 Dolibarr 的第三方，因為孩子並不是付款人：家長才是第三方，並收到帳單。建立學生時也會在 Chamilo 建立帳號，教學就在 Chamilo 進行。開啟學生資料即可連結家長、指定由誰付款及付款比例，並讓學生報名課程和梯次。
+SchoolCoursesHelp=課程是在 Chamilo 授課的目錄。每個課程在 Dolibarr 中都會成為一項服務，因此可以設定價格，並可開立發票或建立訂單。您需要此清單來為課程定價，並為每門課程指派教師。從 Chamilo 匯入課程即可帶入新課程；價格會寫回 Chamilo，供線上商店使用。
+SchoolSessionsHelp=梯次是在一段期間內開設的一門（或多門）課程，有自己的價格和分組。報名、課表、教室和出席紀錄都依附於梯次。您需要梯次來銷售一段教學期間並安排課表。在此建立的梯次也會在 Chamilo 建立，匯入的梯次則會在匯入後出現。

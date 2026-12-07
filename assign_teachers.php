@@ -97,9 +97,9 @@ if (GETPOST('action', 'aZ09') === 'save') {
 	exit;
 }
 
-llxHeader('', $langs->trans($kind === 'course' ? 'SchoolCourseTeachers' : 'SchoolSessionCoaches'));
+llxHeader('', $langs->trans($kind === 'course' ? 'SchoolCourseTeachers' : 'SchoolSessionCoaches'), '', '', 0, 0, '', array(SCHOOL_CSS));
 print load_fiche_titre($langs->trans($kind === 'course' ? 'SchoolCourseTeachers' : 'SchoolSessionCoaches').' : '.dol_escape_htmltag($title), '', 'fa-chalkboard-teacher');
-print '<div class="opacitymedium">'.$langs->trans($kind === 'course' ? 'SchoolCourseTeachersHelp' : 'SchoolSessionCoachesHelp').'</div><br>';
+print schoolHelp($langs->trans($kind === 'course' ? 'SchoolCourseTeachersHelp' : 'SchoolSessionCoachesHelp'));
 
 if (!$teachers) {
 	print '<div class="warning">'.$langs->trans('SchoolNoTeacherYet').' <a href="'.dol_buildpath('/chamilo/teacher_list.php', 1).'?mainmenu=chamilo&leftmenu=schoolteachers">'.$langs->trans('SchoolTeachers').'</a></div>';
@@ -121,6 +121,8 @@ if (!$teachers) {
 	print '</table>';
 	print '<div class="center"><input type="submit" class="button button-save" value="'.dol_escape_htmltag($langs->trans('Save')).'"> <a class="button button-cancel" href="'.dol_escape_htmltag($backUrl).'">'.$langs->trans('Cancel').'</a></div></form>';
 }
+
+schoolHelpToggle();
 
 llxFooter();
 $db->close();

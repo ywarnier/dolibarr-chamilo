@@ -76,9 +76,9 @@ if (in_array($action, array('add', 'save', 'remove', 'import', 'syncnow'), true)
 	exit;
 }
 
-llxHeader('', $langs->trans('SchoolBranches'));
+llxHeader('', $langs->trans('SchoolBranches'), '', '', 0, 0, '', array(SCHOOL_CSS));
 print load_fiche_titre($langs->trans('SchoolBranches'), '', 'fa-building');
-print '<div class="opacitymedium">'.$langs->trans('SchoolBranchesHelp').'</div><br>';
+print schoolHelp($langs->trans('SchoolBranchesHelp'));
 
 $post = static function (string $act, string $label, string $class = 'button') use ($self): string {
 	return '<form method="POST" action="'.dol_escape_htmltag($self).'" class="inline-block"><input type="hidden" name="token" value="'.newToken().'"><input type="hidden" name="action" value="'.$act.'"><input type="submit" class="'.$class.'" value="'.dol_escape_htmltag($label).'"></form> ';
@@ -135,6 +135,8 @@ if ($canWrite) {
 	print '<tr><td>'.$langs->trans('Phone').'</td><td><input type="text" name="admin_phone"></td></tr></table>';
 	print '<div class="center"><input type="submit" class="button button-save" value="'.dol_escape_htmltag($langs->trans('Create')).'"></div></form>';
 }
+
+schoolHelpToggle();
 
 llxFooter();
 $db->close();

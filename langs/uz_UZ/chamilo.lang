@@ -411,3 +411,10 @@ SchoolKeyRoleAdmin=Administrator
 SchoolKeyRoleSessionManager=Session manager (read only)
 SchoolKeyRoleOther=Not an administrator
 SchoolKeyRoleUnknown=Not known yet: test the connection
+
+# Orders and contextual help
+SchoolHelpToggle=Ushbu sahifa izohlarini ko'rsatish yoki yashirish
+SchoolHomeHelp=Ushbu sahifa maktabning boshqaruv paneli hisoblanadi. U nechta faol o'quvchi, o'qituvchi va ota-ona borligini, nechta kurs va sessiya mavjudligini hamda ularning oy-ba-oy o'zgarishini, shuningdek Chamilo bilan sinxronlash holatini ko'rsatadi. Avvalo shu sahifaga qarang: muvaffaqiyatsiz topshiriqlar navbatining o'sishi Dolibarr va Chamilo o'rtasida e'tiboringizni talab qiladigan muammo borligini bildiradi. Chap tomondagi menyuda qolganlari bor: odamlar, o'qitish, hisob-kitob va ikkala tizimni bir-biriga moslab turish vositalari.
+SchoolStudentsHelp=O'quvchi kurslarda o'qiydigan shaxsdir. O'quvchilar Dolibarr uchinchi tomonlari sifatida emas, shu yerda saqlanadi, chunki bola to'lovchi emas: uchinchi tomonlar ota-onalar bo'lib, ularga hisob-faktura yuboriladi. O'quvchi yaratilganda Chamilo'da ham hisob yaratiladi, o'qitish o'sha yerda amalga oshadi. Ota-onalarni bog'lash, kim va qancha ulushda to'lashini belgilash hamda o'quvchini kurslar va sessiyalarga yozish uchun o'quvchini oching.
+SchoolCoursesHelp=Kurslar Chamilo'da o'tiladigan katalogdir. Har bir kurs Dolibarr'da xizmatga aylanadi, shuning uchun uning narxi bo'lishi va u bo'yicha hisob-faktura yoki buyurtma rasmiylashtirilishi mumkin. Kurslarga narx qo'yish va har bir kursga o'qituvchilarni tayinlash uchun bu ro'yxat kerak. Yangi kurslarni olib kelish uchun kurslarni Chamilo'dan import qiling; narx onlayn do'kon uchun Chamilo'ga qayta yoziladi.
+SchoolSessionsHelp=Sessiya - ma'lum bir davr mobaynida o'tiladigan kurs (yoki bir nechta kurs) bo'lib, o'z narxi va o'z guruhlariga ega. Ro'yxatga olishlar, jadval, xonalar va davomat sessiyalarga bog'liq. O'qitish davrini sotish va dars jadvalini to'ldirish uchun sessiyalar kerak. Bu yerda yaratilgan sessiya Chamilo'da ham yaratiladi, import qilinganlari esa importdan keyin paydo bo'ladi.

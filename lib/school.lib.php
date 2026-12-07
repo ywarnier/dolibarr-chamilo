@@ -46,6 +46,56 @@ function schoolStartPage(): void
 	schoolRequireRight('read');
 }
 
+/** Stylesheet of the module, to give to llxHeader(). */
+const SCHOOL_CSS = '/chamilo/css/chamilo.css';
+
+/**
+ * An explanation, as opposed to a label, a warning or a report. Longer than 12 words it is hidden until the "?" button of
+ * the page is clicked; shorter, it stays visible. A warning, an error or a confirmation is not an explanation: print it
+ * as such, not with this function.
+ *
+ * @param string $html  Text (already escaped or translated)
+ * @param string $tag   Element: p, div or span
+ * @param bool   $break For a span put after a field: also hide (or print) the line break before it
+ * @return string HTML
+ */
+function schoolHelp(string $html, string $tag = 'p', bool $break = false): string
+{
+	global $schoolHelpCount;
+	$long = schoolWordCount($html) > 12;
+	if ($long) {
+		$schoolHelpCount = (int) $schoolHelpCount + 1;
+	}
+	$class = 'opacitymedium'.($long ? ' school-help' : '');
+	return ($break ? '<br'.($long ? ' class="school-help"' : '').'>' : '').'<'.$tag.' class="'.$class.'">'.$html.'</'.$tag.'>';
+}
+
+/**
+ * The "?" button that shows and hides the explanations of the page, at the right of its title bar. Call it before
+ * llxFooter(). Nothing is printed when the page has no hidden explanation.
+ */
+function schoolHelpToggle(): void
+{
+	global $schoolHelpCount, $langs;
+	if ((int) $schoolHelpCount <= 0) {
+		return;
+	}
+	$label = $langs->transnoentities('SchoolHelpToggle');
+	$config = array('label' => $label, 'icon' => img_picto($label, 'fa-question-circle', 'class="valignmiddle"'));
+	print '<script nonce="'.dol_escape_htmltag(getNonce()).'">(function () {';
+	print 'var cfg = '.json_encode($config, JSON_HEX_TAG | JSON_HEX_AMP).';';
+	print 'var button = document.createElement("button");';
+	print 'button.type = "button"; button.className = "school-help-toggle"; button.title = cfg.label; button.setAttribute("aria-label", cfg.label); button.setAttribute("aria-pressed", "false"); button.innerHTML = cfg.icon;';
+	print 'button.addEventListener("click", function () { var on = document.body.classList.toggle("school-show-help"); button.setAttribute("aria-pressed", on ? "true" : "false"); });';
+	print 'var bar = document.querySelector(".table-fiche-title");';
+	print 'if (bar && bar.rows && bar.rows.length > 0) {';
+	print 'var cell = bar.querySelector("td.col-right");';
+	print 'if (!cell) { cell = bar.rows[0].insertCell(-1); cell.className = "nobordernopadding valignmiddle right col-right"; }';
+	print 'cell.appendChild(button);';
+	print '} else { button.className += " school-help-toggle-fixed"; document.body.appendChild(button); }';
+	print '}());</script>';
+}
+
 /**
  * Refuse the page unless the user holds the right.
  *

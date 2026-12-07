@@ -411,3 +411,10 @@ SchoolKeyRoleAdmin=Administrator
 SchoolKeyRoleSessionManager=Session manager (read only)
 SchoolKeyRoleOther=Not an administrator
 SchoolKeyRoleUnknown=Not known yet: test the connection
+
+# Orders and contextual help
+SchoolHelpToggle=Prikaži ili sakrij objašnjenja ove stranice
+SchoolHomeHelp=Ova stranica je kontrolna tabla škole. Prikazuje koliko je učenika, nastavnika i roditelja aktivno, koliko ima kurseva i sesija i kako se mijenjaju iz mjeseca u mjesec, te stanje sinhronizacije s Chamilo. Pogledajte je prvu: rastući red neuspjelih zadataka znači da nešto između Dolibarr i Chamilo traži vašu pažnju. Meni s lijeve strane vodi do ostalog: osobe, nastava, naplata i alati za usklađivanje oba sistema.
+SchoolStudentsHelp=Učenik je osoba koja pohađa kurseve. Učenici se čuvaju ovdje, a ne kao Dolibarr treće strane, jer dijete nije taj koji plaća: roditelji su treće strane i njima se ispostavljaju fakture. Kreiranjem učenika kreira se i nalog u Chamilo, gdje se odvija nastava. Otvorite učenika da povežete roditelje, odredite ko plaća i u kojem omjeru, te upišete učenika na kurseve i sesije.
+SchoolCoursesHelp=Kursevi su katalog koji se predaje u Chamilo. Svaki kurs postaje usluga u Dolibarr, pa može imati cijenu i biti fakturisan ili naručen. Ova lista vam treba da odredite cijene kurseva i da svakom kursu dodijelite nastavnike. Uvezite kurseve iz Chamilo da dobijete nove; cijena se upisuje nazad u Chamilo za online prodavnicu.
+SchoolSessionsHelp=Sesija je kurs (ili više njih) koji se održava u određenom periodu, s vlastitom cijenom i grupama. Upisi, raspored, prostorije i prisustvo vezani su za sesije. Sesije su vam potrebne da prodate period nastave i popunite raspored. Sesija kreirana ovdje kreira se i u Chamilo, a uvezene se pojavljuju nakon uvoza.

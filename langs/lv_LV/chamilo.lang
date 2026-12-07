@@ -420,3 +420,10 @@ SchoolKeyRoleAdmin=Administrator
 SchoolKeyRoleSessionManager=Session manager (read only)
 SchoolKeyRoleOther=Not an administrator
 SchoolKeyRoleUnknown=Not known yet: test the connection
+
+# Orders and contextual help
+SchoolHelpToggle=Rādīt vai paslēpt paskaidrojumus par šo lapu
+SchoolHomeHelp=Šī lapa ir skolas informācijas panelis. Tajā redzams, cik skolēnu, skolotāju un vecāku ir aktīvi, cik ir kursu un sesiju un kā tie mainās mēnesi pēc mēneša, kā arī sinhronizācijas ar Chamilo stāvoklis. Apskatiet to vispirms: augoša neizdevušos darbu rinda nozīmē, ka kaut kam starp Dolibarr un Chamilo nepieciešama jūsu uzmanība. Izvēlne kreisajā pusē piedāvā pārējo: cilvēkus, mācības, rēķinu izrakstīšanu un rīkus abu sistēmu saskaņošanai.
+SchoolStudentsHelp=Skolēns ir persona, kas apmeklē kursus. Skolēni tiek glabāti šeit, nevis kā Dolibarr trešās personas, jo bērns nav tas, kas maksā: trešās personas ir vecāki, un rēķini tiek izrakstīti viņiem. Skolēna izveidošana izveido arī kontu Chamilo, kur notiek mācības. Atveriet skolēnu, lai piesaistītu vecākus, norādītu, kas maksā un kādā proporcijā, un pierakstītu skolēnu kursiem un sesijām.
+SchoolCoursesHelp=Kursi ir Chamilo pasniegtais katalogs. Katrs no tiem Dolibarr kļūst par pakalpojumu, tāpēc tam var būt cena un tam var izrakstīt rēķinu vai pasūtījumu. Šis saraksts nepieciešams, lai noteiktu kursu cenas un piešķirtu katram kursam skolotājus. Importējiet kursus no Chamilo, lai pievienotu jaunus; cena tiek ierakstīta atpakaļ Chamilo tiešsaistes veikalam.
+SchoolSessionsHelp=Sesija ir kurss (vai vairāki kursi), kas notiek noteiktā periodā, ar savu cenu un savām grupām. Pierakstīšanās, grafiks, telpas un apmeklējums ir saistīti ar sesijām. Sesijas ir nepieciešamas, lai pārdotu mācību periodu un aizpildītu stundu sarakstu. Šeit izveidota sesija tiek izveidota arī Chamilo, bet importētās sesijas parādās pēc importa.

@@ -390,6 +390,18 @@ class SchoolLogicTest extends TestCase
 		$this->assertArrayHasKey('active', schoolCompareFields(array('active' => 0), array()));
 	}
 
+	public function testWordCountTellsALabelFromAnExplanation(): void
+	{
+		$this->assertSame(0, schoolWordCount(''));
+		$this->assertSame(0, schoolWordCount('  <b></b> '));
+		$this->assertSame(2, schoolWordCount('Draft  orders'));
+		// Tags and entities do not count as words.
+		$this->assertSame(4, schoolWordCount('<a href="x y z">One</a> two&nbsp;three four'));
+		$this->assertSame(13, schoolWordCount('one two three four five six seven eight nine ten eleven twelve thirteen'));
+		// Scripts without spaces between words are one word per run of letters.
+		$this->assertSame(2, schoolWordCount('Заказ принят'));
+	}
+
 	public function testKeyRoleTellsAnAdministratorFromASessionManager(): void
 	{
 		$this->assertSame('admin', schoolKeyRoleFromRoles(array('ROLE_ADMIN', 'ROLE_USER')));

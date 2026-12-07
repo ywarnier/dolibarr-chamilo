@@ -411,3 +411,10 @@ SchoolKeyRoleAdmin=Administrator
 SchoolKeyRoleSessionManager=Session manager (read only)
 SchoolKeyRoleOther=Not an administrator
 SchoolKeyRoleUnknown=Not known yet: test the connection
+
+# Orders and contextual help
+SchoolHelpToggle=Az oldal magyarázatainak megjelenítése vagy elrejtése
+SchoolHomeHelp=Ez az oldal az iskola irányítópultja. Megmutatja, hány diák, tanár és szülő aktív, hány kurzus és szekció van, ezek hogyan alakulnak havonta, valamint a Chamilo szinkronizálás állapotát. Érdemes először ezt megnézni: a sikertelen feladatok növekvő sora azt jelenti, hogy a Dolibarr és a Chamilo között valami figyelmet igényel. A bal oldali menü a többit adja: személyek, oktatás, számlázás és a két rendszer összehangolását segítő eszközök.
+SchoolStudentsHelp=A diák olyan személy, aki kurzusokra jár. A diákokat itt tároljuk, nem Dolibarr partnerként, mert a gyermek nem az, aki fizet: a partnerek a szülők, és nekik állítunk ki számlát. A diák létrehozása a Chamiloban is létrehozza a fiókot, ahol az oktatás zajlik. Nyissa meg a diákot a szülők összekapcsolásához, annak megadásához, ki fizet és milyen arányban, valamint a diák kurzusokra és szekciókra való beiratásához.
+SchoolCoursesHelp=A kurzusok a Chamiloban oktatott katalógust alkotják. Mindegyikből szolgáltatás lesz a Dolibarrban, így lehet ára, és számlázható vagy megrendelhető. Erre a listára azért van szükség, hogy beállítsa a kurzusok árát, és megadja minden kurzus tanárait. Az újak behozatalához importálja a kurzusokat a Chamilóból; az ár visszaíródik a Chamilóba az webáruház számára.
+SchoolSessionsHelp=A szekció egy kurzus (vagy több), amelyet egy adott időszakban tartanak, saját árral és saját csoportokkal. A beiratkozások, az órarend, a termek és a jelenlét mind a szekciókhoz kötődnek. A szekciókra azért van szükség, hogy egy oktatási időszakot értékesíteni lehessen, és az órarend feltölthető legyen. Az itt létrehozott szekció a Chamiloban is létrejön, az importáltak pedig importálás után jelennek meg.

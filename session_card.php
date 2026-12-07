@@ -74,7 +74,7 @@ if (GETPOST('action', 'aZ09') === 'add') {
 	setEventMessages('', $errors, 'errors');
 }
 
-llxHeader('', $langs->trans('SchoolNewSession'));
+llxHeader('', $langs->trans('SchoolNewSession'), '', '', 0, 0, '', array(SCHOOL_CSS));
 print load_fiche_titre($langs->trans('SchoolNewSession'), '', 'fa-calendar');
 
 print '<form method="POST" action="'.dol_escape_htmltag($_SERVER['PHP_SELF']).'">';
@@ -83,7 +83,7 @@ print '<table class="border centpercent">';
 print '<tr><td class="titlefieldcreate fieldrequired">'.$langs->trans('Label').'</td><td><input type="text" class="minwidth400" name="title" value="'.dol_escape_htmltag($title).'" required></td></tr>';
 print '<tr><td class="fieldrequired">'.$langs->trans('SchoolDisplayStart').'</td><td><input type="datetime-local" name="display_start" value="'.dol_escape_htmltag($startRaw).'" required></td></tr>';
 print '<tr><td class="fieldrequired">'.$langs->trans('SchoolDisplayEnd').'</td><td><input type="datetime-local" name="display_end" value="'.dol_escape_htmltag($endRaw).'" required></td></tr>';
-print '<tr><td>'.$langs->trans('SchoolPriceHT').'</td><td><input type="text" class="width100" name="price" value="'.dol_escape_htmltag((string) GETPOST('price', 'alphanohtml')).'"> <span class="opacitymedium">'.$langs->trans('SchoolPriceHelp').'</span></td></tr>';
+print '<tr><td>'.$langs->trans('SchoolPriceHT').'</td><td><input type="text" class="width100" name="price" value="'.dol_escape_htmltag((string) GETPOST('price', 'alphanohtml')).'"> '.schoolHelp($langs->trans('SchoolPriceHelp'), 'span').'</td></tr>';
 print '<tr><td class="tdtop">'.$langs->trans('SchoolCourses').'</td><td>';
 $resql = $db->query("SELECT c.rowid, c.code, c.language, p.label FROM ".MAIN_DB_PREFIX."chamilo_course AS c INNER JOIN ".MAIN_DB_PREFIX."product AS p ON p.rowid = c.fk_product WHERE c.entity = ".((int) $conf->entity)." AND c.chamilo_id IS NOT NULL ORDER BY p.label");
 // One searchable list instead of a checkbox per course: typing filters on what is written in the option, the title and the code.
@@ -95,12 +95,14 @@ if (!$options) {
 	print '<span class="opacitymedium">'.$langs->trans('SchoolNoCourseToLink').'</span>';
 } else {
 	print Form::multiselectarray('course_ids', $options, $courseIds, 0, 0, 'minwidth500 maxwidth100p', 0, 0, '', '', $langs->trans('SchoolSearchCourses'));
-	print '<br><span class="opacitymedium">'.$langs->trans('SchoolSearchCoursesHelp').'</span>';
+	print ''.schoolHelp($langs->trans('SchoolSearchCoursesHelp'), 'span', true).'';
 }
 print '</td></tr></table>';
 print '<div class="center"><input type="submit" class="button button-save" value="'.dol_escape_htmltag($langs->trans('Create')).'"> ';
 print '<a class="button button-cancel" href="'.dol_buildpath('/chamilo/session_list.php', 1).'?mainmenu=chamilo&leftmenu=schoolsessions">'.$langs->trans('Cancel').'</a></div>';
 print '</form>';
+
+schoolHelpToggle();
 
 llxFooter();
 $db->close();

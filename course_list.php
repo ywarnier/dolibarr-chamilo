@@ -51,14 +51,15 @@ if (GETPOST('action', 'aZ09') === 'import') {
 	exit;
 }
 
-llxHeader('', $langs->trans('SchoolCourses'));
+llxHeader('', $langs->trans('SchoolCourses'), '', '', 0, 0, '', array(SCHOOL_CSS));
 print load_fiche_titre($langs->trans('SchoolCourses'), '', 'fa-book');
+print schoolHelp($langs->trans('SchoolCoursesHelp'));
 
 if ($user->hasRight('chamilo', 'sync')) {
 	print '<form method="POST" action="'.dol_escape_htmltag($_SERVER['PHP_SELF']).'" class="inline-block">';
 	print '<input type="hidden" name="token" value="'.newToken().'"><input type="hidden" name="action" value="import">';
 	print '<input type="submit" class="button" value="'.dol_escape_htmltag($langs->trans('SchoolImportFromChamilo')).'">';
-	print '</form> <span class="opacitymedium">'.$langs->trans('SchoolImportHelp').'</span><br><br>';
+	print '</form> '.schoolHelp($langs->trans('SchoolImportHelp'), 'span').'<br><br>';
 }
 
 $sql = "SELECT c.rowid, c.code, c.language, c.chamilo_id, c.sync_status, c.last_sync, p.rowid AS pid, p.ref, p.label"
@@ -94,6 +95,8 @@ if ($nb === 0) {
 	print '<tr class="oddeven"><td colspan="6" class="opacitymedium">'.$langs->trans('SchoolNothingYet').'</td></tr>';
 }
 print '</table>';
+
+schoolHelpToggle();
 
 llxFooter();
 $db->close();

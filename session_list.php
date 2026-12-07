@@ -43,7 +43,7 @@ if (GETPOST('action', 'aZ09') === 'syncnow') {
 	exit;
 }
 
-llxHeader('', $langs->trans('SchoolSessions'));
+llxHeader('', $langs->trans('SchoolSessions'), '', '', 0, 0, '', array(SCHOOL_CSS));
 print load_fiche_titre($langs->trans('SchoolSessions'), '', 'fa-calendar');
 if ($user->hasRight('chamilo', 'write')) {
 	print '<a class="butAction" href="'.dol_buildpath('/chamilo/session_card.php', 1).'?mainmenu=chamilo&leftmenu=schoolsessions">'.$langs->trans('SchoolNewSession').'</a> ';
@@ -53,7 +53,9 @@ if ($user->hasRight('chamilo', 'sync')) {
 	print '<input type="submit" class="button" value="'.dol_escape_htmltag($langs->trans('SchoolSyncNow')).'"></form> ';
 }
 print '<br><br>';
-print '<div class="opacitymedium">'.$langs->trans('SchoolSessionsImportHint').' <a href="'.dol_buildpath('/chamilo/course_list.php', 1).'">'.$langs->trans('SchoolCourses').'</a></div><br>';
+print schoolHelp($langs->trans('SchoolSessionsHelp'));
+print schoolHelp($langs->trans('SchoolSessionsImportHint').' <a href="'.dol_buildpath('/chamilo/course_list.php', 1).'">'.$langs->trans('SchoolCourses').'</a>', 'div');
+print '<br>';
 
 $sql = "SELECT s.rowid, s.chamilo_id, s.display_start, s.display_end, s.access_start, s.access_end, s.sync_status, s.last_error, p.rowid AS pid, p.ref, p.label,"
 	." (SELECT COUNT(*) FROM ".MAIN_DB_PREFIX."chamilo_session_course AS sc WHERE sc.fk_session = s.rowid) AS nbcourses"
@@ -96,6 +98,8 @@ if ($nb === 0) {
 	print '<tr class="oddeven"><td colspan="8" class="opacitymedium">'.$langs->trans('SchoolNothingYet').'</td></tr>';
 }
 print '</table>';
+
+schoolHelpToggle();
 
 llxFooter();
 $db->close();

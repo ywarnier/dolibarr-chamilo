@@ -420,3 +420,10 @@ SchoolKeyRoleAdmin=Administrator
 SchoolKeyRoleSessionManager=Session manager (read only)
 SchoolKeyRoleOther=Not an administrator
 SchoolKeyRoleUnknown=Not known yet: test the connection
+
+# Orders and contextual help
+SchoolHelpToggle=显示或隐藏本页的说明
+SchoolHomeHelp=本页是学校的仪表板。它显示有多少学生、教师和家长处于活跃状态，有多少课程和课程班，它们逐月如何变化，以及与 Chamilo 的同步状态。请首先查看本页：失败任务队列不断增长，意味着 Dolibarr 与 Chamilo 之间有问题需要您处理。左侧菜单提供其余功能：人员、教学、计费，以及保持两个系统一致的工具。
+SchoolStudentsHelp=学生是学习课程的人。学生保存在这里，而不是作为 Dolibarr 第三方，因为孩子并不是付款人：家长才是第三方，发票开给家长。创建学生的同时也会在 Chamilo 中创建账户，教学在 Chamilo 中进行。打开学生即可关联家长、指定由谁付款及付款比例，并将学生登记到课程和课程班。
+SchoolCoursesHelp=课程是在 Chamilo 中教授的课程目录。每门课程在 Dolibarr 中都会成为一项服务，因此可以设定价格，并开具发票或下订单。您需要这份列表来为课程定价，并为每门课程指定教师。从 Chamilo 导入课程即可引入新课程；价格会写回 Chamilo，供在线商店使用。
+SchoolSessionsHelp=课程班是在一段时间内开设的一门（或多门）课程，有自己的价格和分组。报名、课表、教室和出勤都依附于课程班。您需要课程班来销售一段时期的教学并排满课表。在此创建的课程班也会在 Chamilo 中创建，导入的课程班在导入后出现。

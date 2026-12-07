@@ -411,3 +411,10 @@ SchoolKeyRoleAdmin=Administrator
 SchoolKeyRoleSessionManager=Session manager (read only)
 SchoolKeyRoleOther=Not an administrator
 SchoolKeyRoleUnknown=Not known yet: test the connection
+
+# Orders and contextual help
+SchoolHelpToggle=Bu sayfanın açıklamalarını göster veya gizle
+SchoolHomeHelp=Bu sayfa okulun kontrol panelidir. Kaç öğrencinin, öğretmenin ve velinin etkin olduğunu, kaç kurs ve oturum bulunduğunu ve bunların ay ay nasıl değiştiğini, ayrıca Chamilo ile eşitleme durumunu gösterir. Önce buraya bakın: başarısız işlerin kuyruğunun büyümesi, Dolibarr ile Chamilo arasında ilgilenmeniz gereken bir sorun olduğunu gösterir. Soldaki menü geri kalanına ulaştırır: kişiler, eğitim, faturalama ve iki sistemi uyumlu tutan araçlar.
+SchoolStudentsHelp=Öğrenci, kurslara katılan kişidir. Öğrenciler Dolibarr üçüncü tarafı olarak değil burada tutulur, çünkü ödemeyi yapan çocuk değildir: üçüncü taraflar velilerdir ve faturayı onlar alır. Bir öğrenci oluşturmak, eğitimin yapıldığı Chamilo'da da hesap oluşturur. Velileri bağlamak, kimin hangi oranda ödeyeceğini belirtmek ve öğrenciyi kurslara ve oturumlara kaydetmek için bir öğrenciyi açın.
+SchoolCoursesHelp=Kurslar, Chamilo'da verilen kataloğu oluşturur. Her biri Dolibarr'da bir hizmet olur; böylece fiyatlandırılabilir, faturalandırılabilir veya sipariş edilebilir. Kursları fiyatlandırmak ve her kursa öğretmenlerini atamak için bu listeye ihtiyacınız vardır. Yenilerini getirmek için kursları Chamilo'dan içe aktarın; fiyat, çevrimiçi mağaza için Chamilo'ya geri yazılır.
+SchoolSessionsHelp=Oturum, belirli bir dönemde verilen bir kurstur (veya birkaç kurstur); kendi fiyatı ve kendi grupları vardır. Kayıtlar, program, odalar ve yoklama oturumlara bağlıdır. Bir eğitim dönemini satmak ve ders programını doldurmak için oturumlara ihtiyacınız vardır. Burada oluşturulan bir oturum Chamilo'da da oluşturulur; içe aktarılanlar bir içe aktarmadan sonra görünür.

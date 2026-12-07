@@ -411,3 +411,10 @@ SchoolKeyRoleAdmin=Administrator
 SchoolKeyRoleSessionManager=Session manager (read only)
 SchoolKeyRoleOther=Not an administrator
 SchoolKeyRoleUnknown=Not known yet: test the connection
+
+# Orders and contextual help
+SchoolHelpToggle=Pokaži ali skrij pojasnila na tej strani
+SchoolHomeHelp=Ta stran je nadzorna plošča šole. Prikazuje, koliko učencev, učiteljev in staršev je aktivnih, koliko tečajev in terminov obstaja ter kako se spreminjajo iz meseca v mesec, in stanje sinhronizacije s sistemom Chamilo. Najprej poglejte sem: naraščajoča vrsta neuspelih opravil pomeni, da med Dolibarrom in Chamilom nekaj zahteva vašo pozornost. Meni na levi vodi do preostalega: osebe, poučevanje, obračunavanje in orodja za usklajenost obeh sistemov.
+SchoolStudentsHelp=Učenec je oseba, ki obiskuje tečaje. Učenci se hranijo tu in ne kot partnerji v Dolibarrju, ker otrok ni tisti, ki plača: partnerji so starši in njim se izstavi račun. Z ustvarjanjem učenca se ustvari tudi račun v sistemu Chamilo, kjer poteka poučevanje. Odprite učenca, da povežete starše, določite, kdo plača in v kakšnem deležu, ter vpišete učenca v tečaje in termine.
+SchoolCoursesHelp=Tečaji so katalog, ki se poučuje v sistemu Chamilo. Vsak postane storitev v Dolibarrju, zato ima lahko ceno in se lahko zanj izstavi račun ali naročilo. Ta seznam potrebujete za določanje cen tečajev in za dodelitev učiteljev vsakemu tečaju. Uvozite tečaje iz sistema Chamilo, da dodate nove; cena se zapiše nazaj v Chamilo za spletno trgovino.
+SchoolSessionsHelp=Termin je tečaj (ali več tečajev), ki poteka v določenem obdobju, z lastno ceno in lastnimi skupinami. Vpisi, urnik, učilnice in prisotnost so vezani na termine. Termine potrebujete za prodajo obdobja poučevanja in za pripravo urnika. Termin, ustvarjen tu, se ustvari tudi v sistemu Chamilo, uvoženi termini pa se pojavijo po uvozu.

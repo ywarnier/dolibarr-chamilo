@@ -411,3 +411,10 @@ SchoolKeyRoleAdmin=Administrator
 SchoolKeyRoleSessionManager=Session manager (read only)
 SchoolKeyRoleOther=Not an administrator
 SchoolKeyRoleUnknown=Not known yet: test the connection
+
+# Orders and contextual help
+SchoolHelpToggle=このページの説明を表示または非表示にします
+SchoolHomeHelp=このページは学校のダッシュボードです。有効な生徒、教師、保護者の数、コースとセッションの数とその月ごとの推移、そして Chamilo との同期状況を表示します。最初にご確認ください。失敗したジョブのキューが増えている場合は、Dolibarr と Chamilo の間で対応が必要な問題が起きています。左側のメニューから、人物、授業、請求、そして両システムの整合を保つためのツールにアクセスできます。
+SchoolStudentsHelp=生徒とはコースを受講する人です。子供は支払う人ではないため、生徒は Dolibarr の取引先ではなくここで管理されます。取引先となり請求書の宛先になるのは保護者です。生徒を作成すると、授業が行われる Chamilo にもアカウントが作成されます。生徒を開いて、保護者の紐付け、支払者とその負担割合の設定、コースやセッションへの登録を行ってください。
+SchoolCoursesHelp=コースは Chamilo で提供される授業のカタログです。各コースは Dolibarr のサービスになるため、価格を設定し、請求や注文ができます。コースの価格設定や各コースへの教師の割り当てにこの一覧が必要です。新しいコースを取り込むには Chamilo からコースをインポートしてください。価格はオンラインショップ用に Chamilo へ書き戻されます。
+SchoolSessionsHelp=セッションとは、一定期間に開講される 1 つ(または複数)のコースで、独自の価格とグループを持ちます。登録、時間割、教室、出席はすべてセッションに紐付きます。授業期間を販売したり時間割を埋めたりするにはセッションが必要です。ここで作成したセッションは Chamilo にも作成され、取り込んだセッションはインポート後に表示されます。

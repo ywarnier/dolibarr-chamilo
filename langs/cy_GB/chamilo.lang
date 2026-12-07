@@ -420,3 +420,10 @@ SchoolKeyRoleAdmin=Administrator
 SchoolKeyRoleSessionManager=Session manager (read only)
 SchoolKeyRoleOther=Not an administrator
 SchoolKeyRoleUnknown=Not known yet: test the connection
+
+# Orders and contextual help
+SchoolHelpToggle=Dangos neu guddio esboniadau'r dudalen hon
+SchoolHomeHelp=Dyma ddangosfwrdd yr ysgol. Mae'n dangos faint o fyfyrwyr, athrawon a rhieni sy'n weithredol, faint o gyrsiau a sesiynau sydd a sut maent yn newid fis ar ôl mis, a chyflwr y cydweddu â Chamilo. Edrychwch arni gyntaf: mae ciw cynyddol o swyddi a fethodd yn golygu bod angen eich sylw ar rywbeth rhwng Dolibarr a Chamilo. Mae'r ddewislen ar y chwith yn rhoi'r gweddill: pobl, addysgu, anfonebu a'r offer i gadw'r ddau system yn gyson.
+SchoolStudentsHelp=Myfyriwr yw person sy'n dilyn cyrsiau. Cedwir myfyrwyr yma, nid fel trydydd partïon Dolibarr, oherwydd nid y plentyn sy'n talu: y rhieni yw'r trydydd partïon ac anfonebir hwy. Mae creu myfyriwr hefyd yn creu'r cyfrif yn Chamilo, lle mae'r addysgu'n digwydd. Agorwch fyfyriwr i gysylltu'r rhieni, nodi pwy sy'n talu ac ym mha gyfran, a chofrestru'r myfyriwr ar gyrsiau a sesiynau.
+SchoolCoursesHelp=Y cyrsiau yw'r catalog a addysgir yn Chamilo. Daw pob un yn wasanaeth yn Dolibarr, fel y gall fod â phris a chael ei anfonebu neu ei archebu. Mae angen y rhestr hon arnoch i brisio'r cyrsiau ac i roi ei athrawon i bob cwrs. Mewnforiwch y cyrsiau o Chamilo i ddod â rhai newydd i mewn; ysgrifennir y pris yn ôl i Chamilo ar gyfer y siop ar-lein.
+SchoolSessionsHelp=Cwrs (neu sawl cwrs) a roddir yn ystod cyfnod yw sesiwn, gyda'i bris ei hun a'i grwpiau ei hun. Mae'r cofrestriadau, yr amserlen, yr ystafelloedd a'r presenoldeb i gyd yn dibynnu ar sesiynau. Mae angen sesiynau arnoch i werthu cyfnod o addysgu ac i lenwi amserlen. Crëir sesiwn a grëwyd yma yn Chamilo hefyd, a daw rhai a fewnforiwyd i'r golwg ar ôl mewnforio.

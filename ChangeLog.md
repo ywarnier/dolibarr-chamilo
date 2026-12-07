@@ -5,6 +5,8 @@ All notable changes of the Chamilo module. The format follows [Keep a Changelog]
 ## Unreleased
 
 ### Added
+- **Contextual help.** Every page has a **?** button at the top right that shows or hides its explanations (what the page is for, how it works, why you would need it), like the CRM module: an explanation of more than 12 words is hidden until the button is clicked, a short one stays visible, and warnings and errors always stay visible. New explanations on Home, Students, Courses, Sessions, Billing (invoice or order?) and the setup page. `css/chamilo.css`, `schoolHelp()` and `schoolHelpToggle()`.
+- `test/cli/help_check.php` (every page loads the stylesheet, prints the button and keeps its explanations behind it) and a unit test of `schoolWordCount()`.
 - Translations of the module into 72 locales (the 64 languages of Dolibarr that the CRM module also covers, plus the Arabic, Bengali, Greek and Chinese variants as copies of their main language). They are **machine translations of en_US that no native speaker has reviewed**; `en_US` and `fr_FR` are the ones written by hand. A locale without a directory falls back to its main language. The terms of the Dolibarr core were followed where the core is translated (and English words kept where it is not), and the translators flagged the choices that deserve a native review (for example "coach", "session", "parent", the name of the Emailing module).
 - `test/cli/lang_check.php`: compares every language file with `en_US` (keys, `%s` placeholders, empty values, duplicates, a stray `%` that would break `sprintf`) and checks that every key used by the code exists.
 

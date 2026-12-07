@@ -420,3 +420,10 @@ SchoolKeyRoleAdmin=Administrateur
 SchoolKeyRoleSessionManager=Gestionnaire de sessions (lecture seule)
 SchoolKeyRoleOther=Pas un administrateur
 SchoolKeyRoleUnknown=Pas encore connu : testez la connexion
+
+# Orders and contextual help
+SchoolHelpToggle=Afficher ou masquer les explications de cette page
+SchoolHomeHelp=Cette page est le tableau de bord de l'école. Elle montre combien d'élèves, d'enseignants et de parents sont actifs, combien de cours et de sessions existent et comment ces chiffres évoluent mois après mois, ainsi que l'état de la synchronisation avec Chamilo. Regardez-la en premier : une file de tâches en échec qui grossit signale que quelque chose entre Dolibarr et Chamilo demande votre attention. Le menu de gauche donne le reste : les personnes, l'enseignement, la facturation et les outils pour garder les deux systèmes d'accord.
+SchoolStudentsHelp=Un élève est une personne qui suit des cours. Les élèves sont conservés ici, et non comme tiers Dolibarr, parce qu'un enfant n'est pas celui qui paie : les parents sont les tiers et sont facturés. Créer un élève crée aussi son compte dans Chamilo, où l'enseignement a lieu. Ouvrez un élève pour relier les parents, indiquer qui paie et dans quelle proportion, et l'inscrire à des cours et à des sessions.
+SchoolCoursesHelp=Les cours forment le catalogue enseigné dans Chamilo. Chacun devient un service dans Dolibarr : il peut donc avoir un prix et être facturé ou commandé. Vous avez besoin de cette liste pour fixer les prix et donner ses enseignants à chaque cours. Importez les cours depuis Chamilo pour en faire venir de nouveaux ; le prix est réécrit dans Chamilo pour la boutique en ligne.
+SchoolSessionsHelp=Une session est un cours (ou plusieurs) donné pendant une période, avec son propre prix et ses propres groupes. Les inscriptions, l'horaire, les salles et les présences dépendent des sessions. Il vous faut des sessions pour vendre une période d'enseignement et remplir un emploi du temps. Une session créée ici est aussi créée dans Chamilo ; celles qui existent déjà apparaissent après un import.

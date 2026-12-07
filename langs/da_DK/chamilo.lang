@@ -420,3 +420,10 @@ SchoolKeyRoleAdmin=Administrator
 SchoolKeyRoleSessionManager=Session manager (read only)
 SchoolKeyRoleOther=Not an administrator
 SchoolKeyRoleUnknown=Not known yet: test the connection
+
+# Orders and contextual help
+SchoolHelpToggle=Vis eller skjul forklaringerne til denne side
+SchoolHomeHelp=Denne side er skolens oversigt. Den viser, hvor mange elever, undervisere og forældre der er aktive, hvor mange kurser og sessioner der findes, og hvordan de udvikler sig fra måned til måned, samt status for synkroniseringen med Chamilo. Start her: en voksende kø af mislykkede job betyder, at noget mellem Dolibarr og Chamilo kræver din opmærksomhed. Menuen til venstre giver resten: personer, undervisning, fakturering og værktøjerne til at holde begge systemer ens.
+SchoolStudentsHelp=En elev er en person, der følger kurser. Eleverne gemmes her og ikke som Dolibarr-tredjeparter, fordi et barn ikke er den, der betaler: forældrene er tredjeparterne og modtager fakturaen. Når du opretter en elev, oprettes der også en konto i Chamilo, hvor undervisningen foregår. Åbn en elev for at knytte forældrene, angive hvem der betaler og i hvilken andel, og tilmelde eleven til kurser og sessioner.
+SchoolCoursesHelp=Kurserne er kataloget over det, der undervises i i Chamilo. Hvert kursus bliver til en tjeneste i Dolibarr, så det kan have en pris og blive faktureret eller bestilt. Du har brug for denne liste for at prissætte kurserne og give hvert kursus sine undervisere. Importér kurserne fra Chamilo for at hente nye; prisen skrives tilbage til Chamilo til webshoppen.
+SchoolSessionsHelp=En session er et kursus (eller flere), der gives i en periode, med sin egen pris og sine egne hold. Tilmeldinger, skema, lokaler og fremmøde hænger alle på sessioner. Du har brug for sessioner for at sælge en undervisningsperiode og for at fylde et skema. En session, der oprettes her, oprettes også i Chamilo, og importerede sessioner vises efter en import.

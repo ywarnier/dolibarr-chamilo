@@ -95,9 +95,9 @@ $branchSelect = static function (string $name, int $selected, string $form = '')
 };
 $filterBranch = GETPOSTINT('branch');
 
-llxHeader('', $langs->trans('SchoolRooms'));
+llxHeader('', $langs->trans('SchoolRooms'), '', '', 0, 0, '', array(SCHOOL_CSS));
 print load_fiche_titre($langs->trans('SchoolRooms'), '', 'fa-door-open');
-print '<div class="opacitymedium">'.$langs->trans('SchoolRoomsHelp').'</div><br>';
+print schoolHelp($langs->trans('SchoolRoomsHelp'));
 
 if ($user->hasRight('chamilo', 'sync')) {
 	print '<form method="POST" action="'.dol_escape_htmltag($self).'" class="inline-block"><input type="hidden" name="token" value="'.newToken().'"><input type="hidden" name="action" value="import"><input type="submit" class="button" value="'.dol_escape_htmltag($langs->trans('SchoolImportRooms')).'"></form> ';
@@ -152,6 +152,8 @@ if ($canWrite) {
 	}
 	print '</select> '.$branchSelect('branchid', 0).' '.$langs->trans('SchoolCapacity').' <input type="text" class="width50 right" name="capacity"> '.$langs->trans('SchoolFloor').' <input type="text" class="width50 right" name="floor"> <input type="submit" class="button" value="'.dol_escape_htmltag($langs->trans('SchoolAddRoom')).'"></form>';
 }
+
+schoolHelpToggle();
 
 llxFooter();
 $db->close();

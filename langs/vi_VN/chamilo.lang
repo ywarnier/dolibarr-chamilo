@@ -411,3 +411,10 @@ SchoolKeyRoleAdmin=Administrator
 SchoolKeyRoleSessionManager=Session manager (read only)
 SchoolKeyRoleOther=Not an administrator
 SchoolKeyRoleUnknown=Not known yet: test the connection
+
+# Orders and contextual help
+SchoolHelpToggle=Hiện hoặc ẩn phần giải thích của trang này
+SchoolHomeHelp=Trang này là bảng điều khiển của trường. Trang cho biết có bao nhiêu học viên, giáo viên và phụ huynh đang hoạt động, có bao nhiêu khóa học và phiên học cũng như diễn biến theo từng tháng, và tình trạng đồng bộ với Chamilo. Hãy xem trang này đầu tiên: hàng đợi các tác vụ lỗi tăng lên nghĩa là có điều gì đó giữa Dolibarr và Chamilo cần bạn chú ý. Menu bên trái cung cấp phần còn lại: con người, giảng dạy, thanh toán và các công cụ giúp hai hệ thống luôn khớp nhau.
+SchoolStudentsHelp=Học viên là người theo học các khóa học. Học viên được lưu tại đây, không phải dưới dạng bên thứ ba của Dolibarr, vì trẻ em không phải là người thanh toán: phụ huynh mới là bên thứ ba và là người nhận hóa đơn. Khi tạo học viên, tài khoản trong Chamilo, nơi diễn ra việc giảng dạy, cũng được tạo. Hãy mở một học viên để liên kết phụ huynh, cho biết ai thanh toán và theo tỷ lệ nào, rồi ghi danh học viên vào các khóa học và phiên học.
+SchoolCoursesHelp=Các khóa học là danh mục được giảng dạy trong Chamilo. Mỗi khóa học trở thành một dịch vụ trong Dolibarr, nhờ đó có thể có giá và được lập hóa đơn hoặc đặt hàng. Bạn cần danh sách này để định giá các khóa học và phân công giáo viên cho từng khóa. Hãy nhập các khóa học từ Chamilo để đưa khóa mới vào; giá được ghi ngược lại vào Chamilo cho cửa hàng trực tuyến.
+SchoolSessionsHelp=Phiên học là một khóa học (hoặc nhiều khóa học) được dạy trong một khoảng thời gian, với giá riêng và các nhóm riêng. Việc ghi danh, thời khóa biểu, phòng học và điểm danh đều gắn với các phiên học. Bạn cần các phiên học để bán một giai đoạn giảng dạy và để lập thời khóa biểu. Phiên học tạo tại đây cũng được tạo trong Chamilo, còn phiên học nhập vào sẽ xuất hiện sau khi nhập.

@@ -691,3 +691,18 @@ function schoolKeyRoleFromRoles(array $roles): string
 	}
 	return in_array('ROLE_SESSION_MANAGER', $roles, true) ? 'session_manager' : 'other';
 }
+
+/**
+ * Number of words of a text, tags and entities left aside. The help system uses it to tell a label from an explanation.
+ *
+ * @param string $text Text, with or without HTML
+ * @return int
+ */
+function schoolWordCount(string $text): int
+{
+	$text = trim(html_entity_decode(strip_tags($text), ENT_QUOTES | ENT_HTML5, 'UTF-8'));
+	if ($text === '') {
+		return 0;
+	}
+	return count(preg_split('/\s+/u', $text) ?: array());
+}

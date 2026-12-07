@@ -46,9 +46,9 @@ if (GETPOST('action', 'aZ09') === 'syncnow') {
 
 $showArchived = GETPOSTINT('archived') > 0;
 
-llxHeader('', $langs->trans('SchoolClasses'));
+llxHeader('', $langs->trans('SchoolClasses'), '', '', 0, 0, '', array(SCHOOL_CSS));
 print load_fiche_titre($langs->trans('SchoolClasses'), '', 'fa-users');
-print '<div class="opacitymedium">'.$langs->trans('SchoolClassesHelp').'</div><br>';
+print schoolHelp($langs->trans('SchoolClassesHelp'));
 
 if ($user->hasRight('chamilo', 'class')) {
 	print '<a class="butAction" href="'.dol_buildpath('/chamilo/class_card.php', 1).'?action=create&mainmenu=chamilo&leftmenu=schoolclasses">'.$langs->trans('SchoolNewClass').'</a> ';
@@ -98,6 +98,8 @@ if ($nb === 0) {
 	print '<tr class="oddeven"><td colspan="8" class="opacitymedium">'.$langs->trans('SchoolNoClassYet').'</td></tr>';
 }
 print '</table>';
+
+schoolHelpToggle();
 
 llxFooter();
 $db->close();

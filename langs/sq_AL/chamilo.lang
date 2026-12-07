@@ -411,3 +411,10 @@ SchoolKeyRoleAdmin=Administrator
 SchoolKeyRoleSessionManager=Session manager (read only)
 SchoolKeyRoleOther=Not an administrator
 SchoolKeyRoleUnknown=Not known yet: test the connection
+
+# Orders and contextual help
+SchoolHelpToggle=Shfaq ose fshih shpjegimet e kësaj faqeje
+SchoolHomeHelp=Kjo faqe është paneli kryesor i shkollës. Tregon sa nxënës, mësues dhe prindër janë aktivë, sa kurse dhe sesione ka dhe si ndryshojnë muaj pas muaji, si dhe gjendjen e sinkronizimit me Chamilo. Shikojeni së pari: një radhë në rritje punësh të dështuara do të thotë se diçka midis Dolibarr dhe Chamilo kërkon vëmendjen tuaj. Menuja në të majtë ofron pjesën tjetër: personat, mësimdhënien, faturimin dhe mjetet për t'i mbajtur të dy sistemet në përputhje.
+SchoolStudentsHelp=Një nxënës është person që ndjek kurse. Nxënësit ruhen këtu, jo si palë të treta të Dolibarr, sepse një fëmijë nuk është ai që paguan: palët e treta janë prindërit dhe atyre u lëshohet fatura. Krijimi i një nxënësi krijon edhe llogarinë në Chamilo, ku zhvillohet mësimdhënia. Hapni një nxënës për të lidhur prindërit, për të treguar kush paguan dhe në ç'përqindje, dhe për ta regjistruar nxënësin në kurse dhe sesione.
+SchoolCoursesHelp=Kurset janë katalogu i asaj që mësohet në Chamilo. Secili kurs bëhet shërbim në Dolibarr, kështu që mund të ketë çmim dhe të faturohet ose të porositet. Ju duhet kjo listë për t'u vënë çmim kurseve dhe për t'i caktuar secilit kurs mësuesit e tij. Importoni kurset nga Chamilo për të sjellë ato të reja; çmimi shkruhet përsëri në Chamilo për dyqanin online.
+SchoolSessionsHelp=Një sesion është një kurs (ose disa) i zhvilluar gjatë një periudhe, me çmimin e vet dhe grupet e veta. Regjistrimet, orari, sallat dhe prania varen nga sesionet. Ju duhen sesionet për të shitur një periudhë mësimdhënieje dhe për të plotësuar një orar. Një sesion i krijuar këtu krijohet edhe në Chamilo, ndërsa ato të importuara shfaqen pas një importimi.

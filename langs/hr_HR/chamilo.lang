@@ -411,3 +411,10 @@ SchoolKeyRoleAdmin=Administrator
 SchoolKeyRoleSessionManager=Session manager (read only)
 SchoolKeyRoleOther=Not an administrator
 SchoolKeyRoleUnknown=Not known yet: test the connection
+
+# Orders and contextual help
+SchoolHelpToggle=Prikaži ili sakrij objašnjenja ove stranice
+SchoolHomeHelp=Ova stranica je nadzorna ploča škole. Prikazuje koliko je učenika, nastavnika i roditelja aktivno, koliko ima tečajeva i termina te kako se oni mijenjaju iz mjeseca u mjesec, kao i stanje sinkronizacije s Chamilom. Pogledajte je prvu: rastući red neuspjelih zadataka znači da nešto između Dolibarra i Chamila zahtijeva vašu pažnju. Izbornik s lijeve strane nudi ostalo: osobe, nastavu, naplatu i alate za usklađivanje oba sustava.
+SchoolStudentsHelp=Učenik je osoba koja pohađa tečajeve. Učenici se čuvaju ovdje, a ne kao treće strane u Dolibarru, jer dijete nije taj koji plaća: roditelji su treće strane i njima se izdaju računi. Stvaranjem učenika stvara se i račun u Chamilu, gdje se odvija nastava. Otvorite učenika kako biste povezali roditelje, naveli tko plaća i u kojem omjeru te upisali učenika na tečajeve i termine.
+SchoolCoursesHelp=Tečajevi su katalog koji se predaje u Chamilu. Svaki postaje usluga u Dolibarru pa može imati cijenu te se može fakturirati ili naručiti. Ovaj popis trebate za određivanje cijena tečajeva i dodjelu nastavnika svakom tečaju. Uvezite tečajeve iz Chamila kako biste dodali nove; cijena se upisuje natrag u Chamilo za internetsku trgovinu.
+SchoolSessionsHelp=Termin je tečaj (ili više njih) koji se održava tijekom razdoblja, s vlastitom cijenom i vlastitim grupama. Upisi, raspored, učionice i prisutnost vezani su uz termine. Termini su vam potrebni za prodaju razdoblja nastave i za popunjavanje rasporeda. Termin stvoren ovdje stvara se i u Chamilu, a uvezeni se pojavljuju nakon uvoza.

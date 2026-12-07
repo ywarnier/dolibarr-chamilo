@@ -411,3 +411,10 @@ SchoolKeyRoleAdmin=Administrator
 SchoolKeyRoleSessionManager=Session manager (read only)
 SchoolKeyRoleOther=Not an administrator
 SchoolKeyRoleUnknown=Not known yet: test the connection
+
+# Orders and contextual help
+SchoolHelpToggle=Zobrazit nebo skrýt vysvětlivky k této stránce
+SchoolHomeHelp=Tato stránka je přehledem školy. Ukazuje, kolik studentů, učitelů a rodičů je aktivních, kolik existuje kurzů a lekcí a jak se tato čísla vyvíjejí měsíc po měsíci, a také stav synchronizace s Chamilo. Podívejte se na ni jako na první: rostoucí fronta neúspěšných úloh znamená, že něco mezi Dolibarr a Chamilo vyžaduje vaši pozornost. Nabídka vlevo obsahuje zbytek: osoby, výuku, fakturaci a nástroje, které udržují oba systémy v souladu.
+SchoolStudentsHelp=Student je osoba, která absolvuje kurzy. Studenti se evidují zde, nikoli jako třetí strany Dolibarr, protože dítě neplatí: třetími stranami jsou rodiče a jim se fakturuje. Vytvořením studenta se vytvoří také jeho účet v Chamilo, kde výuka probíhá. Otevřete studenta, abyste propojili rodiče, určili, kdo platí a v jakém poměru, a zapsali studenta do kurzů a sezení.
+SchoolCoursesHelp=Kurzy jsou katalog vyučovaný v Chamilo. Každý kurz se stává službou v Dolibarr, takže může mít cenu a lze jej fakturovat nebo objednat. Tento seznam potřebujete ke stanovení cen kurzů a k přiřazení učitelů ke každému kurzu. Import kurzů z Chamilo přinese nové kurzy; cena se zapisuje zpět do Chamilo pro internetový obchod.
+SchoolSessionsHelp=Sezení je kurz (nebo několik kurzů) vyučovaný po určité období, s vlastní cenou a vlastními skupinami. Zápisy, rozvrh, učebny a docházka se vážou na sezení. Sezení potřebujete k prodeji období výuky a k sestavení rozvrhu. Sezení vytvořené zde se vytvoří i v Chamilo a importovaná sezení se objeví po importu.

@@ -138,22 +138,23 @@ $teacherOptions = static function (?int $selected) use ($db, $P, $entity): strin
 // ---- Creation form
 if (!$class) {
 	schoolRequireRight('class');
-	llxHeader('', $langs->trans('SchoolNewClass'));
+	llxHeader('', $langs->trans('SchoolNewClass'), '', '', 0, 0, '', array(SCHOOL_CSS));
 	print load_fiche_titre($langs->trans('SchoolNewClass'), '', 'fa-users');
 	print '<form method="POST" action="'.dol_escape_htmltag($_SERVER['PHP_SELF']).'"><input type="hidden" name="token" value="'.newToken().'"><input type="hidden" name="action" value="add"><table class="border centpercent">';
 	print '<tr><td class="titlefieldcreate fieldrequired">'.$langs->trans('Label').'</td><td><input type="text" class="minwidth300" name="label" value="'.dol_escape_htmltag(GETPOST('label', 'alphanohtml')).'" required></td></tr>';
 	print '<tr><td>'.$langs->trans('SchoolLevel').'</td><td><input type="text" name="level" value="'.dol_escape_htmltag(GETPOST('level', 'alphanohtml')).'"></td></tr>';
 	print '<tr><td>'.$langs->trans('SchoolCycleStart').'</td><td><input type="date" name="date_start" value="'.dol_escape_htmltag(GETPOST('date_start', 'alphanohtml')).'"></td></tr>';
-	print '<tr><td>'.$langs->trans('SchoolCycleEnd').'</td><td><input type="date" name="date_end" value="'.dol_escape_htmltag(GETPOST('date_end', 'alphanohtml')).'"> <span class="opacitymedium">'.$langs->trans('SchoolCycleHelp').'</span></td></tr>';
+	print '<tr><td>'.$langs->trans('SchoolCycleEnd').'</td><td><input type="date" name="date_end" value="'.dol_escape_htmltag(GETPOST('date_end', 'alphanohtml')).'"> '.schoolHelp($langs->trans('SchoolCycleHelp'), 'span').'</td></tr>';
 	print '<tr><td>'.$langs->trans('SchoolHomeroomTeacher').'</td><td><select name="homeroom">'.$teacherOptions(null).'</select></td></tr>';
 	print '</table><div class="center"><input type="submit" class="button button-save" value="'.dol_escape_htmltag($langs->trans('Create')).'"> <a class="button button-cancel" href="'.dol_escape_htmltag($listUrl).'">'.$langs->trans('Cancel').'</a></div></form>';
+	schoolHelpToggle();
 	llxFooter();
 	$db->close();
 	exit;
 }
 
 // ---- Card
-llxHeader('', $class->ref.' '.$class->label);
+llxHeader('', $class->ref.' '.$class->label, '', '', 0, 0, '', array(SCHOOL_CSS));
 print load_fiche_titre($class->ref.' &mdash; '.dol_escape_htmltag($class->label), '<a href="'.dol_escape_htmltag($listUrl).'">'.$langs->trans('BackToList').'</a>', 'fa-users');
 
 $dis = $canWrite ? '' : ' disabled';
@@ -163,7 +164,7 @@ print '<tr><td>'.$langs->trans('SchoolLevel').'</td><td><input type="text" name=
 print '<tr><td>'.$langs->trans('SchoolCycleStart').'</td><td><input type="date" name="date_start" value="'.($class->date_start ? dol_escape_htmltag(substr((string) $class->date_start, 0, 10)) : '').'"'.$dis.'></td></tr>';
 print '<tr><td>'.$langs->trans('SchoolCycleEnd').'</td><td><input type="date" name="date_end" value="'.($class->date_end ? dol_escape_htmltag(substr((string) $class->date_end, 0, 10)) : '').'"'.$dis.'></td></tr>';
 print '<tr><td>'.$langs->trans('SchoolHomeroomTeacher').'</td><td><select name="homeroom"'.$dis.'>'.$teacherOptions($class->fk_homeroom_teacher ? (int) $class->fk_homeroom_teacher : null).'</select></td></tr>';
-print '<tr><td>'.$langs->trans('SchoolActive').'</td><td><input type="checkbox" name="active" value="1"'.((int) $class->status === 1 ? ' checked' : '').$dis.'> <span class="opacitymedium">'.$langs->trans('SchoolClassActiveHelp').'</span></td></tr>';
+print '<tr><td>'.$langs->trans('SchoolActive').'</td><td><input type="checkbox" name="active" value="1"'.((int) $class->status === 1 ? ' checked' : '').$dis.'> '.schoolHelp($langs->trans('SchoolClassActiveHelp'), 'span').'</td></tr>';
 print '<tr><td>'.$langs->trans('SchoolChamiloClass').'</td><td>'.($class->chamilo_id ? '#'.((int) $class->chamilo_id).' &mdash; ' : '');
 if ((int) $class->sync_status === 1) {
 	print $langs->trans('SchoolStatusSynced');
@@ -187,7 +188,7 @@ if ($canWrite) {
 // Members
 $today = dol_print_date(dol_now(), '%Y-%m-%d');
 print '<br>'.load_fiche_titre($langs->trans('SchoolMembers'), '', '');
-print '<div class="opacitymedium">'.$langs->trans('SchoolMembersHelp').'</div><br>';
+print schoolHelp($langs->trans('SchoolMembersHelp'));
 print '<table class="noborder centpercent"><tr class="liste_titre"><td>'.$langs->trans('SchoolStudent').'</td><td>'.$langs->trans('SchoolMemberFrom').'</td><td>'.$langs->trans('SchoolMemberUntil').'</td><td>'.$langs->trans('SchoolChamiloAccount').'</td><td></td></tr>';
 $mq = $db->query("SELECT m.rowid, m.date_start, m.date_end, s.rowid AS sid, s.ref, s.firstname, s.lastname, s.chamilo_user_id FROM {$P}chamilo_class_student AS m INNER JOIN {$P}chamilo_student AS s ON s.rowid = m.fk_student WHERE m.fk_class = {$id} ORDER BY (m.date_end IS NOT NULL), s.lastname, s.firstname, m.date_start");
 $nb = 0;
@@ -223,7 +224,7 @@ if ($canWrite) {
 
 // Sessions
 print '<br><br>'.load_fiche_titre($langs->trans('SchoolClassSessions'), '', '');
-print '<div class="opacitymedium">'.$langs->trans('SchoolClassSessionsHelp').'</div><br>';
+print schoolHelp($langs->trans('SchoolClassSessionsHelp'));
 print '<table class="noborder centpercent"><tr class="liste_titre"><td>'.$langs->trans('SchoolSession').'</td><td>'.$langs->trans('SchoolDisplayDates').'</td><td>'.$langs->trans('SchoolChamiloId').'</td><td></td></tr>';
 $linked = array();
 $cq = $db->query("SELECT s.rowid, s.chamilo_id, s.display_start, s.display_end, p.label FROM {$P}chamilo_class_session AS cs INNER JOIN {$P}chamilo_session AS s ON s.rowid = cs.fk_session INNER JOIN {$P}product AS p ON p.rowid = s.fk_product WHERE cs.fk_class = {$id} ORDER BY p.label");
@@ -255,7 +256,7 @@ if ($canWrite) {
 
 // Activities
 print '<br><br>'.load_fiche_titre($langs->trans('SchoolActivities'), '', '');
-print '<div class="opacitymedium">'.$langs->trans('SchoolActivitiesHelp').'</div><br>';
+print schoolHelp($langs->trans('SchoolActivitiesHelp'));
 print '<table class="noborder centpercent"><tr class="liste_titre"><td>'.$langs->trans('SchoolActivity').'</td><td>'.$langs->trans('Date').'</td><td class="right">'.$langs->trans('SchoolPricePerStudent').'</td><td>'.$langs->trans('Status').'</td><td></td></tr>';
 $aq = $db->query("SELECT a.rowid, a.label, a.date_activity, a.unit_price, a.status, p.label AS product_label FROM {$P}chamilo_class_activity AS a LEFT JOIN {$P}product AS p ON p.rowid = a.fk_product WHERE a.fk_class = {$id} ORDER BY a.date_activity DESC, a.rowid DESC");
 $nba = 0;
@@ -283,7 +284,7 @@ if ($canWrite) {
 	while ($pq && ($o = $db->fetch_object($pq))) {
 		print '<option value="'.((int) $o->rowid).'">'.dol_escape_htmltag($o->ref.' - '.$o->label).'</option>';
 	}
-	print '</select> <input type="submit" class="button" value="'.dol_escape_htmltag($langs->trans('SchoolAddActivity')).'"></form> <span class="opacitymedium">'.$langs->trans('SchoolActivityPriceHelp').'</span>';
+	print '</select> <input type="submit" class="button" value="'.dol_escape_htmltag($langs->trans('SchoolAddActivity')).'"></form> '.schoolHelp($langs->trans('SchoolActivityPriceHelp'), 'span').'';
 }
 
 // Announcement
@@ -294,12 +295,14 @@ if (!$canWrite) {
 	print '<div class="warning">'.$langs->trans('SchoolMailingModuleOff').'</div>';
 } else {
 	$recipients = schoolDistinctRecipients($classes->parentLinksOfMembers($id));
-	print '<div class="opacitymedium">'.$langs->trans('SchoolAnnouncementHelp', count($recipients)).'</div><br>';
+	print schoolHelp($langs->trans('SchoolAnnouncementHelp', count($recipients)));
 	print $formOpen('announce').'<table class="border centpercent">';
 	print '<tr><td class="titlefield fieldrequired">'.$langs->trans('SchoolAnnouncementSubject').'</td><td><input type="text" class="minwidth400" name="subject"></td></tr>';
 	print '<tr><td class="tdtop fieldrequired">'.$langs->trans('SchoolAnnouncementMessage').'</td><td><textarea name="message" rows="8" class="quatrevingtpercent"></textarea></td></tr></table>';
 	print '<div class="center"><input type="submit" class="button" value="'.dol_escape_htmltag($langs->trans('SchoolPrepareAnnouncement')).'"></div></form>';
 }
+
+schoolHelpToggle();
 
 llxFooter();
 $db->close();

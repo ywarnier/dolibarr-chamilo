@@ -146,9 +146,9 @@ if ($action === 'syncnow') {
 	exit;
 }
 
-llxHeader('', $langs->trans('SchoolSchedule'));
+llxHeader('', $langs->trans('SchoolSchedule'), '', '', 0, 0, '', array(SCHOOL_CSS));
 print load_fiche_titre($langs->trans('SchoolSchedule').($focused ? ' : '.dol_escape_htmltag($title) : ''), '', 'fa-calendar-alt');
-print '<div class="opacitymedium">'.$langs->trans($focused ? 'SchoolScheduleHelp' : 'SchoolUpcomingHelp').'</div><br>';
+print schoolHelp($langs->trans($focused ? 'SchoolScheduleHelp' : 'SchoolUpcomingHelp'));
 if ($user->hasRight('chamilo', 'sync')) {
 	print '<form method="POST" action="'.dol_escape_htmltag($self).'" class="inline-block"><input type="hidden" name="token" value="'.newToken().'"><input type="hidden" name="action" value="syncnow"><input type="submit" class="button" value="'.dol_escape_htmltag($langs->trans('SchoolSyncNow')).'"></form><br><br>';
 }
@@ -246,12 +246,12 @@ if ($focused && $canWrite) {
 			print '</select></td></tr>';
 		}
 		print '<tr><td class="titlefield fieldrequired">'.$langs->trans('SchoolFirstDay').'</td><td><input type="date" name="first" value="'.dol_escape_htmltag($val('first')).'" required></td></tr>';
-		print '<tr><td>'.$langs->trans('SchoolRepeatUntil').'</td><td><input type="date" name="until" value="'.dol_escape_htmltag($val('until')).'"> <span class="opacitymedium">'.$langs->trans('SchoolRepeatHelp').'</span></td></tr>';
+		print '<tr><td>'.$langs->trans('SchoolRepeatUntil').'</td><td><input type="date" name="until" value="'.dol_escape_htmltag($val('until')).'"> '.schoolHelp($langs->trans('SchoolRepeatHelp'), 'span').'</td></tr>';
 		print '<tr><td>'.$langs->trans('SchoolOnDays').'</td><td>';
 		foreach (array(1 => 'Monday', 2 => 'Tuesday', 3 => 'Wednesday', 4 => 'Thursday', 5 => 'Friday', 6 => 'Saturday', 7 => 'Sunday') as $n => $name) {
 			print '<label><input type="checkbox" name="weekdays[]" value="'.$n.'"'.(in_array($n, $checked, true) ? ' checked' : '').'> '.$langs->trans($name).'</label> &nbsp; ';
 		}
-		print '<span class="opacitymedium">'.$langs->trans('SchoolOnDaysHelp').'</span></td></tr>';
+		print ''.schoolHelp($langs->trans('SchoolOnDaysHelp'), 'span').'</td></tr>';
 		print '<tr><td>'.$langs->trans('SchoolEveryWeeks').'</td><td><input type="text" class="width50 right" name="every" value="'.dol_escape_htmltag($val('every', '1')).'"></td></tr>';
 		print '<tr><td class="fieldrequired">'.$langs->trans('SchoolStartTime').'</td><td><input type="time" name="time" value="'.dol_escape_htmltag($val('time', '09:00')).'" required></td></tr>';
 		print '<tr><td class="fieldrequired">'.$langs->trans('SchoolDuration').'</td><td><input type="text" class="width50 right" name="minutes" value="'.dol_escape_htmltag($val('minutes', '60')).'"> min</td></tr>';
@@ -260,6 +260,8 @@ if ($focused && $canWrite) {
 		print '</table><div class="center"><input type="submit" class="button button-save" value="'.dol_escape_htmltag($langs->trans('SchoolAddTheDates')).'"></div></form>';
 	}
 }
+
+schoolHelpToggle();
 
 llxFooter();
 $db->close();

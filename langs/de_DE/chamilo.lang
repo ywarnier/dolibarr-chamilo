@@ -420,3 +420,10 @@ SchoolKeyRoleAdmin=Administrator
 SchoolKeyRoleSessionManager=Session manager (read only)
 SchoolKeyRoleOther=Not an administrator
 SchoolKeyRoleUnknown=Not known yet: test the connection
+
+# Orders and contextual help
+SchoolHelpToggle=Erklärungen zu dieser Seite ein- oder ausblenden
+SchoolHomeHelp=Diese Seite ist das Dashboard der Schule. Sie zeigt, wie viele Schüler, Lehrer und Eltern aktiv sind, wie viele Kurse und Sitzungen es gibt und wie sie sich von Monat zu Monat entwickeln, sowie den Stand der Synchronisierung mit Chamilo. Werfen Sie zuerst einen Blick darauf: Eine wachsende Warteschlange fehlgeschlagener Aufträge bedeutet, dass zwischen Dolibarr und Chamilo etwas Ihre Aufmerksamkeit erfordert. Das Menü links bietet den Rest: Personen, Unterricht, Abrechnung und die Werkzeuge, um beide Systeme abzugleichen.
+SchoolStudentsHelp=Ein Schüler ist eine Person, die Kurse besucht. Schüler werden hier verwaltet und nicht als Dolibarr-Geschäftspartner, weil ein Kind nicht derjenige ist, der zahlt: Die Eltern sind die Geschäftspartner und erhalten die Rechnungen. Beim Anlegen eines Schülers wird auch das Konto in Chamilo erstellt, wo der Unterricht stattfindet. Öffnen Sie einen Schüler, um die Eltern zuzuordnen, festzulegen, wer in welchem Anteil zahlt, und den Schüler in Kurse und Sitzungen einzuschreiben.
+SchoolCoursesHelp=Die Kurse sind der in Chamilo unterrichtete Katalog. Jeder Kurs wird in Dolibarr zu einer Dienstleistung, kann also einen Preis tragen und in Rechnung gestellt oder bestellt werden. Sie brauchen diese Liste, um die Kurse zu bepreisen und jedem Kurs seine Lehrer zuzuordnen. Importieren Sie die Kurse aus Chamilo, um neue hinzuzufügen; der Preis wird für den Online-Shop nach Chamilo zurückgeschrieben.
+SchoolSessionsHelp=Eine Sitzung ist ein Kurs (oder mehrere), der über einen Zeitraum stattfindet, mit eigenem Preis und eigenen Gruppen. Einschreibungen, Stundenplan, Räume und Anwesenheit hängen alle an Sitzungen. Sie brauchen Sitzungen, um einen Unterrichtszeitraum zu verkaufen und einen Stundenplan zu füllen. Eine hier angelegte Sitzung wird auch in Chamilo angelegt, importierte Sitzungen erscheinen nach einem Import.

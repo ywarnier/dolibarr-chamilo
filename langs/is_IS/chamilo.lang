@@ -411,3 +411,10 @@ SchoolKeyRoleAdmin=Administrator
 SchoolKeyRoleSessionManager=Session manager (read only)
 SchoolKeyRoleOther=Not an administrator
 SchoolKeyRoleUnknown=Not known yet: test the connection
+
+# Orders and contextual help
+SchoolHelpToggle=Sýna eða fela skýringar á þessari síðu
+SchoolHomeHelp=Þessi síða er yfirlitsborð skólans. Hún sýnir hve margir nemendur, kennarar og foreldrar eru virkir, hve mörg námskeið og lotur eru til og hvernig þessar tölur þróast mánuð fyrir mánuð, auk stöðu samstillingarinnar við Chamilo. Líttu fyrst á hana: vaxandi biðröð misheppnaðra verka þýðir að eitthvað á milli Dolibarr og Chamilo þarfnast athygli þinnar. Valmyndin til vinstri geymir restina: fólk, kennslu, innheimtu og verkfærin sem halda kerfunum tveimur í samræmi.
+SchoolStudentsHelp=Nemandi er einstaklingur sem sækir námskeið. Nemendur eru skráðir hér, ekki sem þriðju aðilar í Dolibarr, því barn er ekki sá sem greiðir: foreldrarnir eru þriðju aðilarnir og fá reikninga. Þegar nemandi er stofnaður er einnig stofnaður aðgangur hans í Chamilo, þar sem kennslan fer fram. Opnaðu nemanda til að tengja foreldra, tilgreina hver greiðir og í hvaða hlutföllum og skrá nemandann á námskeið og í lotur.
+SchoolCoursesHelp=Námskeiðin eru námsframboðið sem kennt er í Chamilo. Hvert námskeið verður þjónusta í Dolibarr, svo það getur haft verð og verið reikningsfært eða pantað. Þú þarft þennan lista til að verðleggja námskeiðin og tilgreina kennara hvers námskeiðs. Fluttu inn námskeið frá Chamilo til að sækja ný; verðið er skrifað aftur til Chamilo fyrir netverslunina.
+SchoolSessionsHelp=Lota er námskeið (eða fleiri) sem kennt er á tilteknu tímabili, með eigið verð og eigin hópa. Skráningar, stundatafla, stofur og mæting hanga allt á lotum. Þú þarft lotur til að selja kennslutímabil og til að fylla stundatöflu. Lota sem stofnuð er hér er einnig stofnuð í Chamilo og innfluttar lotur birtast eftir innflutning.

@@ -73,9 +73,9 @@ if (GETPOST('action', 'aZ09') === 'importchamilo') {
 	exit;
 }
 
-llxHeader('', $langs->trans('SchoolTeachers'));
+llxHeader('', $langs->trans('SchoolTeachers'), '', '', 0, 0, '', array(SCHOOL_CSS));
 print load_fiche_titre($langs->trans('SchoolTeachers'), '', 'fa-chalkboard-teacher');
-print '<div class="opacitymedium">'.$langs->trans('SchoolTeachersHelp').'</div><br>';
+print schoolHelp($langs->trans('SchoolTeachersHelp'));
 
 print schoolPeopleImportButton($self);
 if ($user->hasRight('chamilo', 'sync')) {
@@ -142,6 +142,8 @@ if ($nb === 0) {
 }
 print '</table>';
 print schoolPager($_SERVER['PHP_SELF'], $pgQuery, $total, $pg['limit'], $pg['page']);
+
+schoolHelpToggle();
 
 llxFooter();
 $db->close();

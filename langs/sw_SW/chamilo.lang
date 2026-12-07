@@ -420,3 +420,10 @@ SchoolKeyRoleAdmin=Administrator
 SchoolKeyRoleSessionManager=Session manager (read only)
 SchoolKeyRoleOther=Not an administrator
 SchoolKeyRoleUnknown=Not known yet: test the connection
+
+# Orders and contextual help
+SchoolHelpToggle=Onyesha au ficha maelezo ya ukurasa huu
+SchoolHomeHelp=Ukurasa huu ni dashibodi ya shule. Unaonyesha ni wanafunzi, walimu na wazazi wangapi wanaofanya kazi, kozi na vipindi vingapi vilivyopo na jinsi vinavyobadilika mwezi hadi mwezi, pamoja na hali ya ulandanishi na Chamilo. Uangalie kwanza: foleni inayoongezeka ya kazi zilizoshindwa inamaanisha kuna jambo kati ya Dolibarr na Chamilo linalohitaji umakini wako. Menyu ya kushoto inatoa mengine yote: watu, ufundishaji, utozaji ankara na zana za kuweka mifumo yote miwili sawa.
+SchoolStudentsHelp=Mwanafunzi ni mtu anayefuata kozi. Wanafunzi huhifadhiwa hapa, si kama wahusika wengine wa Dolibarr, kwa sababu mtoto si yule anayelipa: wazazi ndio wahusika wengine na ndio wanaotozwa ankara. Kuunda mwanafunzi pia huunda akaunti katika Chamilo, ambako ufundishaji hufanyika. Fungua mwanafunzi ili kuunganisha wazazi, kusema nani analipa na kwa uwiano gani, na kumsajili mwanafunzi katika kozi na vipindi.
+SchoolCoursesHelp=Kozi ni orodha ya masomo yanayofundishwa katika Chamilo. Kila moja inakuwa huduma katika Dolibarr, hivyo inaweza kuwa na bei na kutozwa ankara au kuagizwa. Unahitaji orodha hii ili kupanga bei za kozi na kumpa kila kozi walimu wake. Ingiza kozi kutoka Chamilo ili kuleta mpya; bei huandikwa tena kwenye Chamilo kwa ajili ya duka la mtandaoni.
+SchoolSessionsHelp=Kipindi ni kozi (au kozi kadhaa) inayotolewa kwa muda fulani, ikiwa na bei yake na vikundi vyake. Usajili, ratiba, vyumba na mahudhurio yote hutegemea vipindi. Unahitaji vipindi ili kuuza kipindi cha ufundishaji na kujaza ratiba. Kipindi kilichoundwa hapa huundwa pia katika Chamilo, na vilivyoingizwa huonekana baada ya kuingiza.

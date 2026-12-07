@@ -34,8 +34,9 @@ require_once __DIR__.'/class/schoolstats.class.php';
 
 schoolStartPage();
 
-llxHeader('', $langs->trans('School'));
+llxHeader('', $langs->trans('School'), '', '', 0, 0, '', array(SCHOOL_CSS));
 print load_fiche_titre($langs->trans('School'), '', 'fa-graduation-cap');
+print schoolHelp($langs->trans('SchoolHomeHelp'));
 
 if (schoolGetClient() === null) {
 	$msg = $langs->trans('SchoolNotConfigured');
@@ -87,7 +88,7 @@ print '<div class="schoolcharts">';
 print schoolBarChart($langs->trans('SchoolChartStudents'), $series('active_students'));
 print schoolBarChart($langs->trans('SchoolChartSessions'), $series('running_sessions'));
 print '</div>';
-print '<div class="opacitymedium">'.$langs->trans('SchoolStatsHelp').'</div><br>';
+print schoolHelp($langs->trans('SchoolStatsHelp'));
 
 // ---- Synchronization queue
 $counts = (new SyncQueue($db))->countByStatus();
@@ -100,6 +101,8 @@ print '<tr class="oddeven"><td>'.$langs->trans('SchoolQueueDone').'</td><td clas
 print '</table>';
 print '<div class="opacitymedium" style="margin-top:6px">'.$langs->trans('SchoolSyncQueueHelp', getDolGlobalInt('SCHOOL_LOG_KEEP_DAYS', 30)).'</div>';
 print '<br><a href="'.dol_buildpath('/chamilo/sync_log.php', 1).'?mainmenu=chamilo&leftmenu=schoolsynclog">'.$langs->trans('SchoolSyncLog').'</a>';
+
+schoolHelpToggle();
 
 llxFooter();
 $db->close();

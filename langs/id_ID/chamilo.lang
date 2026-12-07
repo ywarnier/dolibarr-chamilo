@@ -411,3 +411,10 @@ SchoolKeyRoleAdmin=Administrator
 SchoolKeyRoleSessionManager=Session manager (read only)
 SchoolKeyRoleOther=Not an administrator
 SchoolKeyRoleUnknown=Not known yet: test the connection
+
+# Orders and contextual help
+SchoolHelpToggle=Tampilkan atau sembunyikan penjelasan halaman ini
+SchoolHomeHelp=Halaman ini adalah dasbor sekolah. Halaman ini menampilkan jumlah siswa, guru, dan orang tua yang aktif, jumlah kursus dan sesi beserta perkembangannya dari bulan ke bulan, serta status sinkronisasi dengan Chamilo. Lihatlah halaman ini terlebih dahulu: antrean tugas gagal yang bertambah menandakan ada hal antara Dolibarr dan Chamilo yang perlu diperhatikan. Menu di sebelah kiri menyediakan sisanya: data orang, pengajaran, penagihan, dan alat untuk menjaga kedua sistem tetap selaras.
+SchoolStudentsHelp=Siswa adalah orang yang mengikuti kursus. Siswa disimpan di sini, bukan sebagai pihak ketiga Dolibarr, karena anak bukanlah pihak yang membayar: orang tua adalah pihak ketiga dan merekalah yang ditagih. Membuat siswa juga membuat akunnya di Chamilo, tempat pengajaran berlangsung. Buka data siswa untuk menautkan orang tua, menentukan siapa yang membayar dan dalam proporsi berapa, serta mendaftarkan siswa ke kursus dan sesi.
+SchoolCoursesHelp=Kursus adalah katalog yang diajarkan di Chamilo. Setiap kursus menjadi layanan di Dolibarr, sehingga dapat memiliki harga serta dapat ditagih atau dipesan. Anda memerlukan daftar ini untuk menentukan harga kursus dan menetapkan pengajar untuk setiap kursus. Impor kursus dari Chamilo untuk membawa kursus baru; harga ditulis kembali ke Chamilo untuk toko daring.
+SchoolSessionsHelp=Sesi adalah satu kursus (atau beberapa) yang diberikan selama suatu periode, dengan harga dan kelompoknya sendiri. Pendaftaran, jadwal, ruang, dan kehadiran semuanya terkait dengan sesi. Anda memerlukan sesi untuk menjual suatu periode pengajaran dan mengisi jadwal. Sesi yang dibuat di sini juga dibuat di Chamilo, dan sesi yang diimpor muncul setelah impor.

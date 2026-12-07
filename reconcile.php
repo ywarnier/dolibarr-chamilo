@@ -59,9 +59,9 @@ if ($action === 'check') {
 	}
 }
 
-llxHeader('', $langs->trans('SchoolReconcile'));
+llxHeader('', $langs->trans('SchoolReconcile'), '', '', 0, 0, '', array(SCHOOL_CSS));
 print load_fiche_titre($langs->trans('SchoolReconcile'), '', 'fa-balance-scale');
-print '<div class="opacitymedium">'.$langs->trans('SchoolReconcileHelp', SchoolReconcile::LIMIT).'</div><br>';
+print schoolHelp($langs->trans('SchoolReconcileHelp', SchoolReconcile::LIMIT));
 if ($client === null) {
 	print '<div class="warning">'.$langs->trans('SchoolNotConfigured').'</div><br>';
 }
@@ -112,11 +112,13 @@ if ($report !== null) {
 		}
 		print '</table>';
 		if ($fixes) {
-			print '<div class="center"><br><input type="submit" class="button button-save" value="'.dol_escape_htmltag($langs->trans('SchoolReconcileQueue')).'"> <span class="opacitymedium">'.$langs->trans('SchoolReconcileQueueHelp').'</span></div>';
+			print '<div class="center"><br><input type="submit" class="button button-save" value="'.dol_escape_htmltag($langs->trans('SchoolReconcileQueue')).'"> '.schoolHelp($langs->trans('SchoolReconcileQueueHelp'), 'span').'</div>';
 		}
 		print '</form>';
 	}
 }
+
+schoolHelpToggle();
 
 llxFooter();
 $db->close();

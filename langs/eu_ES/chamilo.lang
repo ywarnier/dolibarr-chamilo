@@ -420,3 +420,10 @@ SchoolKeyRoleAdmin=Administrator
 SchoolKeyRoleSessionManager=Session manager (read only)
 SchoolKeyRoleOther=Not an administrator
 SchoolKeyRoleUnknown=Not known yet: test the connection
+
+# Orders and contextual help
+SchoolHelpToggle=Erakutsi edo ezkutatu orri honen azalpenak
+SchoolHomeHelp=Orri hau eskolaren aginte-panela da. Zenbat ikasle, irakasle eta guraso aktibo dauden erakusten du, baita zenbat ikastaro eta saio dauden eta hilez hil nola aldatzen diren ere, eta Chamilo-rekiko sinkronizazioaren egoera. Begiratu lehenik hau: huts egindako lanen ilara handitzen ari bada, Dolibarr eta Chamilo artean zerbaitek zure arreta behar du. Ezkerreko menuak gainerakoa eskaintzen du: pertsonak, irakaskuntza, fakturazioa eta bi sistemak bat etorrita mantentzeko tresnak.
+SchoolStudentsHelp=Ikaslea ikastaroak jarraitzen dituen pertsona da. Ikasleak hemen gordetzen dira, eta ez Dolibarr-eko hirugarren gisa, haurra ez baita ordaintzen duena: gurasoak dira hirugarrenak eta haiei egiten zaie faktura. Ikasle bat sortzean, bere kontua ere sortzen da Chamilo-n, irakaskuntza han egiten baita. Ireki ikasle bat gurasoak lotzeko, nork ordaintzen duen eta zer proportziotan adierazteko, eta ikastaro eta saioetan izena emateko.
+SchoolCoursesHelp=Ikastaroak Chamilo-n irakasten den katalogoa dira. Bakoitza zerbitzu bihurtzen da Dolibarr-en, beraz prezioa izan dezake eta faktura edo eskaera egin daiteke. Zerrenda hau behar duzu ikastaroen prezioa finkatzeko eta bakoitzari bere irakasleak esleitzeko. Inportatu ikastaroak Chamilo-tik berriak ekartzeko; prezioa Chamilo-ra itzultzen da lineako dendarako.
+SchoolSessionsHelp=Saioa aldi batean emandako ikastaro bat (edo batzuk) da, bere prezio eta taldeekin. Izen-emateak, ordutegia, gelak eta asistentzia saioen mende daude. Saioak behar dituzu irakaskuntza-aldi bat saltzeko eta ordutegi bat betetzeko. Hemen sortutako saioa Chamilo-n ere sortzen da, eta inportatutakoak inportazio baten ondoren agertzen dira.

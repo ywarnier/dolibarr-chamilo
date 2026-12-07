@@ -46,10 +46,10 @@ if ($object->fetch($socid) <= 0) {
 	accessforbidden();
 }
 
-llxHeader('', $object->name.' - '.$langs->trans('SchoolChildren'));
+llxHeader('', $object->name.' - '.$langs->trans('SchoolChildren'), '', '', 0, 0, '', array(SCHOOL_CSS));
 $head = societe_prepare_head($object);
 print dol_get_fiche_head($head, 'schoolchildren', $langs->trans('ThirdParty'), -1, 'company');
-print '<div class="opacitymedium">'.$langs->trans('SchoolChildrenHelp').'</div><br>';
+print schoolHelp($langs->trans('SchoolChildrenHelp'));
 
 $sql = "SELECT s.rowid, s.ref, s.firstname, s.lastname, s.birthdate, s.status, sp.relation, sp.is_payer, sp.payer_share, sp.chamilo_follow"
 	." FROM ".MAIN_DB_PREFIX."chamilo_student_parent AS sp INNER JOIN ".MAIN_DB_PREFIX."chamilo_student AS s ON s.rowid = sp.fk_student"
@@ -69,6 +69,8 @@ if ($nb === 0) {
 }
 print '</table>';
 print dol_get_fiche_end();
+
+schoolHelpToggle();
 
 llxFooter();
 $db->close();

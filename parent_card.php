@@ -75,9 +75,9 @@ while ($q && ($o = $db->fetch_object($q))) {
 }
 $chosen = GETPOSTISSET('student_ids') ? array_map('intval', GETPOST('student_ids', 'array:int')) : ($studentId > 0 ? array($studentId) : array());
 
-llxHeader('', $langs->trans('SchoolNewParent'));
+llxHeader('', $langs->trans('SchoolNewParent'), '', '', 0, 0, '', array(SCHOOL_CSS));
 print load_fiche_titre($langs->trans('SchoolNewParent'), '<a href="'.dol_escape_htmltag($backUrl).'">'.$langs->trans('BackToList').'</a>', 'fa-user-friends');
-print '<div class="opacitymedium">'.$langs->trans('SchoolNewParentHelp').'</div><br>';
+print schoolHelp($langs->trans('SchoolNewParentHelp'));
 
 print '<form method="POST" action="'.dol_escape_htmltag($_SERVER['PHP_SELF']).'"><input type="hidden" name="token" value="'.newToken().'"><input type="hidden" name="action" value="add">';
 if ($studentId > 0) {
@@ -86,14 +86,14 @@ if ($studentId > 0) {
 print '<table class="border centpercent">';
 print '<tr><td class="titlefieldcreate">'.$langs->trans('Firstname').'</td><td><input type="text" name="firstname" value="'.dol_escape_htmltag(GETPOST('firstname', 'alphanohtml')).'"></td></tr>';
 print '<tr><td class="fieldrequired">'.$langs->trans('Lastname').'</td><td><input type="text" name="lastname" value="'.dol_escape_htmltag(GETPOST('lastname', 'alphanohtml')).'" required></td></tr>';
-print '<tr><td class="fieldrequired">'.$langs->trans('Email').'</td><td><input type="email" class="minwidth300" name="email" value="'.dol_escape_htmltag(GETPOST('email', 'alphanohtml')).'" required> <span class="opacitymedium">'.$langs->trans('SchoolParentEmailHelp').'</span></td></tr>';
+print '<tr><td class="fieldrequired">'.$langs->trans('Email').'</td><td><input type="email" class="minwidth300" name="email" value="'.dol_escape_htmltag(GETPOST('email', 'alphanohtml')).'" required> '.schoolHelp($langs->trans('SchoolParentEmailHelp'), 'span').'</td></tr>';
 print '<tr><td>'.$langs->trans('Phone').'</td><td><input type="text" name="phone" value="'.dol_escape_htmltag(GETPOST('phone', 'alphanohtml')).'"></td></tr>';
 print '<tr><td>'.$langs->trans('SchoolRelation').'</td><td><select name="relation">';
 foreach (array('parent' => 'SchoolRelParent', 'guardian' => 'SchoolRelGuardian', 'other' => 'SchoolRelOther') as $k => $label) {
 	print '<option value="'.$k.'"'.(GETPOST('relation', 'aZ09') === $k ? ' selected' : '').'>'.$langs->trans($label).'</option>';
 }
 print '</select></td></tr>';
-print '<tr><td>'.$langs->trans('SchoolPayer').'</td><td><input type="checkbox" name="payer" value="1"'.(GETPOSTINT('payer') > 0 ? ' checked' : '').'> <span class="opacitymedium">'.$langs->trans('SchoolParentPayerHelp').'</span></td></tr>';
+print '<tr><td>'.$langs->trans('SchoolPayer').'</td><td><input type="checkbox" name="payer" value="1"'.(GETPOSTINT('payer') > 0 ? ' checked' : '').'> '.schoolHelp($langs->trans('SchoolParentPayerHelp'), 'span').'</td></tr>';
 print '<tr><td>'.$langs->trans('SchoolChildren').'</td><td>';
 if (!$options) {
 	print '<span class="opacitymedium">'.$langs->trans('SchoolNoStudentYet').'</span>';
@@ -102,6 +102,8 @@ if (!$options) {
 }
 print '</td></tr></table>';
 print '<div class="center"><input type="submit" class="button button-save" value="'.dol_escape_htmltag($langs->trans('Create')).'"> <a class="button button-cancel" href="'.dol_escape_htmltag($backUrl).'">'.$langs->trans('Cancel').'</a></div></form>';
+
+schoolHelpToggle();
 
 llxFooter();
 $db->close();
