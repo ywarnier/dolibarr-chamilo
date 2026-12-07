@@ -434,3 +434,27 @@ SchoolAlreadyBilled=ইতিমধ্যে ইনভয়েস বা অর
 SchoolBilled=ইনভয়েস বা অর্ডার করা হয়েছে
 SchoolNeedBillingRight=ইনভয়েস করতে আপনার School অধিকার, এবং ইনভয়েস তৈরির অধিকার (ইনভয়েস মডিউল) অথবা অর্ডার তৈরির অধিকার (অর্ডার মডিউল) প্রয়োজন
 SchoolOrderModuleOff=অর্ডার তৈরি করতে অর্ডার মডিউল সক্রিয় থাকতে হবে।
+
+# Creating and editing courses
+SchoolNewCourse=নতুন কোর্স
+SchoolEditCourse=কোর্স সম্পাদনা করুন
+SchoolCourseCreateHelp=যে কোর্স এখনও Chamilo-তে নেই, তা এখানে তৈরি করুন। এটি Dolibarr-এ একটি সেবা হিসেবে তৈরি হয়, যার দাম নির্ধারণ, চালান তৈরি ও অর্ডার করা যায়, তারপর পরবর্তী সিঙ্ক্রোনাইজেশনে এটি Chamilo-তে পাঠানো হয়, যা এটিকে কোড ও ভাষা দেয়। এর ফলে আগে Chamilo না খুলেই ব্যাক অফিস থেকে নতুন অফার শুরু করা যায়। Chamilo-তে আগে থেকে থাকা কোর্স আমদানি করুন দিয়ে আনা হয়।
+SchoolCourseEditHelp=শিরোনাম, দাম ও দৃশ্যমানতা সংরক্ষণ করলে Chamilo-তে পাঠানো হয়। কোড ও ভাষা Chamilo-র এবং এখান থেকে পরিবর্তন করা যায় না, আর বিবরণ ও সেবার অন্যান্য ক্ষেত্র তার Dolibarr পণ্য কার্ডে সম্পাদনা করা হয়। এগুলো এখানে পরিবর্তন করুন, যাতে Chamilo, অনলাইন দোকান ও আপনার চালানে একই শিরোনাম ও একই দাম দেখায়।
+SchoolVisibility=Chamilo-তে দৃশ্যমানতা
+SchoolVisibility0=বন্ধ
+SchoolVisibility1=ব্যক্তিগত: শুধুমাত্র নিবন্ধিত ব্যবহারকারী
+SchoolVisibility2=প্ল্যাটফর্মের ব্যবহারকারীদের জন্য উন্মুক্ত
+SchoolVisibility3=সবার জন্য উন্মুক্ত
+SchoolVisibility4=লুকানো
+SchoolVisibilityKeep=Chamilo-তে যেমন আছে
+SchoolCourseVisibilityHelp=Chamilo-তে কে কোর্সটি খুঁজে পেতে ও তাতে প্রবেশ করতে পারবে। বিদ্যালয়ের জন্য ব্যক্তিগত সাধারণ পছন্দ: শিক্ষার্থীরা কোর্স খুঁজে পেয়েছে বলে নয়, Dolibarr তাদের ভর্তি করে বলে প্রবেশ করে। পরিবর্তন পাঠানো মাত্র এই পছন্দ Chamilo-তে প্রয়োগ হয়।
+SchoolCoursePriceHelp=কোর্সটি বিক্রির জন্য না হলে খালি রাখুন। দাম কর ছাড়া: এটি চালান ও অর্ডারের দাম, এবং অনলাইন দোকানের জন্য এটি Chamilo-তে লেখা হয়।
+SchoolCourseQueued=কোর্স তৈরি হয়েছে। এটি পরবর্তী সিঙ্ক্রোনাইজেশনে Chamilo-তে পাঠানো হবে (অথবা এখনই সিঙ্ক্রোনাইজ করুন ব্যবহার করুন)।
+SchoolCourseSaved=কোর্স সংরক্ষিত হয়েছে। পরিবর্তনটি পরবর্তী সিঙ্ক্রোনাইজেশনে Chamilo-তে পাঠানো হবে।
+SchoolCourseNoChange=সংরক্ষণের কিছু নেই: কোর্সটি পরিবর্তিত হয়নি।
+SchoolErrCourseTitleLong=শিরোনাম ২৫০ অক্ষরের বেশি হতে পারে না
+SchoolErrCourseVisibility=একটি দৃশ্যমানতা বেছে নিন
+SchoolJobType_course=কোর্স
+SchoolChamiloCode=Chamilo-তে কোড
+SchoolCourseCodeHelp=কোর্স তৈরির সময় Chamilo এর শিরোনাম থেকে এটি দেয়। এটি কখনও পরিবর্তন হয় না।
+SchoolCourseNotSentYet=এখনও Chamilo-তে পাঠানো হয়নি

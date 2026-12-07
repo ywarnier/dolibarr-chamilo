@@ -19,7 +19,7 @@ This is an early version. The plumbing and the catalogue work, the people-relate
 | Courses and sessions imported from Chamilo as service products | Done |
 | `dolibarr_id` and `price` extra fields in Chamilo | Done |
 | Creating a session in Dolibarr and in Chamilo | Done |
-| Creating or editing a course from Dolibarr | Planned |
+| Creating and editing a course (label, price, visibility) from Dolibarr | Done |
 | Teachers: Dolibarr employees with a Chamilo account, assigned to courses and sessions | Done |
 | Students and their parents, parents who follow their children in Chamilo, enrolment in courses and sessions | Done |
 | Classes of students, mirrored in Chamilo, and announcements to all the parents of a class | Done |
@@ -47,7 +47,7 @@ Every object that exists on both sides is linked by an id on each side: the Cham
 - [doc/ADMIN_GUIDE.md](doc/ADMIN_GUIDE.md): configuration, rights by screen, the sync queue, MCP set-up, troubleshooting.
 - [doc/USER_GUIDE.md](doc/USER_GUIDE.md): day-to-day use for school staff, every option with its effect in Dolibarr and in Chamilo, and how to use the module through an AI assistant.
 - Languages: `langs/en_US` (the source) and `langs/fr_FR` are written by hand. The other locales are machine translations of en_US that no native speaker has reviewed (`langs/<locale>/chamilo.lang`); a locale without a directory falls back to its main language (`de_AT` to `de_DE`). `php test/cli/lang_check.php` checks every file against en_US.
-- [doc/MCP.md](doc/MCP.md): the reference of the 44 MCP tools. Setting the server up is in the administrator guide, using it in the user guide.
+- [doc/MCP.md](doc/MCP.md): the reference of the 46 MCP tools. Setting the server up is in the administrator guide, using it in the user guide.
 
 ## Chamilo side
 

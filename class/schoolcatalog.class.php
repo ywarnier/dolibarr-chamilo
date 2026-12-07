@@ -111,9 +111,15 @@ class SchoolCatalog
 		$entity = (int) $conf->entity;
 		$T = MAIN_DB_PREFIX.'chamilo_course';
 
-		$row = $this->one("SELECT rowid FROM ".$T." WHERE entity = ".$entity." AND chamilo_id = ".$m['chamilo_id']);
+		$row = $this->one("SELECT rowid, sync_status FROM ".$T." WHERE entity = ".$entity." AND chamilo_id = ".$m['chamilo_id']);
 		if ($row) {
-			$this->db->query("UPDATE ".$T." SET code = '".$this->db->escape($m['code'])."', language = ".$this->nullable($m['language'])
+			if ((int) $row->sync_status === 0) {
+				// A change made in Dolibarr is waiting to be sent: Chamilo's visibility and the state of the course are not
+				// taken back over it. The code and the language are Chamilo's, they are always refreshed.
+				$this->db->query("UPDATE ".$T." SET code = '".$this->db->escape($m['code'])."', language = ".$this->nullable($m['language'])." WHERE rowid = ".((int) $row->rowid));
+				return array('result' => 'updated', 'error' => '');
+			}
+			$this->db->query("UPDATE ".$T." SET code = '".$this->db->escape($m['code'])."', language = ".$this->nullable($m['language']).", visibility = ".($m['visibility'] === null ? 'NULL' : (int) $m['visibility'])
 				.", sync_status = ".self::SYNCED.", last_sync = '".$this->db->idate(dol_now())."', last_error = NULL WHERE rowid = ".((int) $row->rowid));
 			return array('result' => 'updated', 'error' => '');
 		}
@@ -122,8 +128,8 @@ class SchoolCatalog
 		if ($made['error'] !== '') {
 			return array('result' => '', 'error' => 'Course '.$m['code'].': '.$made['error']);
 		}
-		$sql = "INSERT INTO ".$T." (entity, fk_product, chamilo_id, code, language, sync_status, last_sync, datec, fk_user_creat) VALUES ("
-			.$entity.", ".$made['id'].", ".$m['chamilo_id'].", '".$this->db->escape($m['code'])."', ".$this->nullable($m['language']).", "
+		$sql = "INSERT INTO ".$T." (entity, fk_product, chamilo_id, code, language, visibility, sync_status, last_sync, datec, fk_user_creat) VALUES ("
+			.$entity.", ".$made['id'].", ".$m['chamilo_id'].", '".$this->db->escape($m['code'])."', ".$this->nullable($m['language']).", ".($m['visibility'] === null ? 'NULL' : (int) $m['visibility']).", "
 			.self::SYNCED.", '".$this->db->idate(dol_now())."', '".$this->db->idate(dol_now())."', ".((int) $this->user->id).")";
 		if (!$this->db->query($sql)) {
 			return array('result' => '', 'error' => 'Course '.$m['code'].': '.$this->db->lasterror());

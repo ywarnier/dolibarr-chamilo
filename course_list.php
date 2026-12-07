@@ -19,7 +19,7 @@ declare(strict_types=1);
 /**
  * \file    course_list.php
  * \ingroup chamilo
- * \brief   Courses (Chamilo courses as service products) and import from Chamilo.
+ * \brief   Courses (Chamilo courses as service products), creation and edition, and import from Chamilo.
  */
 
 require_once __DIR__.'/lib/school_bootstrap.inc.php';
@@ -54,6 +54,10 @@ if (GETPOST('action', 'aZ09') === 'import') {
 llxHeader('', $langs->trans('SchoolCourses'), '', '', 0, 0, '', array(SCHOOL_CSS));
 print load_fiche_titre($langs->trans('SchoolCourses'), '', 'fa-book');
 print schoolHelp($langs->trans('SchoolCoursesHelp'));
+print schoolHelp($langs->trans('SchoolCourseCreateHelp'));
+if ($user->hasRight('chamilo', 'write')) {
+	print '<a class="butAction" href="'.dol_buildpath('/chamilo/course_card.php', 1).'?mainmenu=chamilo&leftmenu=schoolcourses">'.$langs->trans('SchoolNewCourse').'</a> ';
+}
 
 if ($user->hasRight('chamilo', 'sync')) {
 	print '<form method="POST" action="'.dol_escape_htmltag($_SERVER['PHP_SELF']).'" class="inline-block">';
@@ -62,7 +66,7 @@ if ($user->hasRight('chamilo', 'sync')) {
 	print '</form> '.schoolHelp($langs->trans('SchoolImportHelp'), 'span').'<br><br>';
 }
 
-$sql = "SELECT c.rowid, c.code, c.language, c.chamilo_id, c.sync_status, c.last_sync, p.rowid AS pid, p.ref, p.label"
+$sql = "SELECT c.rowid, c.code, c.language, c.chamilo_id, c.sync_status, c.last_error, c.last_sync, p.rowid AS pid, p.ref, p.label"
 	." FROM ".MAIN_DB_PREFIX."chamilo_course AS c INNER JOIN ".MAIN_DB_PREFIX."product AS p ON p.rowid = c.fk_product"
 	." WHERE c.entity = ".((int) $conf->entity)." ORDER BY p.label";
 $resql = $db->query($sql);
@@ -75,13 +79,17 @@ while ($tq && ($x = $db->fetch_object($tq))) {
 }
 
 print '<table class="noborder centpercent">';
-print '<tr class="liste_titre"><td>'.$langs->trans('Ref').'</td><td>'.$langs->trans('Label').'</td><td>'.$langs->trans('SchoolLanguage').'</td><td>'.$langs->trans('SchoolTeachers').'</td><td>'.$langs->trans('SchoolChamiloId').'</td><td>'.$langs->trans('SchoolLastSync').'</td></tr>';
+print '<tr class="liste_titre"><td>'.$langs->trans('Ref').'</td><td>'.$langs->trans('Label').'</td><td>'.$langs->trans('SchoolLanguage').'</td><td>'.$langs->trans('SchoolTeachers').'</td><td>'.$langs->trans('SchoolChamiloId').'</td><td>'.$langs->trans('SchoolLastSync').'</td><td>'.$langs->trans('SchoolSyncStatus').'</td></tr>';
 $nb = 0;
 while ($resql && ($o = $db->fetch_object($resql))) {
 	$nb++;
 	$url = DOL_URL_ROOT.'/product/card.php?id='.((int) $o->pid);
 	print '<tr class="oddeven"><td><a href="'.$url.'">'.img_picto('', 'service', 'class="pictofixedwidth"').dol_escape_htmltag($o->ref).'</a></td>';
-	print '<td>'.dol_escape_htmltag($o->label).'</td><td>'.dol_escape_htmltag((string) $o->language).'</td>';
+	print '<td>'.dol_escape_htmltag($o->label);
+	if ($user->hasRight('chamilo', 'write')) {
+		print ' <a href="'.dol_buildpath('/chamilo/course_card.php', 1).'?id='.((int) $o->rowid).'&mainmenu=chamilo&leftmenu=schoolcourses" title="'.dol_escape_htmltag($langs->trans('Modify')).'">'.img_picto($langs->trans('Modify'), 'edit').'</a>';
+	}
+	print '</td><td>'.dol_escape_htmltag((string) $o->language).'</td>';
 	print '<td>'.implode(', ', $teachers[(int) $o->rowid] ?? array());
 	if ($user->hasRight('chamilo', 'teacher') && $o->chamilo_id) {
 		print ' <a href="'.dol_buildpath('/chamilo/assign_teachers.php', 1).'?type=course&id='.((int) $o->rowid).'&mainmenu=chamilo">'.img_picto($langs->trans('SchoolAssign'), 'edit').'</a>';
@@ -89,10 +97,12 @@ while ($resql && ($o = $db->fetch_object($resql))) {
 	}
 	print '</td>';
 	print '<td>'.($o->chamilo_id ? '#'.((int) $o->chamilo_id).' '.dol_escape_htmltag($o->code) : '').'</td>';
-	print '<td>'.($o->last_sync ? dol_print_date($db->jdate($o->last_sync), 'dayhour') : '').'</td></tr>';
+	print '<td>'.($o->last_sync ? dol_print_date($db->jdate($o->last_sync), 'dayhour') : '').'</td>';
+	$st = (int) $o->sync_status;
+	print '<td>'.($st === 1 ? $langs->trans('SchoolStatusSynced') : ($st === 2 ? '<span class="error" title="'.dol_escape_htmltag((string) $o->last_error).'">'.$langs->trans('SchoolStatusError').'</span>' : $langs->trans('SchoolStatusPending'))).'</td></tr>';
 }
 if ($nb === 0) {
-	print '<tr class="oddeven"><td colspan="6" class="opacitymedium">'.$langs->trans('SchoolNothingYet').'</td></tr>';
+	print '<tr class="oddeven"><td colspan="7" class="opacitymedium">'.$langs->trans('SchoolNothingYet').'</td></tr>';
 }
 print '</table>';
 

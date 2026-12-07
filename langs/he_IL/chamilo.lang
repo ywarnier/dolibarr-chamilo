@@ -434,3 +434,27 @@ SchoolAlreadyBilled=כבר חויב או הוזמן
 SchoolBilled=חויב או הוזמן
 SchoolNeedBillingRight=נדרשת ההרשאה בית ספר לחיוב, וההרשאה ליצור חשבוניות (מודול חשבוניות) או ההרשאה ליצור הזמנות (מודול הזמנות)
 SchoolOrderModuleOff=יש להפעיל את מודול ההזמנות כדי ליצור הזמנות.
+
+# Creating and editing courses
+SchoolNewCourse=קורס חדש
+SchoolEditCourse=עריכת הקורס
+SchoolCourseCreateHelp=צרו כאן קורס כאשר הוא עדיין אינו קיים ב-Chamilo. הוא נוצר ב-Dolibarr כשירות שאפשר לתמחר, לחייב בחשבונית ולהזמין, ובסנכרון הבא הוא נשלח ל-Chamilo, שמעניק לו קוד ושפה. כך אפשר לפתוח הצעה חדשה מממשק הניהול מבלי לפתוח קודם את Chamilo. קורסים שכבר קיימים ב-Chamilo מובאים באמצעות ייבוא.
+SchoolCourseEditHelp=התווית, המחיר והנראות נשלחים ל-Chamilo בעת השמירה. הקוד והשפה שייכים ל-Chamilo ואי אפשר לשנות אותם מכאן, ואת התיאור ושאר שדות השירות עורכים בכרטיס המוצר שלו ב-Dolibarr. משנים אותם כאן כדי ש-Chamilo, החנות המקוונת והחשבוניות שלכם יציגו את אותה תווית ואת אותו מחיר.
+SchoolVisibility=נראות ב-Chamilo
+SchoolVisibility0=סגור
+SchoolVisibility1=פרטי: משתמשים רשומים בלבד
+SchoolVisibility2=פתוח למשתמשי הפלטפורמה
+SchoolVisibility3=פתוח לכולם
+SchoolVisibility4=מוסתר
+SchoolVisibilityKeep=כפי שהוא ב-Chamilo
+SchoolCourseVisibilityHelp=מי יכול למצוא את הקורס ולהיכנס אליו ב-Chamilo. פרטי הוא הבחירה הרגילה לבית ספר: התלמידים נכנסים כי Dolibarr רושם אותם, ולא משום שמצאו את הקורס. הבחירה מוחלת ב-Chamilo ברגע ששולחים את השינוי.
+SchoolCoursePriceHelp=השאירו ריק אם הקורס אינו למכירה. המחיר הוא ללא מע"מ: זהו המחיר בחשבוניות ובהזמנות, והוא נרשם ב-Chamilo עבור החנות המקוונת.
+SchoolCourseQueued=הקורס נוצר. הוא יישלח ל-Chamilo בסנכרון הבא (או השתמשו ב-סנכרן עכשיו).
+SchoolCourseSaved=הקורס נשמר. השינוי יישלח ל-Chamilo בסנכרון הבא.
+SchoolCourseNoChange=אין מה לשמור: הקורס לא שונה.
+SchoolErrCourseTitleLong=התווית אינה יכולה להכיל יותר מ-250 תווים
+SchoolErrCourseVisibility=בחרו נראות
+SchoolJobType_course=קורס
+SchoolChamiloCode=קוד ב-Chamilo
+SchoolCourseCodeHelp=ניתן על ידי Chamilo בעת יצירת הקורס, על בסיס התווית שלו. הוא אינו משתנה לעולם.
+SchoolCourseNotSentYet=טרם נשלח ל-Chamilo

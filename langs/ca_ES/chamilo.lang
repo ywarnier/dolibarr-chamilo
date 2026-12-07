@@ -443,3 +443,27 @@ SchoolAlreadyBilled=ja facturat o demanat
 SchoolBilled=Facturat o demanat
 SchoolNeedBillingRight=Necessiteu el permís School per facturar, i el permís per crear factures (mòdul Factures) o el permís per crear comandes (mòdul Comandes)
 SchoolOrderModuleOff=El mòdul Comandes ha d'estar activat per crear comandes.
+
+# Creating and editing courses
+SchoolNewCourse=Curs nou
+SchoolEditCourse=Edita el curs
+SchoolCourseCreateHelp=Creeu aquí un curs quan encara no existeix a Chamilo. Es crea a Dolibarr com a servei que podeu tarifar, facturar i demanar, i després s'envia a Chamilo en la propera sincronització, que li assigna el codi i l'idioma. Ho necessiteu per obrir una oferta nova des del back office sense obrir Chamilo primer. Els cursos que ja existeixen a Chamilo s'hi porten amb Importa.
+SchoolCourseEditHelp=L'etiqueta, el preu i la visibilitat s'envien a Chamilo en desar. El codi i l'idioma pertanyen a Chamilo i no es poden canviar des d'aquí, i la descripció i els altres camps del servei s'editen a la fitxa de producte de Dolibarr. Els canvieu aquí perquè Chamilo, la botiga en línia i les vostres factures mostrin la mateixa etiqueta i el mateix preu.
+SchoolVisibility=Visibilitat a Chamilo
+SchoolVisibility0=Tancat
+SchoolVisibility1=Privat: només usuaris registrats
+SchoolVisibility2=Obert als usuaris de la plataforma
+SchoolVisibility3=Obert al món
+SchoolVisibility4=Ocult
+SchoolVisibilityKeep=Tal com és a Chamilo
+SchoolCourseVisibilityHelp=Qui pot trobar el curs i entrar-hi a Chamilo. Privat és l'opció habitual d'una escola: els alumnes hi entren perquè Dolibarr els hi matricula, no perquè hagin trobat el curs. L'opció s'aplica a Chamilo tan bon punt s'envia el canvi.
+SchoolCoursePriceHelp=Deixeu-ho buit si el curs no és a la venda. El preu és sense impostos: és el preu de les factures i de les comandes, i s'escriu a Chamilo per a la botiga en línia.
+SchoolCourseQueued=Curs creat. S'enviarà a Chamilo en la propera sincronització (o useu Sincronitza ara).
+SchoolCourseSaved=Curs desat. El canvi s'enviarà a Chamilo en la propera sincronització.
+SchoolCourseNoChange=No hi ha res a desar: el curs no s'ha modificat.
+SchoolErrCourseTitleLong=L'etiqueta no pot tenir més de 250 caràcters
+SchoolErrCourseVisibility=Trieu una visibilitat
+SchoolJobType_course=Curs
+SchoolChamiloCode=Codi a Chamilo
+SchoolCourseCodeHelp=Assignat per Chamilo quan es crea el curs, a partir de l'etiqueta. No es canvia mai.
+SchoolCourseNotSentYet=Encara no enviat a Chamilo

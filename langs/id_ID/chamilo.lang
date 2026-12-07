@@ -434,3 +434,27 @@ SchoolAlreadyBilled=sudah ditagih atau dipesan
 SchoolBilled=Ditagih atau dipesan
 SchoolNeedBillingRight=Anda memerlukan hak School untuk menagih, serta hak untuk membuat tagihan (modul Tagihan) atau hak untuk membuat pesanan (modul Pesanan)
 SchoolOrderModuleOff=Modul Pesanan harus diaktifkan untuk membuat pesanan.
+
+# Creating and editing courses
+SchoolNewCourse=Kursus baru
+SchoolEditCourse=Ubah kursus
+SchoolCourseCreateHelp=Buat kursus di sini jika belum ada di Chamilo. Kursus dibuat di Dolibarr sebagai layanan yang dapat diberi harga, ditagih, dan dipesan, lalu dikirim ke Chamilo pada sinkronisasi berikutnya, yang akan memberinya kode dan bahasa. Anda memerlukan ini untuk membuka penawaran baru dari back office tanpa membuka Chamilo lebih dulu. Kursus yang sudah ada di Chamilo dibawa masuk dengan Impor.
+SchoolCourseEditHelp=Label, harga, dan visibilitas dikirim ke Chamilo saat Anda menyimpan. Kode dan bahasa dimiliki oleh Chamilo dan tidak dapat diubah dari sini, sedangkan deskripsi dan kolom layanan lainnya diubah pada kartu produk Dolibarr. Anda mengubahnya di sini agar Chamilo, toko online, dan faktur Anda menampilkan label dan harga yang sama.
+SchoolVisibility=Visibilitas di Chamilo
+SchoolVisibility0=Tertutup
+SchoolVisibility1=Privat: hanya pengguna terdaftar
+SchoolVisibility2=Terbuka untuk pengguna platform
+SchoolVisibility3=Terbuka untuk umum
+SchoolVisibility4=Tersembunyi
+SchoolVisibilityKeep=Seperti di Chamilo
+SchoolCourseVisibilityHelp=Siapa yang dapat menemukan dan masuk ke kursus di Chamilo. Privat adalah pilihan yang umum untuk sekolah: siswa masuk karena Dolibarr mendaftarkan mereka, bukan karena menemukan kursus. Pilihan ini diterapkan di Chamilo segera setelah perubahan dikirim.
+SchoolCoursePriceHelp=Kosongkan jika kursus tidak dijual. Harga ini belum termasuk pajak: ini adalah harga untuk faktur dan pesanan, dan ditulis di Chamilo untuk toko online.
+SchoolCourseQueued=Kursus dibuat. Kursus akan dikirim ke Chamilo pada sinkronisasi berikutnya (atau gunakan Sinkronkan sekarang).
+SchoolCourseSaved=Kursus disimpan. Perubahan akan dikirim ke Chamilo pada sinkronisasi berikutnya.
+SchoolCourseNoChange=Tidak ada yang perlu disimpan: kursus tidak diubah.
+SchoolErrCourseTitleLong=Label tidak boleh lebih dari 250 karakter
+SchoolErrCourseVisibility=Pilih visibilitas
+SchoolJobType_course=Kursus
+SchoolChamiloCode=Kode di Chamilo
+SchoolCourseCodeHelp=Diberikan oleh Chamilo saat kursus dibuat, berdasarkan labelnya. Kode ini tidak pernah diubah.
+SchoolCourseNotSentYet=Belum dikirim ke Chamilo

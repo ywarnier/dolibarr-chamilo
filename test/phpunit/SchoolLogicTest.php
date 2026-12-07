@@ -100,13 +100,44 @@ class SchoolLogicTest extends TestCase
 	public function testMapCourse(): void
 	{
 		$c = schoolMapCourse(array('id' => 3, 'code' => 'ENGLISH101', 'title' => 'English for beginners', 'courseLanguage' => 'en_US'));
-		$this->assertSame(array('chamilo_id' => 3, 'code' => 'ENGLISH101', 'title' => 'English for beginners', 'language' => 'en_US'), $c);
+		$this->assertSame(array('chamilo_id' => 3, 'code' => 'ENGLISH101', 'title' => 'English for beginners', 'language' => 'en_US', 'visibility' => null), $c);
+		$this->assertSame(1, schoolMapCourse(array('id' => 3, 'code' => 'E', 'visibility' => 1))['visibility']);
+		$this->assertSame(4, schoolMapCourse(array('id' => 3, 'code' => 'E', 'visibility' => '4'))['visibility']);
+		// A visibility Chamilo does not define is not kept.
+		$this->assertNull(schoolMapCourse(array('id' => 3, 'code' => 'E', 'visibility' => 7))['visibility']);
+		$this->assertNull(schoolMapCourse(array('id' => 3, 'code' => 'E', 'visibility' => 'open'))['visibility']);
 		$c = schoolMapCourse(array('@id' => '/api/courses/9', 'code' => 'X', 'title' => ''));
 		$this->assertSame(9, $c['chamilo_id']);
 		$this->assertSame('X', $c['title']);
 		$this->assertSame('', $c['language']);
 		$this->assertNull(schoolMapCourse(array('id' => 4, 'code' => '')));
 		$this->assertNull(schoolMapCourse(array('code' => 'X')));
+	}
+
+	public function testCheckCourseInput(): void
+	{
+		$ok = schoolCheckCourseInput('  English A1 ', '1 250,50', '1', true);
+		$this->assertSame(array(), $ok['errors']);
+		$this->assertSame('English A1', $ok['title']);
+		$this->assertSame(1250.5, $ok['price']);
+		$this->assertSame(1, $ok['visibility']);
+		// Empty price is no price; visibility 0 (closed) is a real choice, not an empty one.
+		$free = schoolCheckCourseInput('x', '', '0', true);
+		$this->assertSame(array(), $free['errors']);
+		$this->assertSame(0.0, $free['price']);
+		$this->assertSame(0, $free['visibility']);
+		$this->assertSame(array('SchoolErrTitle'), schoolCheckCourseInput('   ', '', '1', true)['errors']);
+		$this->assertSame(array('SchoolErrCourseTitleLong'), schoolCheckCourseInput(str_repeat('é', 251), '', '1', true)['errors']);
+		$this->assertSame(array('SchoolErrActivityPrice'), schoolCheckCourseInput('x', '-3', '1', true)['errors']);
+		$this->assertSame(array('SchoolErrActivityPrice'), schoolCheckCourseInput('x', 'free', '1', true)['errors']);
+		// A new course must have a visibility; one already in Chamilo may keep its own.
+		$this->assertSame(array('SchoolErrCourseVisibility'), schoolCheckCourseInput('x', '', '', true)['errors']);
+		$keep = schoolCheckCourseInput('x', '', '', false);
+		$this->assertSame(array(), $keep['errors']);
+		$this->assertNull($keep['visibility']);
+		$this->assertSame(array('SchoolErrCourseVisibility'), schoolCheckCourseInput('x', '', '5', false)['errors']);
+		$this->assertSame(array('SchoolErrCourseVisibility'), schoolCheckCourseInput('x', '', '1.5', false)['errors']);
+		$this->assertSame(array('SchoolErrCourseVisibility'), schoolCheckCourseInput('x', '', 'open', false)['errors']);
 	}
 
 	public function testMapSession(): void

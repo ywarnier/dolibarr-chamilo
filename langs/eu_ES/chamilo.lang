@@ -443,3 +443,27 @@ SchoolAlreadyBilled=jada fakturatuta edo eskatuta
 SchoolBilled=Fakturatuta edo eskatuta
 SchoolNeedBillingRight=School eskubidea behar duzu fakturatzeko, eta fakturak sortzeko eskubidea (Fakturak modulua) edo eskaerak sortzekoa (Eskaerak modulua)
 SchoolOrderModuleOff=Eskaerak modulua gaituta egon behar da eskaerak sortzeko.
+
+# Creating and editing courses
+SchoolNewCourse=Ikastaro berria
+SchoolEditCourse=Editatu ikastaroa
+SchoolCourseCreateHelp=Sortu hemen ikastaro bat Chamilon oraindik existitzen ez denean. Dolibarren zerbitzu gisa sortzen da, prezioa jarri, faktura egin eta eskatu ahal izateko, eta hurrengo sinkronizazioan Chamilora bidaltzen da, eta horrek kodea eta hizkuntza ematen dizkio. Hau behar duzu eskaintza berri bat back office-etik irekitzeko, Chamilo aurretik ireki gabe. Chamilon dagoeneko existitzen diren ikastaroak Inportatu aukerarekin ekartzen dira.
+SchoolCourseEditHelp=Etiketa, prezioa eta ikusgaitasuna Chamilora bidaltzen dira gordetzean. Kodea eta hizkuntza Chamiloren dira eta ezin dira hemendik aldatu, eta zerbitzuaren deskribapena eta beste eremuak Dolibarren produktu-fitxan editatzen dira. Hemen aldatzen dituzu, Chamilok, lineako dendak eta zure fakturek etiketa eta prezio bera erakuts dezaten.
+SchoolVisibility=Ikusgaitasuna Chamilon
+SchoolVisibility0=Itxia
+SchoolVisibility1=Pribatua: erregistratutako erabiltzaileak soilik
+SchoolVisibility2=Plataformako erabiltzaileentzat irekia
+SchoolVisibility3=Munduarentzat irekia
+SchoolVisibility4=Ezkutua
+SchoolVisibilityKeep=Chamilon dagoen bezala
+SchoolCourseVisibilityHelp=Nork aurki dezakeen ikastaroa eta nork sar daitekeen Chamilon. Pribatua da eskola baten ohiko aukera: ikasleak sartzen dira Dolibarrek matrikulatzen dituelako, ez ikastaroa aurkitu dutelako. Aukera Chamilon aplikatzen da aldaketa bidali bezain laster.
+SchoolCoursePriceHelp=Utzi hutsik ikastaroa salgai ez badago. Prezioa zergarik gabekoa da: fakturen eta eskaeren prezioa da, eta Chamilon idazten da lineako dendarako.
+SchoolCourseQueued=Ikastaroa sortu da. Hurrengo sinkronizazioan bidaliko da Chamilora (edo erabili Sinkronizatu orain).
+SchoolCourseSaved=Ikastaroa gorde da. Aldaketa hurrengo sinkronizazioan bidaliko da Chamilora.
+SchoolCourseNoChange=Ez dago gordetzeko ezer: ikastaroa ez da aldatu.
+SchoolErrCourseTitleLong=Etiketak ezin du 250 karaktere baino gehiago izan
+SchoolErrCourseVisibility=Aukeratu ikusgaitasun bat
+SchoolJobType_course=Ikastaroa
+SchoolChamiloCode=Kodea Chamilon
+SchoolCourseCodeHelp=Chamilok ematen du ikastaroa sortzean, bere etiketatik abiatuta. Ez da inoiz aldatzen.
+SchoolCourseNotSentYet=Oraindik ez da Chamilora bidali

@@ -434,3 +434,27 @@ SchoolAlreadyBilled=већ фактурисано или наручено
 SchoolBilled=Фактурисано или наручено
 SchoolNeedBillingRight=Потребно вам је право Школа за фактурисање и право да правите фактуре (модул Фактуре) или право да правите поруџбине (модул Поруџбине)
 SchoolOrderModuleOff=Модул Поруџбине мора бити укључен да би се правиле поруџбине.
+
+# Creating and editing courses
+SchoolNewCourse=Нови курс
+SchoolEditCourse=Измени курс
+SchoolCourseCreateHelp=Овде креирајте курс када он још не постоји у Chamilo. У Dolibarr се креира као услуга којој можете одредити цену, за коју можете издавати фактуре и примати наруџбине, а при следећој синхронизацији се шаље у Chamilo, који му додељује шифру и језик. Тако можете отворити нову понуду из административног дела а да претходно не отварате Chamilo. Курсеви који већ постоје у Chamilo уносе се помоћу опције Увоз.
+SchoolCourseEditHelp=Назив, цена и видљивост се шаљу у Chamilo када сачувате. Шифра и језик припадају систему Chamilo и не могу се променити одавде, а опис и остала поља услуге уређују се на њеној Dolibarr картици производа. Овде их мењате да би Chamilo, интернет продавница и ваше фактуре приказивали исти назив и исту цену.
+SchoolVisibility=Видљивост у Chamilo
+SchoolVisibility0=Затворен
+SchoolVisibility1=Приватан: само за регистроване кориснике
+SchoolVisibility2=Отворен за кориснике платформе
+SchoolVisibility3=Отворен за све
+SchoolVisibility4=Скривен
+SchoolVisibilityKeep=Као у систему Chamilo
+SchoolCourseVisibilityHelp=Ко може да пронађе курс и уђе у њега у Chamilo. Приватан је уобичајен избор за школу: полазници улазе у курс зато што их Dolibarr уписује, а не зато што су сами пронашли курс. Избор се примењује у Chamilo чим се измена пошаље.
+SchoolCoursePriceHelp=Оставите празно ако курс није у продаји. Цена је без пореза: то је цена на фактурама и наруџбинама и уписује се у Chamilo за интернет продавницу.
+SchoolCourseQueued=Курс је креиран. Биће послат у Chamilo при следећој синхронизацији (или користите Синхронизуј сада).
+SchoolCourseSaved=Курс је сачуван. Измена ће бити послата у Chamilo при следећој синхронизацији.
+SchoolCourseNoChange=Нема шта да се сачува: курс није измењен.
+SchoolErrCourseTitleLong=Назив не може бити дужи од 250 знакова
+SchoolErrCourseVisibility=Изаберите видљивост
+SchoolJobType_course=Курс
+SchoolChamiloCode=Шифра у Chamilo
+SchoolCourseCodeHelp=Додељује је Chamilo при креирању курса, на основу његовог назива. Никада се не мења.
+SchoolCourseNotSentYet=Још није послато у Chamilo

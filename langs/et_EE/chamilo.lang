@@ -434,3 +434,27 @@ SchoolAlreadyBilled=juba arvega esitatud või tellitud
 SchoolBilled=Arvega esitatud või tellitud
 SchoolNeedBillingRight=Teil on vaja õigust School arve esitamiseks ning õigust arveid luua (moodul Arved) või õigust tellimusi luua (moodul Tellimused)
 SchoolOrderModuleOff=Tellimuste loomiseks peab moodul Tellimused olema lubatud.
+
+# Creating and editing courses
+SchoolNewCourse=Uus kursus
+SchoolEditCourse=Muuda kursust
+SchoolCourseCreateHelp=Loo siin kursus, kui seda Chamilos veel ei ole. See luuakse Dolibarris teenusena, millele saab määrata hinna, millest saab esitada arveid ja millele saab esitada tellimusi, ning saadetakse järgmisel sünkroniseerimisel Chamilosse, mis annab sellele koodi ja keele. Seda on vaja, et avada uus pakkumine haldusest ilma Chamilot esmalt avamata. Chamilos juba olemasolevad kursused tuuakse sisse käsuga Impordi.
+SchoolCourseEditHelp=Pealkiri, hind ja nähtavus saadetakse Chamilosse salvestamisel. Kood ja keel kuuluvad Chamilole ning neid ei saa siit muuta, teenuse kirjeldust ja muid välju muudetakse selle Dolibarri tootekaardil. Pealkirja ja hinda muudate siin, et Chamilo, e-pood ja teie arved näitaksid sama pealkirja ja sama hinda.
+SchoolVisibility=Nähtavus Chamilos
+SchoolVisibility0=Suletud
+SchoolVisibility1=Privaatne: ainult registreeritud kasutajad
+SchoolVisibility2=Avatud platvormi kasutajatele
+SchoolVisibility3=Avatud kõigile
+SchoolVisibility4=Peidetud
+SchoolVisibilityKeep=Nagu Chamilos
+SchoolCourseVisibilityHelp=Kes saab Chamilos kursuse leida ja sinna siseneda. Privaatne on kooli jaoks tavaline valik: õppijad sisenevad, sest Dolibarr registreerib nad, mitte sellepärast, et nad kursuse leidsid. Valik rakendatakse Chamilos kohe, kui muudatus on saadetud.
+SchoolCoursePriceHelp=Jäta tühjaks, kui kursus ei ole müügil. Hind on km-ta: see on arvete ja tellimuste hind ning see kirjutatakse Chamilosse e-poe jaoks.
+SchoolCourseQueued=Kursus on loodud. See saadetakse Chamilosse järgmisel sünkroniseerimisel (või kasuta käsku Sünkroniseeri kohe).
+SchoolCourseSaved=Kursus on salvestatud. Muudatus saadetakse Chamilosse järgmisel sünkroniseerimisel.
+SchoolCourseNoChange=Pole midagi salvestada: kursust ei muudetud.
+SchoolErrCourseTitleLong=Pealkiri ei tohi olla pikem kui 250 märki
+SchoolErrCourseVisibility=Vali nähtavus
+SchoolJobType_course=Kursus
+SchoolChamiloCode=Kood Chamilos
+SchoolCourseCodeHelp=Annab Chamilo kursuse loomisel selle pealkirja põhjal. Seda ei muudeta kunagi.
+SchoolCourseNotSentYet=Chamilosse veel saatmata

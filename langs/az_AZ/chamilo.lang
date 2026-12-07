@@ -434,3 +434,27 @@ SchoolAlreadyBilled=artıq faktura və ya sifariş edilib
 SchoolBilled=Faktura və ya sifariş edilib
 SchoolNeedBillingRight=Faktura kəsmək üçün Məktəb hüququna və faktura yaratmaq hüququna (Fakturalar modulu) və ya sifariş yaratmaq hüququna (Sifarişlər modulu) ehtiyacınız var
 SchoolOrderModuleOff=Sifariş yaratmaq üçün Sifarişlər modulu aktiv olmalıdır.
+
+# Creating and editing courses
+SchoolNewCourse=Yeni kurs
+SchoolEditCourse=Kursu redaktə et
+SchoolCourseCreateHelp=Kurs Chamilo-da hələ mövcud deyilsə, onu burada yaradın. Kurs Dolibarr-da qiymət təyin edə, faktura və sifariş verə biləcəyiniz xidmət kimi yaradılır, sonra növbəti sinxronizasiya zamanı Chamilo-ya göndərilir və Chamilo ona kod və dil verir. Bu, əvvəlcə Chamilo-nu açmadan arxa ofisdən yeni təklif yaratmaq üçündür. Chamilo-da artıq mövcud olan kurslar isə İdxal ilə gətirilir.
+SchoolCourseEditHelp=Ad, qiymət və görünmə səviyyəsi qeyd etdiyiniz zaman Chamilo-ya göndərilir. Kod və dil Chamilo-ya aiddir və buradan dəyişdirilə bilməz, təsvir və xidmətin digər sahələri isə onun Dolibarr məhsul kartında redaktə olunur. Chamilo-da, onlayn mağazada və fakturalarınızda eyni ad və eyni qiymətin göstərilməsi üçün onları burada dəyişirsiniz.
+SchoolVisibility=Chamilo-da görünmə səviyyəsi
+SchoolVisibility0=Bağlı
+SchoolVisibility1=Qapalı: yalnız qeydiyyatdan keçmiş istifadəçilər
+SchoolVisibility2=Platforma istifadəçilərinə açıq
+SchoolVisibility3=Hamıya açıq
+SchoolVisibility4=Gizli
+SchoolVisibilityKeep=Chamilo-dakı kimi
+SchoolCourseVisibilityHelp=Kursu Chamilo-da kimin tapıb daxil ola biləcəyi. Məktəb üçün adətən qapalı seçim edilir: tələbələr kursu tapdıqları üçün deyil, Dolibarr onları yazdırdığı üçün daxil olurlar. Seçim dəyişiklik göndərilən kimi Chamilo-da tətbiq olunur.
+SchoolCoursePriceHelp=Kurs satışda deyilsə, boş buraxın. Qiymət vergisiz göstərilir: o, fakturaların və sifarişlərin qiymətidir və onlayn mağaza üçün Chamilo-ya yazılır.
+SchoolCourseQueued=Kurs yaradıldı. Növbəti sinxronizasiya zamanı Chamilo-ya göndəriləcək (və ya İndi sinxronlaşdır düyməsindən istifadə edin).
+SchoolCourseSaved=Kurs qeyd edildi. Dəyişiklik növbəti sinxronizasiya zamanı Chamilo-ya göndəriləcək.
+SchoolCourseNoChange=Qeyd ediləcək heç nə yoxdur: kurs dəyişdirilməyib.
+SchoolErrCourseTitleLong=Ad 250 simvoldan uzun ola bilməz
+SchoolErrCourseVisibility=Görünmə səviyyəsini seçin
+SchoolJobType_course=Kurs
+SchoolChamiloCode=Chamilo-da kod
+SchoolCourseCodeHelp=Kurs yaradılarkən onun adı əsasında Chamilo tərəfindən verilir. Heç vaxt dəyişdirilmir.
+SchoolCourseNotSentYet=Hələ Chamilo-ya göndərilməyib

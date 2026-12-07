@@ -443,3 +443,27 @@ SchoolAlreadyBilled=bereits fakturiert oder bestellt
 SchoolBilled=Fakturiert oder bestellt
 SchoolNeedBillingRight=Sie benötigen das Recht Schule zum Abrechnen sowie das Recht, Rechnungen zu erstellen (Modul Rechnungen) oder das Recht, Aufträge zu erstellen (Modul Kundenaufträge)
 SchoolOrderModuleOff=Das Modul Kundenaufträge muss aktiviert sein, um Aufträge zu erstellen.
+
+# Creating and editing courses
+SchoolNewCourse=Neuer Kurs
+SchoolEditCourse=Kurs bearbeiten
+SchoolCourseCreateHelp=Legen Sie hier einen Kurs an, wenn er in Chamilo noch nicht existiert. Er wird in Dolibarr als Leistung angelegt, für die Sie einen Preis festlegen, Rechnungen stellen und Aufträge erfassen können, und bei der nächsten Synchronisierung an Chamilo gesendet, das ihm seinen Code und seine Sprache zuweist. So können Sie ein neues Angebot im Backoffice eröffnen, ohne zuerst Chamilo zu öffnen. Kurse, die in Chamilo bereits existieren, werden stattdessen über Importieren übernommen.
+SchoolCourseEditHelp=Bezeichnung, Preis und Sichtbarkeit werden beim Speichern an Chamilo gesendet. Der Code und die Sprache gehören zu Chamilo und können hier nicht geändert werden; die Beschreibung und die übrigen Felder der Leistung werden auf ihrer Dolibarr-Produktkarte bearbeitet. Sie ändern sie hier, damit Chamilo, der Online-Shop und Ihre Rechnungen dieselbe Bezeichnung und denselben Preis anzeigen.
+SchoolVisibility=Sichtbarkeit in Chamilo
+SchoolVisibility0=Geschlossen
+SchoolVisibility1=Privat: nur registrierte Benutzer
+SchoolVisibility2=Offen für die Benutzer der Plattform
+SchoolVisibility3=Offen für alle
+SchoolVisibility4=Versteckt
+SchoolVisibilityKeep=Wie in Chamilo
+SchoolCourseVisibilityHelp=Wer den Kurs in Chamilo finden und betreten kann. Privat ist die übliche Wahl für eine Schule: Die Lernenden betreten den Kurs, weil Dolibarr sie einschreibt, nicht weil sie ihn gefunden haben. Die Auswahl wird in Chamilo angewendet, sobald die Änderung gesendet wird.
+SchoolCoursePriceHelp=Leer lassen, wenn der Kurs nicht verkauft wird. Der Preis ist ein Preis ohne Steuer: Er ist der Preis der Rechnungen und Aufträge und wird für den Online-Shop in Chamilo gespeichert.
+SchoolCourseQueued=Kurs angelegt. Er wird bei der nächsten Synchronisierung an Chamilo gesendet (oder verwenden Sie Jetzt synchronisieren).
+SchoolCourseSaved=Kurs gespeichert. Die Änderung wird bei der nächsten Synchronisierung an Chamilo gesendet.
+SchoolCourseNoChange=Nichts zu speichern: Der Kurs wurde nicht geändert.
+SchoolErrCourseTitleLong=Die Bezeichnung darf nicht länger als 250 Zeichen sein
+SchoolErrCourseVisibility=Wählen Sie eine Sichtbarkeit
+SchoolJobType_course=Kurs
+SchoolChamiloCode=Code in Chamilo
+SchoolCourseCodeHelp=Wird von Chamilo beim Anlegen des Kurses aus seiner Bezeichnung vergeben. Er wird nie geändert.
+SchoolCourseNotSentYet=Noch nicht an Chamilo gesendet

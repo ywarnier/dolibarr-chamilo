@@ -434,3 +434,27 @@ SchoolAlreadyBilled=قبلاً صورت‌حساب یا سفارش شده
 SchoolBilled=صورت‌حساب یا سفارش شده
 SchoolNeedBillingRight=برای صدور صورت‌حساب به مجوز School و به مجوز ایجاد صورت‌حساب (ماژول صورت‌حساب‌ها) یا مجوز ایجاد سفارش (ماژول سفارش‌ها) نیاز دارید
 SchoolOrderModuleOff=برای ایجاد سفارش‌ها باید ماژول سفارش‌ها فعال باشد.
+
+# Creating and editing courses
+SchoolNewCourse=دورهٔ جدید
+SchoolEditCourse=ویرایش دوره
+SchoolCourseCreateHelp=دوره‌ای را که هنوز در Chamilo وجود ندارد در اینجا بسازید. این دوره در Dolibarr به‌صورت یک خدمت ساخته می‌شود که می‌توانید برای آن قیمت تعیین کنید، فاکتور صادر کنید و سفارش ثبت کنید، و در همگام‌سازی بعدی به Chamilo فرستاده می‌شود که کد و زبان آن را تعیین می‌کند. به این ترتیب می‌توانید بدون باز کردن Chamilo، یک پیشنهاد جدید را از بخش مدیریت ایجاد کنید. دوره‌هایی که از قبل در Chamilo وجود دارند با درون‌ریزی وارد می‌شوند.
+SchoolCourseEditHelp=عنوان، قیمت و میزان نمایان بودن هنگام ذخیره به Chamilo فرستاده می‌شوند. کد و زبان متعلق به Chamilo هستند و از اینجا قابل تغییر نیستند، و توضیحات و سایر فیلدهای خدمت در کارت محصول آن در Dolibarr ویرایش می‌شوند. آن‌ها را اینجا تغییر دهید تا Chamilo، فروشگاه آنلاین و فاکتورهای شما عنوان و قیمت یکسانی نشان دهند.
+SchoolVisibility=نمایان بودن در Chamilo
+SchoolVisibility0=بسته
+SchoolVisibility1=خصوصی: فقط کاربران ثبت‌نام‌شده
+SchoolVisibility2=باز برای کاربران پلتفرم
+SchoolVisibility3=باز برای همه
+SchoolVisibility4=پنهان
+SchoolVisibilityKeep=مانند Chamilo
+SchoolCourseVisibilityHelp=چه کسانی می‌توانند دوره را در Chamilo پیدا کنند و وارد آن شوند. گزینهٔ خصوصی انتخاب معمول یک مدرسه است: دانش‌آموزان وارد می‌شوند چون Dolibarr آن‌ها را ثبت‌نام می‌کند، نه چون دوره را پیدا کرده‌اند. این انتخاب به محض ارسال تغییر در Chamilo اعمال می‌شود.
+SchoolCoursePriceHelp=اگر دوره برای فروش نیست، خالی بگذارید. قیمت بدون مالیات است: قیمت فاکتورها و سفارش‌هاست و برای فروشگاه آنلاین در Chamilo نوشته می‌شود.
+SchoolCourseQueued=دوره ایجاد شد. در همگام‌سازی بعدی به Chamilo فرستاده می‌شود (یا از همگام‌سازی اکنون استفاده کنید).
+SchoolCourseSaved=دوره ذخیره شد. تغییر در همگام‌سازی بعدی به Chamilo فرستاده می‌شود.
+SchoolCourseNoChange=چیزی برای ذخیره وجود ندارد: دوره تغییر نکرده است.
+SchoolErrCourseTitleLong=عنوان نمی‌تواند بیش از ۲۵۰ نویسه باشد
+SchoolErrCourseVisibility=یک میزان نمایان بودن انتخاب کنید
+SchoolJobType_course=دوره
+SchoolChamiloCode=کد در Chamilo
+SchoolCourseCodeHelp=هنگام ایجاد دوره، بر اساس عنوان آن، توسط Chamilo داده می‌شود. هرگز تغییر نمی‌کند.
+SchoolCourseNotSentYet=هنوز به Chamilo فرستاده نشده است

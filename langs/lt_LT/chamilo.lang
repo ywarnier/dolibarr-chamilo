@@ -443,3 +443,27 @@ SchoolAlreadyBilled=jau įtraukta į sąskaitą arba užsakymą
 SchoolBilled=Įtraukta į sąskaitą arba užsakymą
 SchoolNeedBillingRight=Sąskaitoms išrašyti reikia mokyklos teisės ir teisės kurti sąskaitas-faktūras (modulis Sąskaitos-faktūros) arba teisės kurti užsakymus (modulis Užsakymai)
 SchoolOrderModuleOff=Norint kurti užsakymus, turi būti įjungtas modulis Užsakymai.
+
+# Creating and editing courses
+SchoolNewCourse=Naujas kursas
+SchoolEditCourse=Redaguoti kursą
+SchoolCourseCreateHelp=Sukurkite kursą čia, kai jo dar nėra Chamilo. Jis sukuriamas Dolibarr kaip paslauga, kuriai galite nustatyti kainą, išrašyti sąskaitą faktūrą ir pateikti užsakymą, o per kitą sinchronizavimą išsiunčiamas į Chamilo, kuri suteikia jam kodą ir kalbą. Tai reikalinga, kad naują pasiūlymą būtų galima atidaryti iš administravimo skyriaus, pirmiau neatidarant Chamilo. Chamilo jau esantys kursai įtraukiami naudojant Importuoti.
+SchoolCourseEditHelp=Pavadinimas, kaina ir matomumas į Chamilo siunčiami, kai išsaugote. Kodas ir kalba priklauso Chamilo ir iš čia nekeičiami, o aprašymas ir kiti paslaugos laukai redaguojami jos Dolibarr produkto kortelėje. Čia juos keičiate tam, kad Chamilo, internetinė parduotuvė ir jūsų sąskaitos faktūros rodytų tą patį pavadinimą ir tą pačią kainą.
+SchoolVisibility=Matomumas Chamilo
+SchoolVisibility0=Uždarytas
+SchoolVisibility1=Privatus: tik registruoti naudotojai
+SchoolVisibility2=Atviras platformos naudotojams
+SchoolVisibility3=Atviras visam pasauliui
+SchoolVisibility4=Paslėptas
+SchoolVisibilityKeep=Kaip Chamilo
+SchoolCourseVisibilityHelp=Kas gali rasti kursą ir į jį patekti Chamilo. Mokyklai įprastas pasirinkimas yra Privatus: mokiniai patenka į kursą todėl, kad juos užregistruoja Dolibarr, o ne todėl, kad jį rado. Pasirinkimas Chamilo pritaikomas, kai tik pakeitimas išsiunčiamas.
+SchoolCoursePriceHelp=Palikite tuščią, jei kursas neparduodamas. Kaina nurodoma be mokesčių: tai sąskaitų faktūrų ir užsakymų kaina, ir ji įrašoma į Chamilo internetinei parduotuvei.
+SchoolCourseQueued=Kursas sukurtas. Jis bus išsiųstas į Chamilo per kitą sinchronizavimą (arba naudokite Sinchronizuoti dabar).
+SchoolCourseSaved=Kursas išsaugotas. Pakeitimas bus išsiųstas į Chamilo per kitą sinchronizavimą.
+SchoolCourseNoChange=Nėra ką išsaugoti: kursas nebuvo pakeistas.
+SchoolErrCourseTitleLong=Pavadinimas negali būti ilgesnis nei 250 simbolių
+SchoolErrCourseVisibility=Pasirinkite matomumą
+SchoolJobType_course=Kursas
+SchoolChamiloCode=Kodas Chamilo
+SchoolCourseCodeHelp=Suteikia Chamilo kuriant kursą pagal jo pavadinimą. Jis niekada nekeičiamas.
+SchoolCourseNotSentYet=Dar neišsiųsta į Chamilo

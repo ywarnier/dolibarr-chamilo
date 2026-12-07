@@ -443,3 +443,27 @@ SchoolAlreadyBilled=xa facturado ou pedido
 SchoolBilled=Facturado ou pedido
 SchoolNeedBillingRight=Necesita o permiso Escola para facturar, e o permiso para crear facturas (módulo Facturas) ou o permiso para crear pedimentos (módulo Pedimentos)
 SchoolOrderModuleOff=O módulo Pedimentos debe estar activado para crear pedimentos.
+
+# Creating and editing courses
+SchoolNewCourse=Curso novo
+SchoolEditCourse=Editar o curso
+SchoolCourseCreateHelp=Cree aquí un curso cando aínda non exista en Chamilo. Créase en Dolibarr como un servizo ao que pode poñer prezo, facturar e pedir, e envíase a Chamilo na seguinte sincronización, que lle dá o seu código e o seu idioma. Necesítao para abrir unha oferta nova desde a administración sen abrir antes Chamilo. Os cursos que xa existen en Chamilo tráense con Importar.
+SchoolCourseEditHelp=A etiqueta, o prezo e a visibilidade envíanse a Chamilo ao gardar. O código e o idioma pertencen a Chamilo e non se poden cambiar desde aquí, e a descrición e os demais campos do servizo edítanse na súa ficha de produto de Dolibarr. Cámbieos aquí para que Chamilo, a tenda en liña e as súas facturas mostren a mesma etiqueta e o mesmo prezo.
+SchoolVisibility=Visibilidade en Chamilo
+SchoolVisibility0=Pechado
+SchoolVisibility1=Privado: só usuarios rexistrados
+SchoolVisibility2=Aberto aos usuarios da plataforma
+SchoolVisibility3=Aberto ao mundo
+SchoolVisibility4=Oculto
+SchoolVisibilityKeep=Como en Chamilo
+SchoolCourseVisibilityHelp=Quen pode atopar o curso e entrar nel en Chamilo. Privado é a opción habitual dunha escola: o alumnado entra porque Dolibarr o matricula, non porque atopase o curso. A opción aplícase en Chamilo en canto se envía o cambio.
+SchoolCoursePriceHelp=Déixeo baleiro se o curso non está á venda. O prezo é sen impostos: é o prezo das facturas e dos pedidos, e escríbese en Chamilo para a tenda en liña.
+SchoolCourseQueued=Curso creado. Enviarase a Chamilo na seguinte sincronización (ou use Sincronizar agora).
+SchoolCourseSaved=Curso gardado. O cambio enviarase a Chamilo na seguinte sincronización.
+SchoolCourseNoChange=Nada que gardar: o curso non se modificou.
+SchoolErrCourseTitleLong=A etiqueta non pode ter máis de 250 caracteres
+SchoolErrCourseVisibility=Escolla unha visibilidade
+SchoolJobType_course=Curso
+SchoolChamiloCode=Código en Chamilo
+SchoolCourseCodeHelp=Dao Chamilo ao crear o curso, a partir da súa etiqueta. Nunca se cambia.
+SchoolCourseNotSentYet=Aínda non enviado a Chamilo

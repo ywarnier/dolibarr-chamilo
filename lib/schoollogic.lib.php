@@ -166,7 +166,70 @@ function schoolMapCourse(array $item): ?array
 		'code' => substr($code, 0, 40),
 		'title' => $title !== '' ? $title : $code,
 		'language' => substr(trim((string) ($item['courseLanguage'] ?? '')), 0, 10),
+		'visibility' => isset($item['visibility']) && schoolValidCourseVisibility($item['visibility']) ? (int) $item['visibility'] : null,
 	);
+}
+
+/**
+ * The visibilities of a Chamilo course: 0 closed, 1 registered users only, 2 open to the users of the platform, 3 open to
+ * the world, 4 hidden.
+ *
+ * @return list<int>
+ */
+function schoolCourseVisibilities(): array
+{
+	return array(0, 1, 2, 3, 4);
+}
+
+/**
+ * @param mixed $value A visibility, as a number or a numeric text
+ * @return bool True for one of the five visibilities of Chamilo
+ */
+function schoolValidCourseVisibility($value): bool
+{
+	return (is_int($value) || (is_string($value) && preg_match('/^\d$/', $value) === 1)) && in_array((int) $value, schoolCourseVisibilities(), true);
+}
+
+/**
+ * What the form of a course (or an MCP tool) gives, checked: the title, the price and the visibility.
+ *
+ * @param string     $title      Label of the course
+ * @param string|int $price      Price excl. tax as typed; empty for none
+ * @param string|int $visibility Chamilo visibility; empty when it must stay as it is (a course already in Chamilo)
+ * @param bool       $mustChoose True when the visibility is required (a new course)
+ * @return array{errors:list<string>,title:string,price:float,visibility:?int} errors are language keys
+ */
+function schoolCheckCourseInput(string $title, $price, $visibility, bool $mustChoose): array
+{
+	$errors = array();
+	$title = trim($title);
+	if ($title === '') {
+		$errors[] = 'SchoolErrTitle';
+	} elseif (mb_strlen($title) > 250) {
+		$errors[] = 'SchoolErrCourseTitleLong';
+	}
+	$price = trim((string) $price);
+	$amount = 0.0;
+	if ($price !== '') {
+		$clean = str_replace(array(' ', "\xc2\xa0"), '', $price);
+		$clean = str_replace(',', '.', $clean);
+		if (!is_numeric($clean) || (float) $clean < 0) {
+			$errors[] = 'SchoolErrActivityPrice';
+		} else {
+			$amount = round((float) $clean, 2);
+		}
+	}
+	$chosen = null;
+	if (trim((string) $visibility) === '') {
+		if ($mustChoose) {
+			$errors[] = 'SchoolErrCourseVisibility';
+		}
+	} elseif (!schoolValidCourseVisibility(trim((string) $visibility))) {
+		$errors[] = 'SchoolErrCourseVisibility';
+	} else {
+		$chosen = (int) trim((string) $visibility);
+	}
+	return array('errors' => $errors, 'title' => $title, 'price' => $amount, 'visibility' => $chosen);
 }
 
 /**

@@ -434,3 +434,27 @@ SchoolAlreadyBilled=zaten faturalandırıldı veya sipariş edildi
 SchoolBilled=Faturalandırıldı veya sipariş edildi
 SchoolNeedBillingRight=Faturalamak için Okul iznine ve fatura oluşturma iznine (Faturalar modülü) veya sipariş oluşturma iznine (Siparişler modülü) ihtiyacınız vardır
 SchoolOrderModuleOff=Sipariş oluşturmak için Siparişler modülü etkin olmalıdır.
+
+# Creating and editing courses
+SchoolNewCourse=Yeni kurs
+SchoolEditCourse=Kursu düzenle
+SchoolCourseCreateHelp=Kurs Chamilo'da henüz yoksa buradan oluşturun. Dolibarr'da fiyatlandırabileceğiniz, faturalandırabileceğiniz ve sipariş verebileceğiniz bir hizmet olarak oluşturulur, ardından bir sonraki eşzamanlamada Chamilo'ya gönderilir ve kodunu ve dilini orada alır. Önce Chamilo'yu açmadan yönetim panelinden yeni bir teklif başlatmak için buna ihtiyacınız vardır. Chamilo'da zaten var olan kurslar İçe aktar ile getirilir.
+SchoolCourseEditHelp=Etiket, fiyat ve görünürlük kaydettiğinizde Chamilo'ya gönderilir. Kod ve dil Chamilo'ya aittir ve buradan değiştirilemez; açıklama ve hizmetin diğer alanları ise Dolibarr ürün kartından düzenlenir. Chamilo, çevrimiçi mağaza ve faturalarınız aynı etiketi ve aynı fiyatı göstersin diye etiketi, fiyatı ve görünürlüğü burada değiştirirsiniz.
+SchoolVisibility=Chamilo'daki görünürlük
+SchoolVisibility0=Kapalı
+SchoolVisibility1=Özel: yalnızca kayıtlı kullanıcılar
+SchoolVisibility2=Platform kullanıcılarına açık
+SchoolVisibility3=Herkese açık
+SchoolVisibility4=Gizli
+SchoolVisibilityKeep=Chamilo'daki gibi
+SchoolCourseVisibilityHelp=Kursu Chamilo'da kimlerin bulabileceği ve girebileceği. Özel, bir okul için olağan seçimdir: öğrenciler kursu buldukları için değil, Dolibarr onları kaydettiği için girer. Seçim, değişiklik gönderilir gönderilmez Chamilo'da uygulanır.
+SchoolCoursePriceHelp=Kurs satışta değilse boş bırakın. Fiyat KDV hariçtir: faturaların ve siparişlerin fiyatıdır ve çevrimiçi mağaza için Chamilo'ya yazılır.
+SchoolCourseQueued=Kurs oluşturuldu. Bir sonraki eşzamanlamada Chamilo'ya gönderilecek (veya Şimdi eşzamanla'yı kullanın).
+SchoolCourseSaved=Kurs kaydedildi. Değişiklik bir sonraki eşzamanlamada Chamilo'ya gönderilecek.
+SchoolCourseNoChange=Kaydedilecek bir şey yok: kurs değiştirilmedi.
+SchoolErrCourseTitleLong=Etiket 250 karakterden uzun olamaz
+SchoolErrCourseVisibility=Bir görünürlük seçin
+SchoolJobType_course=Kurs
+SchoolChamiloCode=Chamilo'daki kod
+SchoolCourseCodeHelp=Kurs oluşturulurken etiketinden yola çıkılarak Chamilo tarafından verilir. Asla değiştirilmez.
+SchoolCourseNotSentYet=Henüz Chamilo'ya gönderilmedi

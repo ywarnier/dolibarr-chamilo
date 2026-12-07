@@ -434,3 +434,27 @@ SchoolAlreadyBilled=allerede fakturert eller bestilt
 SchoolBilled=Fakturert eller bestilt
 SchoolNeedBillingRight=Du trenger School-rettigheten til å fakturere, og rettigheten til å opprette fakturaer (modulen Fakturaer) eller rettigheten til å opprette ordre (modulen Ordre)
 SchoolOrderModuleOff=Modulen Ordre må være aktivert for å opprette ordre.
+
+# Creating and editing courses
+SchoolNewCourse=Nytt kurs
+SchoolEditCourse=Rediger kurset
+SchoolCourseCreateHelp=Opprett et kurs her når det ikke finnes i Chamilo ennå. Det opprettes i Dolibarr som en tjeneste du kan prise, fakturere og bestille, og sendes deretter til Chamilo ved neste synkronisering, som gir det en kode og et språk. Slik kan du åpne et nytt tilbud fra administrasjonen uten å åpne Chamilo først. Kurs som allerede finnes i Chamilo, hentes inn med Importer.
+SchoolCourseEditHelp=Navnet, prisen og synligheten sendes til Chamilo når du lagrer. Koden og språket tilhører Chamilo og kan ikke endres herfra, og beskrivelsen og de andre feltene i tjenesten redigeres på produktkortet i Dolibarr. Du endrer dem her slik at Chamilo, nettbutikken og fakturaene dine viser samme navn og samme pris.
+SchoolVisibility=Synlighet i Chamilo
+SchoolVisibility0=Stengt
+SchoolVisibility1=Privat: kun registrerte brukere
+SchoolVisibility2=Åpent for plattformens brukere
+SchoolVisibility3=Åpent for alle
+SchoolVisibility4=Skjult
+SchoolVisibilityKeep=Som i Chamilo
+SchoolCourseVisibilityHelp=Hvem som kan finne kurset og komme inn i det i Chamilo. Privat er det vanlige valget for en skole: elevene kommer inn fordi Dolibarr melder dem på, ikke fordi de fant kurset. Valget brukes i Chamilo så snart endringen er sendt.
+SchoolCoursePriceHelp=La feltet stå tomt hvis kurset ikke er til salgs. Prisen er eksklusive avgifter: det er prisen på fakturaer og bestillinger, og den skrives til Chamilo for nettbutikken.
+SchoolCourseQueued=Kurset er opprettet. Det sendes til Chamilo ved neste synkronisering (eller bruk Synkroniser nå).
+SchoolCourseSaved=Kurset er lagret. Endringen sendes til Chamilo ved neste synkronisering.
+SchoolCourseNoChange=Ingenting å lagre: kurset er ikke endret.
+SchoolErrCourseTitleLong=Navnet kan ikke være lengre enn 250 tegn
+SchoolErrCourseVisibility=Velg en synlighet
+SchoolJobType_course=Kurs
+SchoolChamiloCode=Kode i Chamilo
+SchoolCourseCodeHelp=Gis av Chamilo når kurset opprettes, ut fra navnet. Den endres aldri.
+SchoolCourseNotSentYet=Ikke sendt til Chamilo ennå

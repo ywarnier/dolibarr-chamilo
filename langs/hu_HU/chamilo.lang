@@ -434,3 +434,27 @@ SchoolAlreadyBilled=már kiszámlázva vagy megrendelve
 SchoolBilled=Kiszámlázva vagy megrendelve
 SchoolNeedBillingRight=Szüksége van a School számlázási jogosultságra, valamint a számlák létrehozásának jogára (Számlák modul) vagy a megrendelések létrehozásának jogára (Megrendelések modul)
 SchoolOrderModuleOff=A megrendelések létrehozásához a Megrendelések modult engedélyezni kell.
+
+# Creating and editing courses
+SchoolNewCourse=Új kurzus
+SchoolEditCourse=A kurzus szerkesztése
+SchoolCourseCreateHelp=Itt hozhat létre kurzust, ha az még nem létezik a Chamilo-ban. A Dolibarr-ban szolgáltatásként jön létre, amelyhez árat rendelhet, amelyről számlát állíthat ki és amelyre megrendelést adhat, majd a következő szinkronizáláskor elküldésre kerül a Chamilo-ba, amely kódot és nyelvet ad neki. Erre azért van szükség, hogy új ajánlatot nyithasson az adminisztrációs felületről anélkül, hogy előbb megnyitná a Chamilo-t. A Chamilo-ban már meglévő kurzusokat az Importálás segítségével veheti át.
+SchoolCourseEditHelp=A megnevezés, az ár és a láthatóság mentéskor kerül elküldésre a Chamilo-ba. A kód és a nyelv a Chamilo-hoz tartozik, innen nem módosítható, a szolgáltatás leírását és egyéb mezőit pedig a Dolibarr termékkartonján szerkesztheti. A megnevezést és az árat azért itt módosítja, hogy a Chamilo, a webáruház és a számlák ugyanazt a megnevezést és ugyanazt az árat jelenítsék meg.
+SchoolVisibility=Láthatóság a Chamilo-ban
+SchoolVisibility0=Zárt
+SchoolVisibility1=Privát: csak regisztrált felhasználók
+SchoolVisibility2=Nyitott a platform felhasználói számára
+SchoolVisibility3=Nyitott mindenki számára
+SchoolVisibility4=Rejtett
+SchoolVisibilityKeep=Ahogy a Chamilo-ban van
+SchoolCourseVisibilityHelp=Ki találhatja meg a kurzust és léphet be oda a Chamilo-ban. Az iskoláknál a Privát a szokásos választás: a hallgatók azért lépnek be, mert a Dolibarr beiratkoztatja őket, nem azért, mert megtalálták a kurzust. A választás a Chamilo-ban a módosítás elküldésével azonnal érvénybe lép.
+SchoolCoursePriceHelp=Hagyja üresen, ha a kurzus nem eladó. Az ár adó nélküli: ez a számlák és a megrendelések ára, és a webáruház számára a Chamilo-ba is beíródik.
+SchoolCourseQueued=A kurzus létrejött. A következő szinkronizáláskor elküldésre kerül a Chamilo-ba (vagy használja a Szinkronizálás most gombot).
+SchoolCourseSaved=A kurzus mentve. A módosítás a következő szinkronizáláskor kerül elküldésre a Chamilo-ba.
+SchoolCourseNoChange=Nincs mit menteni: a kurzus nem változott.
+SchoolErrCourseTitleLong=A megnevezés legfeljebb 250 karakter hosszú lehet
+SchoolErrCourseVisibility=Válasszon láthatóságot
+SchoolJobType_course=Kurzus
+SchoolChamiloCode=Kód a Chamilo-ban
+SchoolCourseCodeHelp=A Chamilo adja a kurzus létrehozásakor, a megnevezése alapján. Soha nem módosul.
+SchoolCourseNotSentYet=Még nincs elküldve a Chamilo-ba

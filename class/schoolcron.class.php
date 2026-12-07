@@ -24,6 +24,7 @@ declare(strict_types=1);
 
 require_once __DIR__.'/../lib/school.lib.php';
 require_once __DIR__.'/syncqueue.class.php';
+require_once __DIR__.'/schoolcoursesync.class.php';
 require_once __DIR__.'/schoolsessionsync.class.php';
 require_once __DIR__.'/schoolteachersync.class.php';
 require_once __DIR__.'/schoolstudentsync.class.php';
@@ -124,6 +125,9 @@ class SchoolCron
 	private function dispatch(ChamiloClient $client, array $job): array
 	{
 		global $user;
+		if ($job['type'] === 'course' && in_array($job['action'], array('create', 'update'), true)) {
+			return (new SchoolCourseSync($this->db, $user))->push($client, (int) $job['object_id']);
+		}
 		if ($job['type'] === 'session' && in_array($job['action'], array('create', 'update'), true)) {
 			return (new SchoolSessionSync($this->db, $user))->push($client, (int) $job['object_id']);
 		}

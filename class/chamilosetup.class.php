@@ -154,6 +154,25 @@ class ChamiloSetup
 	}
 
 	/**
+	 * Empty the value of a field for one item, when it has one. Nothing is created for an item that has none.
+	 *
+	 * @param int $fieldId Chamilo extra field id
+	 * @param int $itemId  Course or session id in Chamilo
+	 * @return array{ok:bool,action:string,error:string} action is updated or unchanged
+	 */
+	public function clearValue(int $fieldId, int $itemId): array
+	{
+		$rows = $this->valuesOfField($fieldId);
+		if ($rows === null) {
+			return array('ok' => false, 'action' => '', 'error' => 'Could not read the values of field '.$fieldId);
+		}
+		if (!isset($rows[$itemId]) || $rows[$itemId]['value'] === '') {
+			return array('ok' => true, 'action' => 'unchanged', 'error' => '');
+		}
+		return $this->setValue($fieldId, $itemId, '');
+	}
+
+	/**
 	 * Every stored value of a field, keyed by item id. The API cannot filter by item, so the field is read once.
 	 *
 	 * @param int $fieldId Field id

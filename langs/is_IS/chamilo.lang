@@ -434,3 +434,27 @@ SchoolAlreadyBilled=þegar reikningsfært eða pantað
 SchoolBilled=Reikningsfært eða pantað
 SchoolNeedBillingRight=Þú þarft School-réttinn til að innheimta og réttinn til að búa til reikninga (einingin Reikningar) eða réttinn til að búa til pantanir (einingin Pantanir)
 SchoolOrderModuleOff=Einingin Pantanir verður að vera virk til að búa til pantanir.
+
+# Creating and editing courses
+SchoolNewCourse=Nýtt námskeið
+SchoolEditCourse=Breyta námskeiðinu
+SchoolCourseCreateHelp=Búðu hér til námskeið sem er ekki enn til í Chamilo. Það er búið til í Dolibarr sem þjónusta sem hægt er að verðleggja, gefa út reikninga fyrir og taka við pöntunum á, og er síðan sent til Chamilo við næstu samstillingu, sem gefur því kóða og tungumál. Þannig geturðu opnað nýtt tilboð úr stjórnborðinu án þess að opna Chamilo fyrst. Námskeið sem þegar eru til í Chamilo eru sótt með Flytja inn.
+SchoolCourseEditHelp=Heiti, verð og sýnileiki eru send til Chamilo þegar þú vistar. Kóðinn og tungumálið tilheyra Chamilo og er ekki hægt að breyta héðan, og lýsingunni og öðrum reitum þjónustunnar er breytt á vörukorti hennar í Dolibarr. Þú breytir þeim hér svo að Chamilo, vefverslunin og reikningarnir þínir sýni sama heiti og sama verð.
+SchoolVisibility=Sýnileiki í Chamilo
+SchoolVisibility0=Lokað
+SchoolVisibility1=Einkanámskeið: aðeins skráðir notendur
+SchoolVisibility2=Opið notendum vettvangsins
+SchoolVisibility3=Opið öllum
+SchoolVisibility4=Falið
+SchoolVisibilityKeep=Eins og í Chamilo
+SchoolCourseVisibilityHelp=Hverjir geta fundið námskeiðið og farið inn á það í Chamilo. Einkanámskeið er venjulegt val fyrir skóla: nemendur fara inn vegna þess að Dolibarr skráir þá, ekki vegna þess að þeir fundu námskeiðið. Valið tekur gildi í Chamilo um leið og breytingin er send.
+SchoolCoursePriceHelp=Hafðu reitinn auðan ef námskeiðið er ekki til sölu. Verðið er án skatts: það er verðið á reikningum og pöntunum og það er skrifað í Chamilo fyrir vefverslunina.
+SchoolCourseQueued=Námskeiðið hefur verið búið til. Það verður sent til Chamilo við næstu samstillingu (eða notaðu Samstilla núna).
+SchoolCourseSaved=Námskeiðið hefur verið vistað. Breytingin verður send til Chamilo við næstu samstillingu.
+SchoolCourseNoChange=Engu að vista: námskeiðinu var ekki breytt.
+SchoolErrCourseTitleLong=Heitið má ekki vera lengra en 250 stafir
+SchoolErrCourseVisibility=Veldu sýnileika
+SchoolJobType_course=Námskeið
+SchoolChamiloCode=Kóði í Chamilo
+SchoolCourseCodeHelp=Chamilo úthlutar honum þegar námskeiðið er búið til, út frá heiti þess. Honum er aldrei breytt.
+SchoolCourseNotSentYet=Ekki enn sent til Chamilo

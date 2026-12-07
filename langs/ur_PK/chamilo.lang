@@ -434,3 +434,27 @@ SchoolAlreadyBilled=انوائس یا آرڈر پہلے ہی بن چکا ہے
 SchoolBilled=انوائس یا آرڈر بن چکا
 SchoolNeedBillingRight=انوائس بنانے کے لیے آپ کو اسکول کا حق درکار ہے، اور انوائسز بنانے کا حق (انوائسز ماڈیول) یا آرڈرز بنانے کا حق (آرڈرز ماڈیول)
 SchoolOrderModuleOff=آرڈرز بنانے کے لیے آرڈرز ماڈیول فعال ہونا چاہیے۔
+
+# Creating and editing courses
+SchoolNewCourse=نیا کورس
+SchoolEditCourse=کورس میں ترمیم کریں
+SchoolCourseCreateHelp=جب کورس Chamilo میں ابھی موجود نہ ہو تو اسے یہاں بنائیں۔ یہ Dolibarr میں ایک سروس کے طور پر بنتا ہے جس کی آپ قیمت مقرر کر سکتے ہیں، انوائس جاری کر سکتے ہیں اور آرڈر لے سکتے ہیں، پھر اگلی ہم آہنگی پر اسے Chamilo کو بھیج دیا جاتا ہے جو اسے کوڈ اور زبان دیتا ہے۔ اس سے آپ پہلے Chamilo کھولے بغیر بیک آفس سے نئی پیشکش شروع کر سکتے ہیں۔ جو کورسز Chamilo میں پہلے سے موجود ہیں وہ درآمد کریں کے ذریعے لائے جاتے ہیں۔
+SchoolCourseEditHelp=محفوظ کرتے وقت لیبل، قیمت اور مرئیت Chamilo کو بھیج دی جاتی ہیں۔ کوڈ اور زبان Chamilo کے ہیں اور یہاں سے تبدیل نہیں کیے جا سکتے، جبکہ سروس کی تفصیل اور دیگر فیلڈز اس کے Dolibarr پروڈکٹ کارڈ پر ایڈٹ کی جاتی ہیں۔ آپ انہیں یہاں اس لیے تبدیل کرتے ہیں کہ Chamilo، آن لائن شاپ اور آپ کی انوائسز میں ایک ہی لیبل اور ایک ہی قیمت نظر آئے۔
+SchoolVisibility=Chamilo میں مرئیت
+SchoolVisibility0=بند
+SchoolVisibility1=نجی: صرف رجسٹرڈ صارفین
+SchoolVisibility2=پلیٹ فارم کے صارفین کے لیے کھلا
+SchoolVisibility3=سب کے لیے کھلا
+SchoolVisibility4=پوشیدہ
+SchoolVisibilityKeep=جیسا Chamilo میں ہے
+SchoolCourseVisibilityHelp=Chamilo میں کون کورس تلاش کر سکتا ہے اور اس میں داخل ہو سکتا ہے۔ اسکول کے لیے نجی عام انتخاب ہے: طلبہ اس لیے داخل ہوتے ہیں کہ Dolibarr انہیں اندراج کرتا ہے، اس لیے نہیں کہ انہوں نے کورس خود تلاش کیا۔ انتخاب تبدیلی بھیجتے ہی Chamilo میں لاگو ہو جاتا ہے۔
+SchoolCoursePriceHelp=اگر کورس برائے فروخت نہیں ہے تو خالی چھوڑیں۔ قیمت ٹیکس کے بغیر ہے: یہ انوائسز اور آرڈرز کی قیمت ہے، اور اسے آن لائن شاپ کے لیے Chamilo میں لکھا جاتا ہے۔
+SchoolCourseQueued=کورس بن گیا۔ اسے اگلی ہم آہنگی پر Chamilo کو بھیج دیا جائے گا (یا ابھی ہم آہنگ کریں استعمال کریں)۔
+SchoolCourseSaved=کورس محفوظ ہو گیا۔ تبدیلی اگلی ہم آہنگی پر Chamilo کو بھیج دی جائے گی۔
+SchoolCourseNoChange=محفوظ کرنے کے لیے کچھ نہیں: کورس تبدیل نہیں ہوا۔
+SchoolErrCourseTitleLong=لیبل 250 حروف سے لمبا نہیں ہو سکتا
+SchoolErrCourseVisibility=مرئیت منتخب کریں
+SchoolJobType_course=کورس
+SchoolChamiloCode=Chamilo میں کوڈ
+SchoolCourseCodeHelp=کورس بناتے وقت Chamilo اس کے لیبل سے یہ دیتا ہے۔ یہ کبھی تبدیل نہیں ہوتا۔
+SchoolCourseNotSentYet=ابھی Chamilo کو نہیں بھیجا گیا

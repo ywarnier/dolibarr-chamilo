@@ -443,3 +443,27 @@ SchoolAlreadyBilled=已开具发票或已下订单
 SchoolBilled=已开具发票或已下订单
 SchoolNeedBillingRight=您需要 School 开票权限，以及创建发票的权限（发票模块）或创建订单的权限（订单模块）
 SchoolOrderModuleOff=必须启用订单模块才能创建订单。
+
+# Creating and editing courses
+SchoolNewCourse=新建课程
+SchoolEditCourse=编辑课程
+SchoolCourseCreateHelp=当课程在 Chamilo 中尚不存在时，请在此创建。它会在 Dolibarr 中作为服务创建，您可以为其定价、开具发票和下订单，然后在下一次同步时发送到 Chamilo，由 Chamilo 为其分配代码和语言。有了这个功能，您无需先打开 Chamilo，就可以在后台开设新的课程。Chamilo 中已有的课程请通过导入带入。
+SchoolCourseEditHelp=保存时，名称、价格和可见性会发送到 Chamilo。代码和语言归 Chamilo 所有，无法在此更改；服务的描述和其他字段请在其 Dolibarr 产品卡上编辑。在此更改名称和价格，可使 Chamilo、网上商店和您的发票显示相同的名称和价格。
+SchoolVisibility=Chamilo 中的可见性
+SchoolVisibility0=关闭
+SchoolVisibility1=私有：仅限注册用户
+SchoolVisibility2=对平台用户开放
+SchoolVisibility3=对所有人开放
+SchoolVisibility4=隐藏
+SchoolVisibilityKeep=与 Chamilo 中相同
+SchoolCourseVisibilityHelp=谁可以在 Chamilo 中找到并进入该课程。对学校而言，私有是常见的选择：学员进入课程是因为 Dolibarr 为他们注册，而不是因为他们找到了课程。更改一经发送，该选择即在 Chamilo 中生效。
+SchoolCoursePriceHelp=如果课程不出售，请留空。价格不含税：它是发票和订单的价格，并会写入 Chamilo 供网上商店使用。
+SchoolCourseQueued=课程已创建。它将在下一次同步时发送到 Chamilo（或使用立即同步）。
+SchoolCourseSaved=课程已保存。更改将在下一次同步时发送到 Chamilo。
+SchoolCourseNoChange=没有需要保存的内容：课程未被更改。
+SchoolErrCourseTitleLong=名称不能超过 250 个字符
+SchoolErrCourseVisibility=请选择可见性
+SchoolJobType_course=课程
+SchoolChamiloCode=Chamilo 中的代码
+SchoolCourseCodeHelp=创建课程时由 Chamilo 根据其名称分配。它永远不会被更改。
+SchoolCourseNotSentYet=尚未发送到 Chamilo

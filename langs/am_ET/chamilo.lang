@@ -434,3 +434,27 @@ SchoolAlreadyBilled=ቀድሞ ደረሰኝ የተቆረጠለት ወይም የ�
 SchoolBilled=ደረሰኝ የተቆረጠለት ወይም የታዘዘ
 SchoolNeedBillingRight=ደረሰኝ ለመቁረጥ የSchool መብት፣ እና ደረሰኞችን የመፍጠር መብት (የደረሰኞች ሞጁል) ወይም ትዕዛዞችን የመፍጠር መብት (የትዕዛዞች ሞጁል) ያስፈልግዎታል
 SchoolOrderModuleOff=ትዕዛዞችን ለመፍጠር የትዕዛዞች ሞጁል መንቃት አለበት።
+
+# Creating and editing courses
+SchoolNewCourse=አዲስ ኮርስ
+SchoolEditCourse=ኮርሱን አርም
+SchoolCourseCreateHelp=በ Chamilo ውስጥ ገና የሌለ ኮርስ እዚህ ይፍጠሩ። በ Dolibarr ውስጥ ዋጋ ሊያወጡለት፣ ደረሰኝ ሊቆርጡለት እና ትዕዛዝ ሊቀበሉለት የሚችሉት አገልግሎት ሆኖ ይፈጠራል፣ ከዚያም በሚቀጥለው ማመሳሰል ወደ Chamilo ይላካል፣ እሱም ኮድና ቋንቋ ይሰጠዋል። ይህም መጀመሪያ Chamilo ሳይከፍቱ ከአስተዳደር ክፍል አዲስ አቅርቦት እንዲከፍቱ ያስችልዎታል። በ Chamilo ውስጥ ቀድሞ ያሉ ኮርሶች በማስመጣት ይመጣሉ።
+SchoolCourseEditHelp=ስሙ፣ ዋጋው እና ታይነቱ ሲያስቀምጡ ወደ Chamilo ይላካሉ። ኮዱና ቋንቋው የ Chamilo ናቸው፣ ከዚህ መቀየር አይቻልም፤ መግለጫውና የአገልግሎቱ ሌሎች መስኮች በ Dolibarr የምርት ካርዱ ላይ ይስተካከላሉ። Chamilo፣ የመስመር ላይ ሱቁና ደረሰኞችዎ ተመሳሳይ ስምና ተመሳሳይ ዋጋ እንዲያሳዩ እዚህ ይቀይሯቸው።
+SchoolVisibility=በ Chamilo ውስጥ ታይነት
+SchoolVisibility0=ዝግ
+SchoolVisibility1=የግል፡ የተመዘገቡ ተጠቃሚዎች ብቻ
+SchoolVisibility2=ለመድረኩ ተጠቃሚዎች ክፍት
+SchoolVisibility3=ለሁሉም ክፍት
+SchoolVisibility4=የተደበቀ
+SchoolVisibilityKeep=በ Chamilo ውስጥ እንዳለ
+SchoolCourseVisibilityHelp=ኮርሱን በ Chamilo ውስጥ ማን ማግኘትና መግባት እንደሚችል። ለትምህርት ቤት የተለመደው ምርጫ የግል ነው፦ ተማሪዎች የሚገቡት Dolibarr ስለሚመዘግባቸው ነው እንጂ ኮርሱን ስላገኙት አይደለም። ምርጫው ለውጡ እንደተላከ በ Chamilo ውስጥ ይተገበራል።
+SchoolCoursePriceHelp=ኮርሱ ለሽያጭ ካልቀረበ ባዶ ይተዉት። ዋጋው ያለ ታክስ ነው፦ የደረሰኞችና የትዕዛዞች ዋጋ ነው፣ እና ለመስመር ላይ ሱቁ በ Chamilo ውስጥ ይጻፋል።
+SchoolCourseQueued=ኮርሱ ተፈጥሯል። በሚቀጥለው ማመሳሰል ወደ Chamilo ይላካል (ወይም አሁን አመሳስል ይጠቀሙ)።
+SchoolCourseSaved=ኮርሱ ተቀምጧል። ለውጡ በሚቀጥለው ማመሳሰል ወደ Chamilo ይላካል።
+SchoolCourseNoChange=የሚቀመጥ ነገር የለም፦ ኮርሱ አልተቀየረም።
+SchoolErrCourseTitleLong=ስሙ ከ250 ቁምፊዎች በላይ ሊረዝም አይችልም
+SchoolErrCourseVisibility=ታይነት ይምረጡ
+SchoolJobType_course=ኮርስ
+SchoolChamiloCode=በ Chamilo ውስጥ ያለ ኮድ
+SchoolCourseCodeHelp=ኮርሱ ሲፈጠር ከስሙ በመነሳት በ Chamilo ይሰጣል። በፍጹም አይቀየርም።
+SchoolCourseNotSentYet=ገና ወደ Chamilo አልተላከም

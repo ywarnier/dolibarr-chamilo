@@ -43,7 +43,7 @@ class SchoolSyncLog
 	 */
 	public static function types(): array
 	{
-		return array('session', 'teacher', 'course_teachers', 'session_teachers', 'student', 'guardian', 'enrolment', 'class', 'branch', 'room', 'occurrence');
+		return array('course', 'session', 'teacher', 'course_teachers', 'session_teachers', 'student', 'guardian', 'enrolment', 'class', 'branch', 'room', 'occurrence');
 	}
 
 	/**
@@ -112,6 +112,9 @@ class SchoolSyncLog
 		};
 		$gone = array('label' => '#'.$id, 'url' => '');
 		switch ($type) {
+			case 'course':
+				$o = $one("SELECT p.label FROM {$P}chamilo_course AS c INNER JOIN {$P}product AS p ON p.rowid = c.fk_product WHERE c.rowid = ".$id);
+				return $o ? array('label' => (string) $o->label, 'url' => $base('course_card.php', '?id='.$id)) : $gone;
 			case 'session':
 			case 'session_teachers':
 				$o = $one("SELECT p.label FROM {$P}chamilo_session AS s INNER JOIN {$P}product AS p ON p.rowid = s.fk_product WHERE s.rowid = ".$id);

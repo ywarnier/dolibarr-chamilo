@@ -434,3 +434,27 @@ SchoolAlreadyBilled=již fakturováno nebo objednáno
 SchoolBilled=Fakturováno nebo objednáno
 SchoolNeedBillingRight=Potřebujete oprávnění School k fakturaci a oprávnění vytvářet faktury (modul Faktury) nebo oprávnění vytvářet objednávky (modul Objednávky)
 SchoolOrderModuleOff=Pro vytváření objednávek musí být povolen modul Objednávky.
+
+# Creating and editing courses
+SchoolNewCourse=Nový kurz
+SchoolEditCourse=Upravit kurz
+SchoolCourseCreateHelp=Zde vytvořte kurz, který v Chamilo ještě neexistuje. V Dolibarr se vytvoří jako služba, kterou lze ocenit, fakturovat a objednat, a při další synchronizaci se odešle do Chamilo, které mu přidělí kód a jazyk. Díky tomu můžete otevřít novou nabídku ze správy, aniž byste museli nejprve otevírat Chamilo. Kurzy, které v Chamilo již existují, se přebírají pomocí Importovat.
+SchoolCourseEditHelp=Název, cena a viditelnost se po uložení odešlou do Chamilo. Kód a jazyk patří Chamilo a odtud je nelze změnit a popis a ostatní pole služby se upravují na její produktové kartě v Dolibarr. Změňte je zde, aby Chamilo, internetový obchod i vaše faktury zobrazovaly stejný název a stejnou cenu.
+SchoolVisibility=Viditelnost v Chamilo
+SchoolVisibility0=Uzavřený
+SchoolVisibility1=Soukromý: pouze registrovaní uživatelé
+SchoolVisibility2=Otevřený uživatelům platformy
+SchoolVisibility3=Otevřený všem
+SchoolVisibility4=Skrytý
+SchoolVisibilityKeep=Jako v Chamilo
+SchoolCourseVisibilityHelp=Kdo může kurz v Chamilo najít a vstoupit do něj. Pro školu je obvyklou volbou soukromý: studenti do kurzu vstupují, protože je zapíše Dolibarr, a ne proto, že kurz našli. Volba se v Chamilo použije, jakmile se změna odešle.
+SchoolCoursePriceHelp=Nechte prázdné, pokud se kurz neprodává. Cena je bez daně: je to cena faktur a objednávek a zapisuje se do Chamilo pro internetový obchod.
+SchoolCourseQueued=Kurz byl vytvořen. Při další synchronizaci se odešle do Chamilo (nebo použijte Synchronizovat nyní).
+SchoolCourseSaved=Kurz byl uložen. Změna se odešle do Chamilo při další synchronizaci.
+SchoolCourseNoChange=Není co uložit: kurz nebyl změněn.
+SchoolErrCourseTitleLong=Název nesmí být delší než 250 znaků
+SchoolErrCourseVisibility=Vyberte viditelnost
+SchoolJobType_course=Kurz
+SchoolChamiloCode=Kód v Chamilo
+SchoolCourseCodeHelp=Přidělí Chamilo při vytvoření kurzu na základě jeho názvu. Nikdy se nemění.
+SchoolCourseNotSentYet=Zatím neodesláno do Chamilo

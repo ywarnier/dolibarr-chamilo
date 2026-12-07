@@ -443,3 +443,27 @@ SchoolAlreadyBilled=already invoiced or ordered
 SchoolBilled=Invoiced or ordered
 SchoolNeedBillingRight=You need the School right to invoice, and the right to create invoices (Invoices module) or the right to create orders (Orders module)
 SchoolOrderModuleOff=The Orders module must be enabled to create orders.
+
+# Creating and editing courses
+SchoolNewCourse=New course
+SchoolEditCourse=Edit the course
+SchoolCourseCreateHelp=Create a course here when it does not exist in Chamilo yet. It is created in Dolibarr as a service you can price, invoice and order, then sent to Chamilo at the next synchronization, which gives it its code and language. You need this to open a new offer from the back office without opening Chamilo first. Courses that already exist in Chamilo are brought in with Import instead.
+SchoolCourseEditHelp=The label, the price and the visibility are sent to Chamilo when you save. The code and the language belong to Chamilo and cannot be changed from here, and the description and the other fields of the service are edited on its Dolibarr product card. You change them here so that Chamilo, the online shop and your invoices all show the same label and the same price.
+SchoolVisibility=Visibility in Chamilo
+SchoolVisibility0=Closed
+SchoolVisibility1=Private: registered users only
+SchoolVisibility2=Open to the users of the platform
+SchoolVisibility3=Open to the world
+SchoolVisibility4=Hidden
+SchoolVisibilityKeep=As it is in Chamilo
+SchoolCourseVisibilityHelp=Who can find and enter the course in Chamilo. Private is the usual choice for a school: students enter because Dolibarr enrols them, not because they found the course. The choice is applied in Chamilo as soon as the change is sent.
+SchoolCoursePriceHelp=Leave empty if the course is not for sale. The price is excl. tax: it is the price of invoices and orders, and it is written in Chamilo for the online shop.
+SchoolCourseQueued=Course created. It will be sent to Chamilo at the next synchronization (or use Synchronize now).
+SchoolCourseSaved=Course saved. The change will be sent to Chamilo at the next synchronization.
+SchoolCourseNoChange=Nothing to save: the course was not changed.
+SchoolErrCourseTitleLong=The label cannot be longer than 250 characters
+SchoolErrCourseVisibility=Choose a visibility
+SchoolJobType_course=Course
+SchoolChamiloCode=Code in Chamilo
+SchoolCourseCodeHelp=Given by Chamilo when the course is created, from its label. It is never changed.
+SchoolCourseNotSentYet=Not sent to Chamilo yet

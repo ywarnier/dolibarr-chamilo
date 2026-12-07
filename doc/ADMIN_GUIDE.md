@@ -63,6 +63,7 @@ Assign them in **Home > Setup > Users and groups** (a user or a group, tab *Perm
 | Screen | See it | Change something |
 |---|---|---|
 | Home, lists, cards, schedule, rooms | `read` | see below |
+| Courses: **New course** and the pencil (label, price, visibility) | `read` | `write` |
 | Courses: **Import from Chamilo** | `read` | `sync` |
 | Sessions: **New session** | `read` | `write` |
 | Courses and sessions: choose teachers or coaches | | `teacher` |
@@ -128,6 +129,7 @@ The School home page shows the number of jobs per status.
 
 - Two extra fields on **courses** and two on **sessions**: `dolibarr_id` (text, the Dolibarr **product id**) and `price` (decimal). They hold the link between the two systems and let Dolibarr find an object again without relying on its title.
 - `price` is the field the Chamilo WordPress storefront plugin reads. It is written only when the Dolibarr price is above zero: for the storefront, an item with no price is not for sale.
+- **Courses created from Dolibarr** (`POST /api/courses`, which gives the course its tools and its portal link like the web form; Chamilo makes the code from the title and picks the platform language), and the label and visibility of a course edited from Dolibarr (`PATCH /api/courses/{id}`); the Dolibarr product id and the price go to the extra fields, and the price is emptied when a course is taken off sale. The module never sends a code or a language, never deletes a course, and an import does not overwrite a change that waits to be sent. No change was needed in Chamilo.
 - Sessions created from Dolibarr, with their dates and courses.
 - **Student accounts**, with the student role (status 5), and **parent accounts** for the parents who follow their children, with the human resources manager role (status 4): this is how Chamilo models "a user who follows other users". The "follows" link is Chamilo's own HR relation between the parent and the child. A parent account is created from a contact of the third party, so the contact needs an email; it is shared by all the children of that parent. If you rename the HR manager role to "parent" in Chamilo, nothing changes for this module.
 - **Teacher accounts**, created with the teacher role (status 1).
@@ -147,7 +149,7 @@ Created by the module and kept when it is disabled:
 
 | Table | Content |
 |---|---|
-| `llx_chamilo_course`, `llx_chamilo_session`, `llx_chamilo_session_course` | The Dolibarr side of Chamilo courses and sessions (Dolibarr product, Chamilo id, language, dates, sync state) |
+| `llx_chamilo_course`, `llx_chamilo_session`, `llx_chamilo_session_course` | The Dolibarr side of Chamilo courses and sessions (Dolibarr product, Chamilo id, language, dates, sync state). A course also has its Chamilo `visibility` (0 closed, 1 private, 2 open to the platform, 3 open to the world, 4 hidden; empty until known) |
 | `llx_chamilo_teacher`, `llx_chamilo_course_teacher`, `llx_chamilo_session_teacher` | Teachers (Dolibarr users) and what they teach or coach |
 | `llx_chamilo_student`, `llx_chamilo_student_parent` | Students, and their parents (Dolibarr third parties) with the share of the cost each parent pays |
 | `llx_chamilo_enrolment` | Individual enrolments of a student in a course or session |
@@ -183,7 +185,7 @@ The activities of a class are kept in `llx_chamilo_class_activity` and what was 
 
 ## MCP tools
 
-The module adds 44 tools to Dolibarr's MCP server, so that an AI assistant (an MCP client such as Claude, or Dolibarr's own AI assistant) can do what the screens do, with the same rules. The tools are listed in [MCP.md](MCP.md), and [USER_GUIDE.md](USER_GUIDE.md) shows how to use them. This section is about setting them up.
+The module adds 46 tools to Dolibarr's MCP server, so that an AI assistant (an MCP client such as Claude, or Dolibarr's own AI assistant) can do what the screens do, with the same rules. The tools are listed in [MCP.md](MCP.md), and [USER_GUIDE.md](USER_GUIDE.md) shows how to use them. This section is about setting them up.
 
 ### What you need
 
@@ -256,7 +258,7 @@ Dolibarr reads the hooks of a module when it is enabled. After installing or upd
 ### Checking the setup
 
 1. As the assistant's user, ask for the synchronization status (`get_school_sync_status`): it answers whether the connection is configured and how many jobs wait.
-2. On the server, run `php test/cli/mcp_tools_check.php /path/to/dolibarr/htdocs` (`DOLIBARR_HOST` sets the host name). It checks that the 44 tools are registered by that Dolibarr, declare rights and have the right names, that each answers without arguments with its own error, and that a user without rights is refused by all of them. It does not call Chamilo and changes nothing. Run it against every Dolibarr you support: it was run on 25.0.0-alpha and on a snapshot of the code just before the per-tool rights were added to the server (the closest thing to 24.0.0 that was available), not on a release of 24.0.
+2. On the server, run `php test/cli/mcp_tools_check.php /path/to/dolibarr/htdocs` (`DOLIBARR_HOST` sets the host name). It checks that the 46 tools are registered by that Dolibarr, declare rights and have the right names, that each answers without arguments with its own error, and that a user without rights is refused by all of them. It does not call Chamilo and changes nothing. Run it against every Dolibarr you support: it was run on 25.0.0-alpha and on a snapshot of the code just before the per-tool rights were added to the server (the closest thing to 24.0.0 that was available), not on a release of 24.0.
 3. The AI module keeps a log of the requests: it shows the tool, the arguments and who called.
 
 ### Troubleshooting the assistant

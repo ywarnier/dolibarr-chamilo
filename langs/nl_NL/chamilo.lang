@@ -443,3 +443,27 @@ SchoolAlreadyBilled=al gefactureerd of besteld
 SchoolBilled=Gefactureerd of besteld
 SchoolNeedBillingRight=U hebt het recht School nodig om te factureren, en het recht om facturen aan te maken (module Facturen) of het recht om orders aan te maken (module Orders)
 SchoolOrderModuleOff=De module Orders moet ingeschakeld zijn om orders aan te maken.
+
+# Creating and editing courses
+SchoolNewCourse=Nieuwe cursus
+SchoolEditCourse=De cursus bewerken
+SchoolCourseCreateHelp=Maak hier een cursus aan wanneer deze nog niet in Chamilo bestaat. De cursus wordt in Dolibarr aangemaakt als een dienst waarvoor u een prijs kunt instellen en die u kunt factureren en bestellen, en wordt bij de volgende synchronisatie naar Chamilo verzonden, dat er een code en een taal aan toekent. Dit hebt u nodig om vanuit de back-office een nieuw aanbod te openen zonder eerst Chamilo te openen. Cursussen die al in Chamilo bestaan, haalt u binnen met Importeren.
+SchoolCourseEditHelp=De omschrijving, de prijs en de zichtbaarheid worden naar Chamilo verzonden wanneer u opslaat. De code en de taal horen bij Chamilo en kunnen hier niet worden gewijzigd, en de beschrijving en de overige velden van de dienst bewerkt u op de Dolibarr-productkaart ervan. U wijzigt ze hier zodat Chamilo, de webshop en uw facturen dezelfde omschrijving en dezelfde prijs tonen.
+SchoolVisibility=Zichtbaarheid in Chamilo
+SchoolVisibility0=Gesloten
+SchoolVisibility1=Privé: alleen geregistreerde gebruikers
+SchoolVisibility2=Open voor de gebruikers van het platform
+SchoolVisibility3=Open voor de hele wereld
+SchoolVisibility4=Verborgen
+SchoolVisibilityKeep=Zoals in Chamilo
+SchoolCourseVisibilityHelp=Wie de cursus in Chamilo kan vinden en betreden. Privé is de gebruikelijke keuze voor een school: cursisten komen binnen omdat Dolibarr hen inschrijft, niet omdat ze de cursus hebben gevonden. De keuze wordt in Chamilo toegepast zodra de wijziging is verzonden.
+SchoolCoursePriceHelp=Laat leeg als de cursus niet te koop is. De prijs is exclusief btw: het is de prijs van facturen en bestellingen, en hij wordt voor de webshop in Chamilo geschreven.
+SchoolCourseQueued=Cursus aangemaakt. Deze wordt bij de volgende synchronisatie naar Chamilo verzonden (of gebruik Nu synchroniseren).
+SchoolCourseSaved=Cursus opgeslagen. De wijziging wordt bij de volgende synchronisatie naar Chamilo verzonden.
+SchoolCourseNoChange=Niets om op te slaan: de cursus is niet gewijzigd.
+SchoolErrCourseTitleLong=De omschrijving mag niet langer zijn dan 250 tekens
+SchoolErrCourseVisibility=Kies een zichtbaarheid
+SchoolJobType_course=Cursus
+SchoolChamiloCode=Code in Chamilo
+SchoolCourseCodeHelp=Wordt door Chamilo toegekend bij het aanmaken van de cursus, op basis van de omschrijving. De code wordt nooit gewijzigd.
+SchoolCourseNotSentYet=Nog niet naar Chamilo verzonden

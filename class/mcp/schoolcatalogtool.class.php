@@ -23,6 +23,7 @@
 
 require_once __DIR__.'/schoolmcptool.class.php';
 require_once __DIR__.'/../schoolcatalog.class.php';
+require_once __DIR__.'/../schoolcoursesync.class.php';
 require_once __DIR__.'/../schoolsessionsync.class.php';
 require_once __DIR__.'/../schoolteachersync.class.php';
 
@@ -38,6 +39,29 @@ class SchoolCatalogTool extends SchoolMcpTool
 				'desc' => 'List the courses of the school (Chamilo courses, kept as Dolibarr service products), with the Chamilo id, price, language and synchronization state.',
 				'props' => array('limit' => array('type' => 'integer', 'description' => 'Rows at most, 200 maximum')),
 				'right' => 'read',
+			),
+			'create_school_course' => array(
+				'desc' => 'Create a course in Dolibarr (a service product) and queue its creation in Chamilo, which gives it its code and language. The price is excl. tax, 0 or none for a course that is not for sale. Visibility is the Chamilo one: 0 closed, 1 private (registered users only, the default), 2 open to the users of the platform, 3 open to the world, 4 hidden.',
+				'props' => array(
+					'title' => array('type' => 'string'),
+					'price' => array('type' => 'number'),
+					'visibility' => array('type' => 'integer', 'description' => '0 to 4, 1 when omitted'),
+				),
+				'required' => array('title'),
+				'right' => 'write', 'write' => true,
+				'preview' => 'Create the school course "{title}".',
+			),
+			'update_school_course' => array(
+				'desc' => 'Change the label, the price (excl. tax, 0 to take it off sale) or the visibility of a course, then queue the change for Chamilo. Only the values given change. The code and the language belong to Chamilo and cannot be changed. Use the id from list_school_courses.',
+				'props' => array(
+					'course_id' => array('type' => 'integer', 'description' => 'School course id'),
+					'title' => array('type' => 'string'),
+					'price' => array('type' => 'number'),
+					'visibility' => array('type' => 'integer', 'description' => '0 closed, 1 private, 2 open to the platform, 3 open to the world, 4 hidden'),
+				),
+				'required' => array('course_id'),
+				'right' => 'write', 'write' => true,
+				'preview' => 'Change the school course #{course_id}.',
 			),
 			'list_school_sessions' => array(
 				'desc' => 'List the sessions of the school with their dates, courses and synchronization state. A session without a Chamilo id is still waiting to be created in Chamilo.',
@@ -101,12 +125,55 @@ class SchoolCatalogTool extends SchoolMcpTool
 	{
 		$P = MAIN_DB_PREFIX;
 		$rows = array();
-		foreach ($this->rows("SELECT c.rowid, c.chamilo_id, c.code, c.language, c.sync_status, c.last_error, p.ref, p.label, p.price, p.duration FROM {$P}chamilo_course AS c LEFT JOIN {$P}product AS p ON p.rowid = c.fk_product WHERE c.entity = ".$this->entity()." ORDER BY p.label LIMIT ".$this->limit($args)) as $o) {
+		foreach ($this->rows("SELECT c.rowid, c.chamilo_id, c.code, c.language, c.visibility, c.sync_status, c.last_error, p.ref, p.label, p.price, p.duration FROM {$P}chamilo_course AS c LEFT JOIN {$P}product AS p ON p.rowid = c.fk_product WHERE c.entity = ".$this->entity()." ORDER BY p.label LIMIT ".$this->limit($args)) as $o) {
 			$rows[] = array('id' => (int) $o->rowid, 'label' => (string) $o->label, 'ref' => (string) $o->ref, 'code' => (string) $o->code, 'chamilo_id' => $o->chamilo_id !== null ? (int) $o->chamilo_id : null,
-				'language' => (string) $o->language, 'price' => $o->price !== null ? (float) $o->price : null, 'duration' => $o->duration !== null && $o->duration !== '' ? (string) $o->duration : null,
+				'language' => (string) $o->language, 'visibility' => $o->visibility !== null ? (int) $o->visibility : null, 'price' => $o->price !== null ? (float) $o->price : null, 'duration' => $o->duration !== null && $o->duration !== '' ? (string) $o->duration : null,
 				'sync_status' => (int) $o->sync_status, 'last_error' => $o->last_error);
 		}
 		return $rows;
+	}
+
+	/**
+	 * @param array<string,mixed> $args Arguments
+	 * @return array<int|string,mixed>
+	 */
+	protected function run_create_school_course(array $args): array
+	{
+		$input = schoolCheckCourseInput($this->argString($args, 'title'), isset($args['price']) && is_numeric($args['price']) ? (string) $args['price'] : '', isset($args['visibility']) && !is_array($args['visibility']) ? (string) $args['visibility'] : '1', true);
+		if ($input['errors']) {
+			return $this->fail($input['errors'][0]);
+		}
+		$res = (new SchoolCourseSync($this->db, $this->user))->createLocal(array('title' => $input['title'], 'price' => $input['price'], 'visibility' => (int) $input['visibility']));
+		if ($res['error'] !== '') {
+			return $this->fail($res['error']);
+		}
+		return $this->done(array('course_id' => $res['id'], 'queued' => true));
+	}
+
+	/**
+	 * @param array<string,mixed> $args Arguments
+	 * @return array<int|string,mixed>
+	 */
+	protected function run_update_school_course(array $args): array
+	{
+		$id = $this->argInt($args, 'course_id');
+		$rows = $this->rows("SELECT p.label, p.price FROM ".MAIN_DB_PREFIX."chamilo_course AS c INNER JOIN ".MAIN_DB_PREFIX."product AS p ON p.rowid = c.fk_product WHERE c.rowid = ".$id." AND c.entity = ".$this->entity());
+		if (!$rows) {
+			return $this->fail('SchoolErrNotFound');
+		}
+		// What is not given stays as it is.
+		$title = array_key_exists('title', $args) ? $this->argString($args, 'title') : (string) $rows[0]->label;
+		$price = array_key_exists('price', $args) ? (is_numeric($args['price']) ? (string) $args['price'] : 'invalid') : (string) $rows[0]->price;
+		$visibility = array_key_exists('visibility', $args) && !is_array($args['visibility']) ? (string) $args['visibility'] : '';
+		$input = schoolCheckCourseInput($title, $price, $visibility, false);
+		if ($input['errors']) {
+			return $this->fail($input['errors'][0]);
+		}
+		$res = (new SchoolCourseSync($this->db, $this->user))->updateLocal($id, array('title' => $input['title'], 'price' => $input['price'], 'visibility' => $input['visibility']));
+		if ($res['error'] !== '') {
+			return $this->fail($res['error']);
+		}
+		return $this->done(array('course_id' => $id, 'changed' => $res['changed'], 'queued' => $res['changed']));
 	}
 
 	/**

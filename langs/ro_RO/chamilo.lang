@@ -434,3 +434,27 @@ SchoolAlreadyBilled=deja facturat sau comandat
 SchoolBilled=Facturat sau comandat
 SchoolNeedBillingRight=Aveți nevoie de dreptul School de a factura și de dreptul de a crea facturi (modulul Facturi) sau de dreptul de a crea comenzi (modulul Comenzi)
 SchoolOrderModuleOff=Modulul Comenzi trebuie să fie activat pentru a crea comenzi.
+
+# Creating and editing courses
+SchoolNewCourse=Curs nou
+SchoolEditCourse=Editează cursul
+SchoolCourseCreateHelp=Creați aici un curs atunci când nu există încă în Chamilo. Acesta este creat în Dolibarr ca serviciu pe care îl puteți prețui, factura și comanda, apoi este trimis în Chamilo la următoarea sincronizare, care îi atribuie codul și limba. Aveți nevoie de aceasta pentru a deschide o ofertă nouă din back office fără a deschide mai întâi Chamilo. Cursurile care există deja în Chamilo sunt aduse cu Importă.
+SchoolCourseEditHelp=Denumirea, prețul și vizibilitatea sunt trimise în Chamilo când salvați. Codul și limba aparțin Chamilo și nu pot fi modificate de aici, iar descrierea și celelalte câmpuri ale serviciului se editează pe fișa sa de produs din Dolibarr. Le modificați aici pentru ca Chamilo, magazinul online și facturile dvs. să afișeze aceeași denumire și același preț.
+SchoolVisibility=Vizibilitate în Chamilo
+SchoolVisibility0=Închis
+SchoolVisibility1=Privat: doar utilizatorii înregistrați
+SchoolVisibility2=Deschis utilizatorilor platformei
+SchoolVisibility3=Deschis tuturor
+SchoolVisibility4=Ascuns
+SchoolVisibilityKeep=Ca în Chamilo
+SchoolCourseVisibilityHelp=Cine poate găsi cursul și poate intra în el în Chamilo. Privat este alegerea obișnuită pentru o școală: cursanții intră pentru că Dolibarr îi înscrie, nu pentru că au găsit cursul. Alegerea este aplicată în Chamilo imediat ce modificarea este trimisă.
+SchoolCoursePriceHelp=Lăsați gol dacă cursul nu este de vânzare. Prețul este fără TVA: este prețul facturilor și al comenzilor și este scris în Chamilo pentru magazinul online.
+SchoolCourseQueued=Curs creat. Va fi trimis în Chamilo la următoarea sincronizare (sau folosiți Sincronizează acum).
+SchoolCourseSaved=Curs salvat. Modificarea va fi trimisă în Chamilo la următoarea sincronizare.
+SchoolCourseNoChange=Nimic de salvat: cursul nu a fost modificat.
+SchoolErrCourseTitleLong=Denumirea nu poate depăși 250 de caractere
+SchoolErrCourseVisibility=Alegeți o vizibilitate
+SchoolJobType_course=Curs
+SchoolChamiloCode=Cod în Chamilo
+SchoolCourseCodeHelp=Atribuit de Chamilo la crearea cursului, pornind de la denumirea sa. Nu este modificat niciodată.
+SchoolCourseNotSentYet=Încă netrimis în Chamilo

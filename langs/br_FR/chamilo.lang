@@ -443,3 +443,28 @@ SchoolAlreadyBilled=fakturet pe urzhiet dija
 SchoolBilled=Fakturet pe urzhiet
 SchoolNeedBillingRight=Ezhomm hoc'h eus eus an dalvoudegezh Skol evit fakturiñ, hag eus an dalvoudegezh da grouiñ fakturennoù (modulenn Fakturennoù) pe da grouiñ urzhioù (modulenn Urzhioù)
 SchoolOrderModuleOff=Ret eo ensoc'hañ modulenn an Urzhioù evit krouiñ urzhioù.
+
+# Creating and editing courses
+SchoolNewCourse=Kurs nevez
+SchoolEditCourse=Kemmañ ar c'hurs
+SchoolCourseCreateHelp=Krouit amañ ur c'hurs pa n'eus ket anezhañ c'hoazh e Chamilo. Krouet e vez e Dolibarr evel ur servij a c'hallit rei ur pris dezhañ, fakturiñ ha gourc'hemennañ, ha da heul e vez kaset da Chamilo da vare ar sinkronizañ da zont, hag a ro dezhañ e god hag e yezh. Ezhomm ho peus eus se evit digeriñ ur profadenn nevez diwar ar c'hras-merañ hep digeriñ Chamilo da gentañ. Ar c'hursioù a zo anezho dija e Chamilo a vez degaset gant Enporzhiañ.
+SchoolCourseEditHelp=An anv, ar pris hag ar gwelusted a vez kaset da Chamilo pa enrollit. Ar c'hod hag ar yezh a zo da Chamilo ha ne c'hallont ket bezañ cheñchet diouzh amañ, ha deskrivadur ha maeziennoù all ar servij a vez kemmet war e gartenn produ Dolibarr. Cheñch a rit anezho amañ evit ma tiskouezo Chamilo, ar stal enlinenn hag hoc'h fakturoù an hevelep anv hag an hevelep pris.
+SchoolVisibility=Gwelusted e Chamilo
+SchoolVisibility0=Serret
+SchoolVisibility1=Prevez: implijerien enskrivet hepken
+SchoolVisibility2=Digor d'an implijerien eus ar blatform
+SchoolVisibility3=Digor d'ar bed a-bezh
+SchoolVisibility4=Kuzhet
+SchoolVisibilityKeep=Evel e Chamilo
+SchoolCourseVisibilityHelp=Piv a c'hall kavout ar c'hurs ha mont e-barzh e Chamilo. Prevez eo ar choaz boutin evit ur skol: ar skolidi a ya e-barzh peogwir e enskriv Dolibarr anezho, n'eo ket peogwir o deus kavet ar c'hurs. Ar choaz a vez arloet e Chamilo kerkent ha m'eo kaset ar cheñchamant.
+SchoolCoursePriceHelp=Laoskit goullo ma n'eo ket ar c'hurs da werzhañ. Ar pris a zo hep taos: pris ar fakturoù hag ar gourc'hemennoù eo, hag skrivet e vez e Chamilo evit ar stal enlinenn.
+SchoolCourseQueued=Kurs krouet. Kaset e vo da Chamilo da vare ar sinkronizañ da zont (pe implijit Sinkronizañ bremañ).
+SchoolCourseSaved=Kurs enrollet. Kaset e vo ar cheñchamant da Chamilo da vare ar sinkronizañ da zont.
+SchoolCourseNoChange=Netra da enrollañ: ar c'hurs n'eo ket bet cheñchet.
+SchoolErrCourseTitleLong=An anv ne c'hall ket bezañ hiroc'h eget 250 arouezenn
+SchoolErrCourseVisibility=Dibabit ur welusted
+SchoolJobType_course=Kurs
+SchoolChamiloCode=Kod e Chamilo
+SchoolCourseCodeHelp=Roet gant Chamilo pa vez krouet ar c'hurs, diwar e anv. Morse ne vez cheñchet.
+SchoolCourseNotSentYet=N'eo ket bet kaset da Chamilo c'hoazh
+

@@ -56,11 +56,17 @@ Shows whether Dolibarr is connected to Chamilo, and the synchronization queue: h
 
 | Option | In Dolibarr | In Chamilo |
 |---|---|---|
+| **New course** (needs *write*) | Opens the course form: the **label**, the **price** excl. tax (empty when the course is not for sale) and the **visibility**. Saving creates a service product and queues the course. | At the next synchronization (or **Synchronize now**) the course is created, and Chamilo gives it its **code** (made from the label) and its **language**, which come back to Dolibarr. The Dolibarr product id and the price are written in the course's extra fields, for the online shop. |
+| Pencil next to a label (needs *write*) | Edits the label, the price and the visibility of a course, **also one that was imported**. Nothing is sent when nothing changed. | The new label and visibility are sent, and the price is written again (or emptied when you take the course off sale). The code and the language never change. |
 | **Import from Chamilo** (needs *sync*) | Creates one service product per course and per session of Chamilo that Dolibarr does not know yet: **not for sale**, **price 0**. Run it again later: it adds what is new and refreshes the language and the dates, and never overwrites a label, price or sale status you set. | Nothing is changed. |
 | Pencil in the **Teachers** column (needs *teacher*) | Opens the choice of the teachers of the course (see Teachers). | |
 | Calendar icon | Opens the course's schedule (see Schedule). | |
 
-After importing, set the price of the courses you sell and mark them for sale, from the product card, as for any product.
+After importing, set the price of the courses you sell: with the pencil, or from the product card, which also has the description and "for sale". The **State** column tells whether a creation or a change is waiting, was sent, or failed (the message is in the tooltip and in the Synchronization log; **Retry** sends it again, and a course is never created twice).
+
+**Visibility** is Chamilo's: *Closed*, *Private: registered users only* (the choice proposed, and the usual one for a school, because students enter when Dolibarr enrols them), *Open to the users of the platform*, *Open to the world* or *Hidden*. A course imported from Chamilo shows the visibility it has there; a change you make here and have not been sent yet is not overwritten by an import.
+
+Not available from here: deleting a course, choosing its code or its language, its description and its categories (edit those in Chamilo, or the description on the product card).
 
 ## Sessions
 
@@ -387,6 +393,7 @@ If your administrator has set up Dolibarr's AI assistant or MCP server for you (
 | You want to... | You can say... | What happens | Right needed |
 |---|---|---|---|
 | See courses, sessions, students, classes, teachers, rooms, dates | "List the sessions", "Show the class CE1 with its members" | Read only | read |
+| Create or change a course | "Create a course Italian A1 at 300, private", "Take the course Italian A1 off sale" | Course product, then Chamilo course (code and language come from Chamilo) | write |
 | Create a session | "Create a session Spring 2027 from 1 March to 30 June at 120 with the courses French and Maths" | Session product and Chamilo session | write |
 | Import from Chamilo | "Import the courses and sessions of Chamilo" | Products for what is new | sync |
 | Create a student, change one, deactivate one | "Create a student Ana Martin born 2 April 2015", "Deactivate Ana" | Student; account created or updated in Chamilo | write |
@@ -423,5 +430,5 @@ If your administrator has set up Dolibarr's AI assistant or MCP server for you (
 
 These are planned and are not available yet:
 
-- creating and editing courses from Dolibarr, and changing a session you created;
+- changing a session you created;
 - reading other things back from Chamilo (changes made there to courses or sessions);

@@ -434,3 +434,27 @@ SchoolAlreadyBilled=مفوتر أو مطلوب مسبقًا
 SchoolBilled=مفوتر أو مطلوب
 SchoolNeedBillingRight=تحتاج إلى صلاحية المدرسة للفوترة، وصلاحية إنشاء الفواتير (وحدة الفواتير) أو صلاحية إنشاء الأوامر (وحدة الأوامر)
 SchoolOrderModuleOff=يجب تفعيل وحدة الأوامر لإنشاء الأوامر.
+
+# Creating and editing courses
+SchoolNewCourse=دورة جديدة
+SchoolEditCourse=تعديل الدورة
+SchoolCourseCreateHelp=أنشئ دورة هنا عندما لا تكون موجودة في Chamilo بعد. تُنشأ في Dolibarr كخدمة يمكنك تسعيرها وفوترتها وطلبها، ثم تُرسل إلى Chamilo عند المزامنة التالية، فيمنحها رمزها ولغتها. تحتاج إلى هذا لفتح عرض جديد من الواجهة الإدارية دون فتح Chamilo أولاً. أما الدورات الموجودة أصلاً في Chamilo فتُجلب باستخدام الاستيراد.
+SchoolCourseEditHelp=تُرسل التسمية والسعر والظهور إلى Chamilo عند الحفظ. الرمز واللغة يخصان Chamilo ولا يمكن تغييرهما من هنا، أما الوصف وبقية حقول الخدمة فتُعدَّل في بطاقة المنتج في Dolibarr. تغيّر التسمية والسعر والظهور هنا ليعرض Chamilo والمتجر الإلكتروني وفواتيرك التسمية نفسها والسعر نفسه.
+SchoolVisibility=الظهور في Chamilo
+SchoolVisibility0=مغلق
+SchoolVisibility1=خاص: المستخدمون المسجلون فقط
+SchoolVisibility2=مفتوح لمستخدمي المنصة
+SchoolVisibility3=مفتوح للعالم
+SchoolVisibility4=مخفي
+SchoolVisibilityKeep=كما هو في Chamilo
+SchoolCourseVisibilityHelp=من يمكنه العثور على الدورة والدخول إليها في Chamilo. الخيار "خاص" هو المعتاد للمدرسة: يدخل الطلاب لأن Dolibarr يسجلهم، لا لأنهم عثروا على الدورة. يُطبَّق الاختيار في Chamilo فور إرسال التغيير.
+SchoolCoursePriceHelp=اتركه فارغًا إذا كانت الدورة غير معروضة للبيع. السعر بدون ضريبة: وهو سعر الفواتير والطلبات، ويُكتب في Chamilo من أجل المتجر الإلكتروني.
+SchoolCourseQueued=تم إنشاء الدورة. سيتم إرسالها إلى Chamilo عند المزامنة التالية (أو استخدم زامن الآن).
+SchoolCourseSaved=تم حفظ الدورة. سيتم إرسال التغيير إلى Chamilo عند المزامنة التالية.
+SchoolCourseNoChange=لا شيء لحفظه: لم يتم تغيير الدورة.
+SchoolErrCourseTitleLong=لا يمكن أن تتجاوز التسمية 250 حرفًا
+SchoolErrCourseVisibility=اختر مستوى ظهور
+SchoolJobType_course=دورة
+SchoolChamiloCode=الرمز في Chamilo
+SchoolCourseCodeHelp=يمنحه Chamilo عند إنشاء الدورة، انطلاقًا من تسميتها. لا يتغير أبدًا.
+SchoolCourseNotSentYet=لم يُرسل إلى Chamilo بعد

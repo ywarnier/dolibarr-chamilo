@@ -434,3 +434,27 @@ SchoolAlreadyBilled=jo laskutettu tai tilattu
 SchoolBilled=Laskutettu tai tilattu
 SchoolNeedBillingRight=Tarvitset Koulu-oikeuden laskuttaa sekä oikeuden luoda laskuja (Laskut-moduuli) tai oikeuden luoda tilauksia (Tilaukset-moduuli)
 SchoolOrderModuleOff=Tilaukset-moduulin on oltava käytössä tilausten luomiseksi.
+
+# Creating and editing courses
+SchoolNewCourse=Uusi kurssi
+SchoolEditCourse=Muokkaa kurssia
+SchoolCourseCreateHelp=Luo kurssi tässä, kun sitä ei vielä ole Chamilossa. Se luodaan Dolibarrissa palveluna, jolle voit asettaa hinnan ja jonka voit laskuttaa ja tilata, ja lähetetään sitten Chamiloon seuraavassa synkronoinnissa, jolloin se saa koodinsa ja kielensä. Tarvitset tätä, kun haluat avata uuden tarjonnan hallinnasta avaamatta ensin Chamiloa. Chamilossa jo olevat kurssit tuodaan Tuo-toiminnolla.
+SchoolCourseEditHelp=Nimike, hinta ja näkyvyys lähetetään Chamiloon, kun tallennat. Koodi ja kieli kuuluvat Chamilolle, eikä niitä voi muuttaa täällä, ja palvelun kuvausta ja muita kenttiä muokataan sen Dolibarr-tuotekortilla. Nimikettä, hintaa ja näkyvyyttä muutetaan täällä, jotta Chamilo, verkkokauppa ja laskusi näyttävät saman nimikkeen ja saman hinnan.
+SchoolVisibility=Näkyvyys Chamilossa
+SchoolVisibility0=Suljettu
+SchoolVisibility1=Yksityinen: vain rekisteröidyt käyttäjät
+SchoolVisibility2=Avoin alustan käyttäjille
+SchoolVisibility3=Avoin kaikille
+SchoolVisibility4=Piilotettu
+SchoolVisibilityKeep=Kuten Chamilossa
+SchoolCourseVisibilityHelp=Kuka voi löytää kurssin ja päästä siihen Chamilossa. Yksityinen on koulun tavallinen valinta: opiskelijat pääsevät kurssille, koska Dolibarr ilmoittaa heidät, eikä siksi, että he löysivät kurssin. Valinta otetaan käyttöön Chamilossa heti, kun muutos on lähetetty.
+SchoolCoursePriceHelp=Jätä tyhjäksi, jos kurssia ei myydä. Hinta on ilman alv:ta: se on laskujen ja tilausten hinta, ja se kirjoitetaan Chamiloon verkkokauppaa varten.
+SchoolCourseQueued=Kurssi luotu. Se lähetetään Chamiloon seuraavassa synkronoinnissa (tai käytä Synkronoi nyt -toimintoa).
+SchoolCourseSaved=Kurssi tallennettu. Muutos lähetetään Chamiloon seuraavassa synkronoinnissa.
+SchoolCourseNoChange=Ei tallennettavaa: kurssia ei muutettu.
+SchoolErrCourseTitleLong=Nimike ei voi olla yli 250 merkkiä pitkä
+SchoolErrCourseVisibility=Valitse näkyvyys
+SchoolJobType_course=Kurssi
+SchoolChamiloCode=Koodi Chamilossa
+SchoolCourseCodeHelp=Chamilo antaa sen kurssia luotaessa kurssin nimikkeen perusteella. Sitä ei koskaan muuteta.
+SchoolCourseNotSentYet=Ei vielä lähetetty Chamiloon

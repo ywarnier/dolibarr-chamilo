@@ -1,6 +1,9 @@
 -- School external module. Tables are created on enable and kept on disable.
 
--- Course catalogue entry: one Dolibarr service product <-> one Chamilo course.
+-- Course catalogue entry: one Dolibarr service product <-> one Chamilo course. The title and the price are those of the
+-- product. visibility is the Chamilo course visibility (0 closed, 1 registered users only, 2 open to the platform,
+-- 3 open to the world, 4 hidden); NULL when it is not known or not managed from Dolibarr. sync_status 0 means a creation
+-- or a change is waiting to be sent to Chamilo.
 CREATE TABLE llx_chamilo_course (
 	rowid integer AUTO_INCREMENT PRIMARY KEY,
 	entity integer DEFAULT 1 NOT NULL,
@@ -9,6 +12,7 @@ CREATE TABLE llx_chamilo_course (
 	code varchar(40),
 	language varchar(10),
 	tutor_name varchar(255),
+	visibility smallint,
 	sync_status smallint DEFAULT 0 NOT NULL,
 	last_sync datetime,
 	last_error text,

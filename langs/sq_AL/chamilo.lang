@@ -434,3 +434,27 @@ SchoolAlreadyBilled=tashmë e faturuar ose e porositur
 SchoolBilled=E faturuar ose e porositur
 SchoolNeedBillingRight=Ju duhet e drejta Shkolla për të faturuar, dhe e drejta për të krijuar fatura (moduli Faturat) ose e drejta për të krijuar porosi (moduli Porositë)
 SchoolOrderModuleOff=Moduli Porositë duhet të jetë i aktivizuar për të krijuar porosi.
+
+# Creating and editing courses
+SchoolNewCourse=Kurs i ri
+SchoolEditCourse=Ndrysho kursin
+SchoolCourseCreateHelp=Krijoni këtu një kurs kur ai nuk ekziston ende në Chamilo. Ai krijohet në Dolibarr si një shërbim që mund t'i caktoni çmim, ta faturoni dhe ta porosisni, pastaj dërgohet në Chamilo gjatë sinkronizimit të ardhshëm, i cili i jep kodin dhe gjuhën. Këtë e përdorni për të hapur një ofertë të re nga zyra e brendshme pa hapur fillimisht Chamilo. Kurset që ekzistojnë tashmë në Chamilo sillen me Importo.
+SchoolCourseEditHelp=Etiketa, çmimi dhe dukshmëria dërgohen në Chamilo kur ruani. Kodi dhe gjuha i përkasin Chamilo dhe nuk mund të ndryshohen që këtu, ndërsa përshkrimi dhe fushat e tjera të shërbimit ndryshohen në kartën e tij të produktit në Dolibarr. I ndryshoni këtu që Chamilo, dyqani online dhe faturat tuaja të shfaqin të njëjtën etiketë dhe të njëjtin çmim.
+SchoolVisibility=Dukshmëria në Chamilo
+SchoolVisibility0=I mbyllur
+SchoolVisibility1=Privat: vetëm përdoruesit e regjistruar
+SchoolVisibility2=I hapur për përdoruesit e platformës
+SchoolVisibility3=I hapur për të gjithë botën
+SchoolVisibility4=I fshehur
+SchoolVisibilityKeep=Siç është në Chamilo
+SchoolCourseVisibilityHelp=Kush mund ta gjejë kursin dhe të hyjë në të në Chamilo. Privat është zgjedhja e zakonshme për një shkollë: nxënësit hyjnë sepse Dolibarr i regjistron, jo sepse e kanë gjetur kursin. Zgjedhja zbatohet në Chamilo sapo të dërgohet ndryshimi.
+SchoolCoursePriceHelp=Lëreni bosh nëse kursi nuk është në shitje. Çmimi është pa taksa: është çmimi i faturave dhe i porosive, dhe shkruhet në Chamilo për dyqanin online.
+SchoolCourseQueued=Kursi u krijua. Ai do të dërgohet në Chamilo gjatë sinkronizimit të ardhshëm (ose përdorni Sinkronizo tani).
+SchoolCourseSaved=Kursi u ruajt. Ndryshimi do të dërgohet në Chamilo gjatë sinkronizimit të ardhshëm.
+SchoolCourseNoChange=Nuk ka asgjë për të ruajtur: kursi nuk u ndryshua.
+SchoolErrCourseTitleLong=Etiketa nuk mund të jetë më e gjatë se 250 karaktere
+SchoolErrCourseVisibility=Zgjidhni një dukshmëri
+SchoolJobType_course=Kurs
+SchoolChamiloCode=Kodi në Chamilo
+SchoolCourseCodeHelp=Jepet nga Chamilo kur krijohet kursi, nga etiketa e tij. Nuk ndryshohet kurrë.
+SchoolCourseNotSentYet=Ende pa u dërguar në Chamilo

@@ -434,3 +434,27 @@ SchoolAlreadyBilled=že obračunano ali naročeno
 SchoolBilled=Obračunano ali naročeno
 SchoolNeedBillingRight=Potrebujete pravico Šola za obračunavanje ter pravico za ustvarjanje računov (modul Računi) ali pravico za ustvarjanje naročil (modul Naročila)
 SchoolOrderModuleOff=Za ustvarjanje naročil mora biti omogočen modul Naročila.
+
+# Creating and editing courses
+SchoolNewCourse=Nov tečaj
+SchoolEditCourse=Uredi tečaj
+SchoolCourseCreateHelp=Tečaj ustvarite tukaj, kadar v Chamilo še ne obstaja. V Dolibarr se ustvari kot storitev, ki ji lahko določite ceno, jo fakturirate in naročite, nato se ob naslednji sinhronizaciji pošlje v Chamilo, kjer dobi kodo in jezik. To potrebujete, če želite novo ponudbo odpreti iz zaledja, ne da bi najprej odprli Chamilo. Tečaji, ki v Chamilo že obstajajo, se prenesejo z ukazom Uvozi.
+SchoolCourseEditHelp=Oznaka, cena in vidnost se ob shranjevanju pošljejo v Chamilo. Koda in jezik pripadata Chamilo in ju od tu ni mogoče spremeniti, opis in druga polja storitve pa se urejajo na njeni kartici izdelka v Dolibarr. Oznako, ceno in vidnost spremenite tukaj, da Chamilo, spletna trgovina in vaši računi prikazujejo isto oznako in isto ceno.
+SchoolVisibility=Vidnost v Chamilo
+SchoolVisibility0=Zaprto
+SchoolVisibility1=Zasebno: samo registrirani uporabniki
+SchoolVisibility2=Odprto za uporabnike platforme
+SchoolVisibility3=Odprto za ves svet
+SchoolVisibility4=Skrito
+SchoolVisibilityKeep=Kot v Chamilo
+SchoolCourseVisibilityHelp=Kdo lahko najde tečaj in vstopi vanj v Chamilo. Zasebno je običajna izbira za šolo: učenci vstopijo, ker jih vpiše Dolibarr, ne ker so tečaj našli. Izbira se v Chamilo uporabi takoj, ko je sprememba poslana.
+SchoolCoursePriceHelp=Pustite prazno, če tečaj ni naprodaj. Cena je brez davka: to je cena računov in naročil ter se za spletno trgovino zapiše v Chamilo.
+SchoolCourseQueued=Tečaj je ustvarjen. V Chamilo bo poslan ob naslednji sinhronizaciji (ali uporabite Sinhroniziraj zdaj).
+SchoolCourseSaved=Tečaj je shranjen. Sprememba bo v Chamilo poslana ob naslednji sinhronizaciji.
+SchoolCourseNoChange=Ni ničesar za shraniti: tečaj ni bil spremenjen.
+SchoolErrCourseTitleLong=Oznaka ne sme biti daljša od 250 znakov
+SchoolErrCourseVisibility=Izberite vidnost
+SchoolJobType_course=Tečaj
+SchoolChamiloCode=Koda v Chamilo
+SchoolCourseCodeHelp=Dodeli jo Chamilo ob ustvarjanju tečaja na podlagi njegove oznake. Nikoli se ne spremeni.
+SchoolCourseNotSentYet=Še ni poslano v Chamilo

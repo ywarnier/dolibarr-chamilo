@@ -443,3 +443,27 @@ SchoolAlreadyBilled=rēķins vai pasūtījums jau izveidots
 SchoolBilled=Rēķins vai pasūtījums izveidots
 SchoolNeedBillingRight=Nepieciešamas tiesības Skola rēķinu izrakstīšanai un tiesības izveidot rēķinus (modulis Rēķini) vai tiesības izveidot pasūtījumus (modulis Pasūtījumi)
 SchoolOrderModuleOff=Lai izveidotu pasūtījumus, jāiespējo modulis Pasūtījumi.
+
+# Creating and editing courses
+SchoolNewCourse=Jauns kurss
+SchoolEditCourse=Rediģēt kursu
+SchoolCourseCreateHelp=Izveidojiet kursu šeit, ja tā vēl nav Chamilo. Dolibarr tas tiek izveidots kā pakalpojums, kuram varat noteikt cenu, izrakstīt rēķinus un pieņemt pasūtījumus, un nākamās sinhronizācijas laikā tiek nosūtīts uz Chamilo, kas tam piešķir kodu un valodu. Tas ļauj atvērt jaunu piedāvājumu no administrēšanas daļas, vispirms neatverot Chamilo. Kursi, kas jau ir Chamilo, tiek ievadīti ar Importēt.
+SchoolCourseEditHelp=Nosaukums, cena un redzamība tiek nosūtīti uz Chamilo, kad saglabājat. Kods un valoda pieder Chamilo, un tos nevar mainīt no šejienes, bet pakalpojuma aprakstu un citus laukus rediģē tā Dolibarr produkta kartītē. Šeit tos maināt, lai Chamilo, tiešsaistes veikals un jūsu rēķini rādītu vienu un to pašu nosaukumu un vienu un to pašu cenu.
+SchoolVisibility=Redzamība Chamilo
+SchoolVisibility0=Slēgts
+SchoolVisibility1=Privāts: tikai reģistrētiem lietotājiem
+SchoolVisibility2=Atvērts platformas lietotājiem
+SchoolVisibility3=Atvērts visiem
+SchoolVisibility4=Slēpts
+SchoolVisibilityKeep=Kā Chamilo
+SchoolCourseVisibilityHelp=Kas var atrast kursu un tajā ieiet Chamilo. Skolai parasti izvēlas Privāts: izglītojamie kursā ieiet tāpēc, ka Dolibarr viņus reģistrē, nevis tāpēc, ka paši atraduši kursu. Izvēle Chamilo tiek piemērota, līdzko izmaiņas ir nosūtītas.
+SchoolCoursePriceHelp=Atstājiet tukšu, ja kurss netiek pārdots. Cena ir bez nodokļa: tā ir rēķinu un pasūtījumu cena, un tā tiek ierakstīta Chamilo tiešsaistes veikalam.
+SchoolCourseQueued=Kurss izveidots. Tas tiks nosūtīts uz Chamilo nākamās sinhronizācijas laikā (vai izmantojiet Sinhronizēt tagad).
+SchoolCourseSaved=Kurss saglabāts. Izmaiņas tiks nosūtītas uz Chamilo nākamās sinhronizācijas laikā.
+SchoolCourseNoChange=Nav ko saglabāt: kurss nav mainīts.
+SchoolErrCourseTitleLong=Nosaukums nedrīkst būt garāks par 250 rakstzīmēm
+SchoolErrCourseVisibility=Izvēlieties redzamību
+SchoolJobType_course=Kurss
+SchoolChamiloCode=Kods Chamilo
+SchoolCourseCodeHelp=To piešķir Chamilo, izveidojot kursu, pamatojoties uz tā nosaukumu. Tas nekad netiek mainīts.
+SchoolCourseNotSentYet=Vēl nav nosūtīts uz Chamilo

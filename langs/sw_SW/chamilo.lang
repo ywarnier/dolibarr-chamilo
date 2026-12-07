@@ -443,3 +443,28 @@ SchoolAlreadyBilled=tayari imetozwa ankara au imeagizwa
 SchoolBilled=Imetozwa ankara au imeagizwa
 SchoolNeedBillingRight=Unahitaji haki ya Shule ili kutoza ankara, na haki ya kuunda ankara (moduli ya Ankara) au haki ya kuunda maagizo (moduli ya Maagizo)
 SchoolOrderModuleOff=Moduli ya Maagizo lazima iwashwe ili kuunda maagizo.
+
+# Creating and editing courses
+SchoolNewCourse=Kozi mpya
+SchoolEditCourse=Hariri kozi
+SchoolCourseCreateHelp=Unda kozi hapa wakati haipo bado katika Chamilo. Inaundwa katika Dolibarr kama huduma unayoweza kuwekea bei, kutolea ankara na kuagiza, kisha inatumwa kwa Chamilo wakati wa usawazishaji unaofuata, ambao huipa msimbo na lugha yake. Unahitaji hili ili kufungua ofa mpya kutoka ofisi ya usimamizi bila kufungua Chamilo kwanza. Kozi zilizopo tayari katika Chamilo huletwa kwa Ingiza.
+SchoolCourseEditHelp=Jina, bei na mwonekano hutumwa kwa Chamilo unapohifadhi. Msimbo na lugha ni vya Chamilo na haviwezi kubadilishwa kutoka hapa, na maelezo na sehemu nyingine za huduma hubadilishwa kwenye kadi yake ya bidhaa ya Dolibarr. Unabadilisha hapa ili Chamilo, duka la mtandaoni na ankara zako zionyeshe jina lile lile na bei ile ile.
+SchoolVisibility=Mwonekano katika Chamilo
+SchoolVisibility0=Imefungwa
+SchoolVisibility1=Binafsi: watumiaji waliosajiliwa pekee
+SchoolVisibility2=Wazi kwa watumiaji wa jukwaa
+SchoolVisibility3=Wazi kwa ulimwengu
+SchoolVisibility4=Imefichwa
+SchoolVisibilityKeep=Kama ilivyo katika Chamilo
+SchoolCourseVisibilityHelp=Nani anaweza kupata kozi na kuingia ndani yake katika Chamilo. Binafsi ndiyo chaguo la kawaida kwa shule: wanafunzi huingia kwa sababu Dolibarr huwasajili, si kwa sababu walipata kozi. Chaguo hutumika katika Chamilo mara tu mabadiliko yanapotumwa.
+SchoolCoursePriceHelp=Acha wazi ikiwa kozi haiuzwi. Bei ni bila kodi: ndiyo bei ya ankara na maagizo, na inaandikwa katika Chamilo kwa ajili ya duka la mtandaoni.
+SchoolCourseQueued=Kozi imeundwa. Itatumwa kwa Chamilo wakati wa usawazishaji unaofuata (au tumia Sawazisha sasa).
+SchoolCourseSaved=Kozi imehifadhiwa. Mabadiliko yatatumwa kwa Chamilo wakati wa usawazishaji unaofuata.
+SchoolCourseNoChange=Hakuna cha kuhifadhi: kozi haikubadilishwa.
+SchoolErrCourseTitleLong=Jina haliwezi kuwa na herufi zaidi ya 250
+SchoolErrCourseVisibility=Chagua mwonekano
+SchoolJobType_course=Kozi
+SchoolChamiloCode=Msimbo katika Chamilo
+SchoolCourseCodeHelp=Hutolewa na Chamilo kozi inapoundwa, kutokana na jina lake. Haubadilishwi kamwe.
+SchoolCourseNotSentYet=Bado haijatumwa kwa Chamilo
+

@@ -443,3 +443,27 @@ SchoolAlreadyBilled=eisoes wedi'i anfonebu neu ei archebu
 SchoolBilled=Anfonebwyd neu archebwyd
 SchoolNeedBillingRight=Mae angen yr hawl Ysgol arnoch i anfonebu, a'r hawl i greu anfonebau (modiwl Anfonebau) neu'r hawl i greu archebion (modiwl Archebion)
 SchoolOrderModuleOff=Rhaid galluogi'r modiwl Archebion i greu archebion.
+
+# Creating and editing courses
+SchoolNewCourse=Cwrs newydd
+SchoolEditCourse=Golygu'r cwrs
+SchoolCourseCreateHelp=Crëwch gwrs yma pan nad yw'n bodoli yn Chamilo eto. Caiff ei greu yn Dolibarr fel gwasanaeth y gallwch ei brisio, ei anfonebu a'i archebu, yna caiff ei anfon i Chamilo wrth y cydamseru nesaf, sy'n rhoi ei god a'i iaith iddo. Mae arnoch angen hyn i agor cynnig newydd o'r swyddfa gefn heb agor Chamilo yn gyntaf. Caiff cyrsiau sydd eisoes yn bodoli yn Chamilo eu dwyn i mewn gyda Mewnforio.
+SchoolCourseEditHelp=Caiff y label, y pris a'r gwelededd eu hanfon i Chamilo pan fyddwch yn cadw. Mae'r cod a'r iaith yn perthyn i Chamilo ac ni ellir eu newid o'r fan hon, a golygir y disgrifiad a meysydd eraill y gwasanaeth ar ei gerdyn cynnyrch Dolibarr. Rydych yn newid y label, y pris a'r gwelededd yma fel bod Chamilo, y siop ar-lein a'ch anfonebau i gyd yn dangos yr un label a'r un pris.
+SchoolVisibility=Gwelededd yn Chamilo
+SchoolVisibility0=Wedi cau
+SchoolVisibility1=Preifat: defnyddwyr cofrestredig yn unig
+SchoolVisibility2=Ar agor i ddefnyddwyr y platfform
+SchoolVisibility3=Ar agor i'r byd
+SchoolVisibility4=Cudd
+SchoolVisibilityKeep=Fel y mae yn Chamilo
+SchoolCourseVisibilityHelp=Pwy all ddod o hyd i'r cwrs a mynd iddo yn Chamilo. Preifat yw'r dewis arferol i ysgol: mae myfyrwyr yn mynd i mewn oherwydd bod Dolibarr yn eu cofrestru, nid oherwydd eu bod wedi dod o hyd i'r cwrs. Caiff y dewis ei gymhwyso yn Chamilo cyn gynted ag yr anfonir y newid.
+SchoolCoursePriceHelp=Gadewch yn wag os nad yw'r cwrs ar werth. Mae'r pris heb dreth: dyma bris anfonebau ac archebion, a chaiff ei ysgrifennu yn Chamilo ar gyfer y siop ar-lein.
+SchoolCourseQueued=Cwrs wedi'i greu. Caiff ei anfon i Chamilo wrth y cydamseru nesaf (neu defnyddiwch Cydamseru nawr).
+SchoolCourseSaved=Cwrs wedi'i gadw. Caiff y newid ei anfon i Chamilo wrth y cydamseru nesaf.
+SchoolCourseNoChange=Dim i'w gadw: ni newidiwyd y cwrs.
+SchoolErrCourseTitleLong=Ni all y label fod yn hirach na 250 nod
+SchoolErrCourseVisibility=Dewiswch welededd
+SchoolJobType_course=Cwrs
+SchoolChamiloCode=Cod yn Chamilo
+SchoolCourseCodeHelp=Caiff ei roi gan Chamilo pan grëir y cwrs, o'i label. Ni chaiff ei newid byth.
+SchoolCourseNotSentYet=Heb ei anfon i Chamilo eto

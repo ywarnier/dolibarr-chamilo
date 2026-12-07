@@ -434,3 +434,27 @@ SchoolAlreadyBilled=sudah diinvoiskan atau dipesan
 SchoolBilled=Diinvoiskan atau dipesan
 SchoolNeedBillingRight=Anda memerlukan hak School untuk mengeluarkan invois, dan hak untuk mencipta invois (modul Invois) atau hak untuk mencipta pesanan (modul Pesanan)
 SchoolOrderModuleOff=Modul Pesanan mesti diaktifkan untuk mencipta pesanan.
+
+# Creating and editing courses
+SchoolNewCourse=Kursus baharu
+SchoolEditCourse=Sunting kursus
+SchoolCourseCreateHelp=Cipta kursus di sini apabila ia belum wujud dalam Chamilo. Ia dicipta dalam Dolibarr sebagai perkhidmatan yang boleh diberi harga, diinvois dan ditempah, kemudian dihantar ke Chamilo pada penyelarasan seterusnya, yang memberikannya kod dan bahasa. Anda memerlukan ini untuk membuka tawaran baharu dari pejabat belakang tanpa membuka Chamilo dahulu. Kursus yang sudah wujud dalam Chamilo dibawa masuk dengan Import.
+SchoolCourseEditHelp=Label, harga dan keterlihatan dihantar ke Chamilo apabila anda menyimpan. Kod dan bahasa dimiliki oleh Chamilo dan tidak boleh diubah dari sini, manakala penerangan dan medan lain perkhidmatan disunting pada kad produk Dolibarr-nya. Anda mengubahnya di sini supaya Chamilo, kedai dalam talian dan invois anda memaparkan label dan harga yang sama.
+SchoolVisibility=Keterlihatan dalam Chamilo
+SchoolVisibility0=Ditutup
+SchoolVisibility1=Peribadi: pengguna berdaftar sahaja
+SchoolVisibility2=Terbuka kepada pengguna platform
+SchoolVisibility3=Terbuka kepada semua orang
+SchoolVisibility4=Disembunyikan
+SchoolVisibilityKeep=Seperti dalam Chamilo
+SchoolCourseVisibilityHelp=Siapa yang boleh menemui dan memasuki kursus dalam Chamilo. Peribadi ialah pilihan biasa untuk sekolah: pelajar masuk kerana Dolibarr mendaftarkan mereka, bukan kerana mereka menemui kursus itu. Pilihan ini dilaksanakan dalam Chamilo sebaik sahaja perubahan dihantar.
+SchoolCoursePriceHelp=Biarkan kosong jika kursus tidak dijual. Harga ini tanpa cukai: ia ialah harga invois dan pesanan, dan ia ditulis dalam Chamilo untuk kedai dalam talian.
+SchoolCourseQueued=Kursus dicipta. Ia akan dihantar ke Chamilo pada penyelarasan seterusnya (atau gunakan Selaraskan sekarang).
+SchoolCourseSaved=Kursus disimpan. Perubahan akan dihantar ke Chamilo pada penyelarasan seterusnya.
+SchoolCourseNoChange=Tiada apa untuk disimpan: kursus tidak diubah.
+SchoolErrCourseTitleLong=Label tidak boleh melebihi 250 aksara
+SchoolErrCourseVisibility=Pilih keterlihatan
+SchoolJobType_course=Kursus
+SchoolChamiloCode=Kod dalam Chamilo
+SchoolCourseCodeHelp=Diberikan oleh Chamilo semasa kursus dicipta, berdasarkan labelnya. Ia tidak pernah diubah.
+SchoolCourseNotSentYet=Belum dihantar ke Chamilo

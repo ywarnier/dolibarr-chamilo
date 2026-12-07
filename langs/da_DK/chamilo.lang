@@ -443,3 +443,27 @@ SchoolAlreadyBilled=allerede faktureret eller bestilt
 SchoolBilled=Faktureret eller bestilt
 SchoolNeedBillingRight=Du skal have skolerettigheden til at fakturere samt rettigheden til at oprette fakturaer (modulet Fakturaer) eller rettigheden til at oprette ordrer (modulet Ordrer)
 SchoolOrderModuleOff=Modulet Ordrer skal være aktiveret for at oprette ordrer.
+
+# Creating and editing courses
+SchoolNewCourse=Nyt kursus
+SchoolEditCourse=Rediger kurset
+SchoolCourseCreateHelp=Opret et kursus her, når det endnu ikke findes i Chamilo. Det oprettes i Dolibarr som en tjeneste, du kan prissætte, fakturere og bestille, og sendes derefter til Chamilo ved næste synkronisering, som giver det en kode og et sprog. Du har brug for dette for at kunne åbne et nyt tilbud fra back office uden først at åbne Chamilo. Kurser, der allerede findes i Chamilo, hentes i stedet med Importer.
+SchoolCourseEditHelp=Betegnelsen, prisen og synligheden sendes til Chamilo, når du gemmer. Koden og sproget tilhører Chamilo og kan ikke ændres herfra, og beskrivelsen og tjenestens øvrige felter redigeres på dens produktkort i Dolibarr. Du ændrer dem her, så Chamilo, webshoppen og dine fakturaer viser den samme betegnelse og den samme pris.
+SchoolVisibility=Synlighed i Chamilo
+SchoolVisibility0=Lukket
+SchoolVisibility1=Privat: kun registrerede brugere
+SchoolVisibility2=Åben for platformens brugere
+SchoolVisibility3=Åben for hele verden
+SchoolVisibility4=Skjult
+SchoolVisibilityKeep=Som i Chamilo
+SchoolCourseVisibilityHelp=Hvem der kan finde og komme ind på kurset i Chamilo. Privat er det sædvanlige valg for en skole: eleverne kommer ind, fordi Dolibarr tilmelder dem, ikke fordi de har fundet kurset. Valget anvendes i Chamilo, så snart ændringen er sendt.
+SchoolCoursePriceHelp=Lad feltet stå tomt, hvis kurset ikke er til salg. Prisen er ekskl. moms: det er prisen på fakturaer og ordrer, og den skrives i Chamilo til webshoppen.
+SchoolCourseQueued=Kurset er oprettet. Det sendes til Chamilo ved næste synkronisering (eller brug Synkroniser nu).
+SchoolCourseSaved=Kurset er gemt. Ændringen sendes til Chamilo ved næste synkronisering.
+SchoolCourseNoChange=Intet at gemme: kurset er ikke ændret.
+SchoolErrCourseTitleLong=Betegnelsen må ikke være længere end 250 tegn
+SchoolErrCourseVisibility=Vælg en synlighed
+SchoolJobType_course=Kursus
+SchoolChamiloCode=Kode i Chamilo
+SchoolCourseCodeHelp=Tildeles af Chamilo, når kurset oprettes, ud fra dets betegnelse. Den ændres aldrig.
+SchoolCourseNotSentYet=Endnu ikke sendt til Chamilo

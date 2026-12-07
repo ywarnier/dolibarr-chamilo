@@ -20,7 +20,9 @@ Setting the MCP server up (modules, the user the assistant acts as, its rights, 
 
 | Tool | Kind | Right | What it does |
 |---|---|---|---|
-| `list_school_courses` | read | `school/read` | List the courses of the school (Chamilo courses, kept as Dolibarr service products), with the Chamilo id, price, language and synchronization state. |
+| `list_school_courses` | read | `school/read` | List the courses of the school (Chamilo courses, kept as Dolibarr service products), with the Chamilo id, price, language, visibility and synchronization state. |
+| `create_school_course` | write | `school/write` | Create a course in Dolibarr (a service product) and queue its creation in Chamilo, which gives it its code and language. Title, price excl. tax, visibility (0 closed, 1 private by default, 2 open to the platform, 3 open to the world, 4 hidden). |
+| `update_school_course` | write | `school/write` | Change the label, the price (0 takes it off sale) or the visibility of a course, then queue the change. Only the values given change; the code and the language belong to Chamilo. |
 | `list_school_sessions` | read | `school/read` | List the sessions of the school with their dates, courses and synchronization state. |
 | `create_school_session` | write | `school/write` | Create a session in Dolibarr (a service product) and queue its creation in Chamilo, with the courses it contains. |
 | `update_school_catalog_from_chamilo` | write | `school/sync` | Read the courses and sessions of Chamilo and create or link the matching service products in Dolibarr. |

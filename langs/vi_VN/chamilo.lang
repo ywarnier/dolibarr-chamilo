@@ -434,3 +434,28 @@ SchoolAlreadyBilled=đã lập hóa đơn hoặc đã đặt hàng
 SchoolBilled=Đã lập hóa đơn hoặc đã đặt hàng
 SchoolNeedBillingRight=Bạn cần quyền Trường học để lập hóa đơn, và quyền tạo hóa đơn (module Hóa đơn) hoặc quyền tạo đơn hàng (module Đơn hàng)
 SchoolOrderModuleOff=Module Đơn hàng phải được bật để tạo đơn hàng.
+
+# Creating and editing courses
+SchoolNewCourse=Khóa học mới
+SchoolEditCourse=Sửa khóa học
+SchoolCourseCreateHelp=Hãy tạo khóa học tại đây khi nó chưa có trong Chamilo. Khóa học được tạo trong Dolibarr dưới dạng một dịch vụ mà bạn có thể định giá, lập hóa đơn và đặt hàng, rồi được gửi sang Chamilo ở lần đồng bộ tiếp theo, và Chamilo sẽ cấp mã và ngôn ngữ cho khóa học. Bạn cần chức năng này để mở một dịch vụ mới từ trang quản trị mà không phải mở Chamilo trước. Các khóa học đã có trong Chamilo được đưa vào bằng Nhập.
+SchoolCourseEditHelp=Tên, giá và chế độ hiển thị được gửi sang Chamilo khi bạn lưu. Mã và ngôn ngữ thuộc về Chamilo và không thể thay đổi tại đây, còn mô tả và các trường khác của dịch vụ được sửa trên thẻ sản phẩm Dolibarr của nó. Bạn thay đổi chúng tại đây để Chamilo, cửa hàng trực tuyến và các hóa đơn của bạn hiển thị cùng một tên và cùng một mức giá.
+SchoolVisibility=Chế độ hiển thị trong Chamilo
+SchoolVisibility0=Đóng
+SchoolVisibility1=Riêng tư: chỉ người dùng đã đăng ký
+SchoolVisibility2=Mở cho người dùng của nền tảng
+SchoolVisibility3=Mở cho mọi người
+SchoolVisibility4=Ẩn
+SchoolVisibilityKeep=Như trong Chamilo
+SchoolCourseVisibilityHelp=Ai có thể tìm thấy khóa học và vào khóa học trong Chamilo. Riêng tư là lựa chọn thông thường của một trường học: học viên vào khóa học vì Dolibarr ghi danh cho họ, chứ không phải vì họ tìm thấy khóa học. Lựa chọn được áp dụng trong Chamilo ngay khi thay đổi được gửi đi.
+SchoolCoursePriceHelp=Để trống nếu khóa học không bán. Giá này chưa thuế: đây là giá của hóa đơn và đơn hàng, và được ghi vào Chamilo cho cửa hàng trực tuyến.
+SchoolCourseQueued=Đã tạo khóa học. Khóa học sẽ được gửi sang Chamilo ở lần đồng bộ tiếp theo (hoặc dùng Đồng bộ ngay).
+SchoolCourseSaved=Đã lưu khóa học. Thay đổi sẽ được gửi sang Chamilo ở lần đồng bộ tiếp theo.
+SchoolCourseNoChange=Không có gì để lưu: khóa học không thay đổi.
+SchoolErrCourseTitleLong=Tên không được dài quá 250 ký tự
+SchoolErrCourseVisibility=Hãy chọn chế độ hiển thị
+SchoolJobType_course=Khóa học
+SchoolChamiloCode=Mã trong Chamilo
+SchoolCourseCodeHelp=Do Chamilo cấp khi khóa học được tạo, dựa trên tên của khóa học. Mã không bao giờ thay đổi.
+SchoolCourseNotSentYet=Chưa gửi sang Chamilo
+
