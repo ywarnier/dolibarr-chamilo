@@ -242,7 +242,7 @@ Under **Activities**: something the whole class did, invoiced on top of the sess
 
 ## Billing
 
-**School > Billing** invoices what parents owe (needs the *invoice* right, the right to create invoices, and the Invoices module). Everything it creates is a **draft invoice**: you check it and validate it in Dolibarr. Nothing goes to Chamilo.
+**School > Billing** invoices what parents owe, or orders it (needs the *invoice* right, and the right to create invoices, or the right to create orders with the Orders module). Everything it creates is a **draft**, an invoice or an order: you check it and validate it in Dolibarr. Nothing goes to Chamilo.
 
 ![Billing: what can be invoiced](assets/billing.png)
 
@@ -255,13 +255,29 @@ Under **Activities**: something the whole class did, invoiced on top of the sess
 | The list | The enrolments that are not invoiced yet and whose session or course has a price (or, from an activity, the participants not invoiced yet). A child with no payer is flagged. |
 | Tick, then **Review** | Shows what each parent will be invoiced: **one invoice per paying parent**, with a line per child, so a family with two children gets a single invoice. |
 | **Recalculate** | After you change the shares, shows the new amounts. The shares of a child must add up to 100. |
-| **Create N draft invoices** | Creates the drafts and keeps the shares for next time; the result links each draft. VAT and payment terms come from Dolibarr's usual defaults (the seller company, the product, the third party). |
+| **Create** (when you can create both) | Draft invoices or draft orders. The setup page (**School > Setup**) chooses which one is proposed first; the choice can be changed on each run. See *Invoice or order?* below. |
+| **Create N draft invoices** (or **orders**) | Creates the drafts and keeps the shares for next time; the result links each draft. VAT and payment terms come from Dolibarr's usual defaults (the seller company, the product, the third party). |
 
 ![Billing: the review step](assets/billing-review.png)
 
 *The review step: one draft invoice per paying parent, with a line per child.*
 
-If a draft is wrong, **delete** it: what it covered is offered again. If only one of two payers' drafts is deleted, only that part is offered again. An item is never invoiced twice.
+If a draft is wrong, **delete** it: what it covered is offered again. If only one of two payers' drafts is deleted, only that part is offered again. An item is never invoiced or ordered twice.
+
+### Invoice or order?
+
+The two documents have the same lines, the same shares and the same parents; they differ by what they mean.
+
+| | Draft invoice | Draft order |
+|---|---|---|
+| What it is | A request for payment | The commitment of the family to the enrolment, before any payment is asked |
+| When it fits | You bill once, at once | The enrolment is in September and is paid by term or month; you want an agreement to sign |
+| Then | Validate it, send it, record the payments | Validate it, then open it and use **Create invoice** (Dolibarr's own button) for the whole amount or for an instalment |
+| If the student withdraws before billing | Delete or abandon the draft | Cancel the order |
+
+An order counts as "billed" for the module as long as it exists and is not cancelled: the enrolment is no longer offered, and it is not offered again when you invoice the order. Delete a draft order, or cancel a validated one, and the items it covered are offered again.
+
+Every page has a **?** button at the top right: it shows or hides the explanations of the page (what the page is for, how it works and why you would need it). Short explanations are always visible.
 
 ## Rooms
 
@@ -381,6 +397,7 @@ If your administrator has set up Dolibarr's AI assistant or MCP server for you (
 | Announce to parents | "Prepare an announcement to the parents of CE1: trip on Friday" | A **draft** campaign in Emailing (not sent) | class + Emailing create |
 | Record an activity | "Record a museum visit of CE1 on 5 December at 12.50 per student" | Activity of the class | class |
 | Invoice | "What can be invoiced?", "Create draft invoices for these items" | **Draft** invoices, one per paying parent | invoice + Invoices create |
+| Order | "Create draft orders for these items" | **Draft** orders, one per paying parent | invoice + Orders create |
 | Manage rooms and dates | "Use the resource Room 3 as a room, capacity 20", "Every Monday at 9:00 from 1 February to 29 March, 90 minutes, Room 3, for French in the Spring session", "Move that date to Tuesday 14:00", "Cancel it" | Rooms, agenda events, bookings, Chamilo attendance dates | write |
 | See attendance | "How was Ana's attendance?" | Totals and dates read back from Chamilo | read |
 | Look after synchronization | "How many jobs failed?", "Why did Ana's account fail?", "Try the failed ones again", "Run the synchronization", "Compare Dolibarr and Chamilo for the classes" | Log, retry, reconciliation (the fixes it proposes are queued only when you ask) | read / sync |
@@ -408,4 +425,3 @@ These are planned and are not available yet:
 
 - creating and editing courses from Dolibarr, and changing a session you created;
 - reading other things back from Chamilo (changes made there to courses or sessions);
-- orders in addition to invoices.

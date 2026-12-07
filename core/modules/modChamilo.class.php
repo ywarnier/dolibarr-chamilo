@@ -133,7 +133,7 @@ class modChamilo extends DolibarrModules
 		$this->rights[$r][4] = 'class';
 		$r++;
 		$this->rights[$r][0] = 10480208;
-		$this->rights[$r][1] = 'Invoice enrolments and class activities to the parents';
+		$this->rights[$r][1] = 'Invoice or order enrolments and class activities to the parents';
 		$this->rights[$r][4] = 'invoice';
 
 		$canRead = '$user->hasRight("chamilo", "read")';
@@ -303,7 +303,7 @@ class modChamilo extends DolibarrModules
 			'url' => '/chamilo/billing.php',
 			'langs' => 'chamilo@chamilo',
 			'position' => 1100 + $r,
-			'enabled' => "isModEnabled('chamilo') && isModEnabled('invoice')",
+			'enabled' => "isModEnabled('chamilo') && (isModEnabled('invoice') || isModEnabled('order'))",
 			'perms' => '$user->hasRight("chamilo", "invoice")',
 			'target' => '',
 			'user' => 0,

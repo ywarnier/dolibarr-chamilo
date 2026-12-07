@@ -49,6 +49,7 @@ if ($action === 'save') {
 	} else {
 		dolibarr_set_const($db, 'SCHOOL_CHAMILO_URL', $url, 'chaine', 0, '', (int) $conf->entity);
 		dolibarr_set_const($db, 'SCHOOL_CHAMILO_ALLOW_LOCAL', GETPOST('SCHOOL_CHAMILO_ALLOW_LOCAL', 'int') ? '1' : '0', 'chaine', 0, '', (int) $conf->entity);
+		dolibarr_set_const($db, 'SCHOOL_BILLING_DOCUMENT', GETPOST('SCHOOL_BILLING_DOCUMENT', 'aZ09') === 'order' ? 'order' : 'invoice', 'chaine', 0, '', (int) $conf->entity);
 		dolibarr_set_const($db, 'SCHOOL_CHAMILO_BRANCH_ID', (string) max(0, (int) GETPOST('SCHOOL_CHAMILO_BRANCH_ID', 'int')), 'chaine', 0, '', (int) $conf->entity);
 		// An empty key field keeps the stored key.
 		$key = trim(GETPOST('SCHOOL_CHAMILO_API_KEY', 'alphanohtml'));
@@ -154,6 +155,12 @@ print '</select></td></tr>';
 $keyRole = getDolGlobalString('SCHOOL_CHAMILO_KEY_ROLE');
 $roleLabels = array('admin' => 'SchoolKeyRoleAdmin', 'session_manager' => 'SchoolKeyRoleSessionManager', 'other' => 'SchoolKeyRoleOther');
 print '<tr class="oddeven"><td>'.$langs->trans('SchoolKeyRole').''.schoolHelp($langs->trans('SchoolKeyRoleHelp'), 'span', true).'</td><td>'.(isset($roleLabels[$keyRole]) ? $langs->trans($roleLabels[$keyRole]) : '<span class="opacitymedium">'.$langs->trans('SchoolKeyRoleUnknown').'</span>').'</td></tr>';
+print '<tr class="liste_titre"><td colspan="2">'.$langs->trans('SchoolBilling').'</td></tr>';
+$billingDoc = getDolGlobalString('SCHOOL_BILLING_DOCUMENT') === 'order' ? 'order' : 'invoice';
+print '<tr class="oddeven"><td>'.$langs->trans('SchoolBillingDocument').schoolHelp($langs->trans('SchoolBillingDocumentHelp'), 'span', true).'</td><td><select name="SCHOOL_BILLING_DOCUMENT">';
+print '<option value="invoice"'.($billingDoc === 'invoice' ? ' selected' : '').'>'.$langs->trans('SchoolBillingInvoices').'</option>';
+print '<option value="order"'.($billingDoc === 'order' ? ' selected' : '').'>'.$langs->trans('SchoolBillingOrders').(isModEnabled('order') ? '' : ' ('.$langs->trans('SchoolBillingOrdersModuleOff').')').'</option>';
+print '</select></td></tr>';
 print '</table>';
 print '<div class="center"><input type="submit" class="button button-save" value="'.dol_escape_htmltag($langs->trans('Save')).'"></div>';
 print '</form>';

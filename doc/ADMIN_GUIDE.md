@@ -17,6 +17,7 @@ Everything is on **Home > Setup > Modules/Applications > School (wrench icon)**.
 | Chamilo portal URL | `SCHOOL_CHAMILO_URL` | Address of the portal without `/api`. Must start with `http://` or `https://`. A trailing slash or `/api` is removed. |
 | External API key | `SCHOOL_CHAMILO_API_KEY` | Stored encrypted with Dolibarr's own encryption. The field stays empty after saving: leaving it empty keeps the stored key. |
 | Allow a local address | `SCHOOL_CHAMILO_ALLOW_LOCAL` | Off by default. When off, the module refuses to call a private or loopback address, as protection against requests to internal services. Turn it on on a development machine only. |
+| Document created by Billing | `SCHOOL_BILLING_DOCUMENT` | `invoice` (default) or `order`: what the Billing page proposes first. The user can change it on each run when they can create both. Orders need the Orders module (not required by the module, unlike Invoices) and the Orders *create* right. |
 | Chamilo extra field ids | `SCHOOL_EF_USER_DOLIBARR_ID`, `SCHOOL_EF_COURSE_DOLIBARR_ID`, `SCHOOL_EF_COURSE_PRICE`, `SCHOOL_EF_SESSION_DOLIBARR_ID`, `SCHOOL_EF_SESSION_PRICE` | Filled by **Create the extra fields**. Shown at the bottom of the page. |
 | Send the new-account message | `SCHOOL_TEACHER_SEND_EMAIL` | On unless set to `0`. When on, Chamilo emails a newly created teacher a link to choose a password. Set it with **Home > Setup > Other setup**, or in the `llx_const` table. |
 | Student email | `SCHOOL_STUDENT_EMAIL_DOMAIN` | Domain of the placeholder address (`username@domain`) given to a student who has no email and no parent with one. Leave it empty to refuse such students instead. It does not need to receive mail unless you want it to. |
@@ -52,6 +53,7 @@ Assign them in **Home > Setup > Users and groups** (a user or a group, tab *Perm
 | Right | Needed for |
 |---|---|
 | Invoices: *Create and update invoices* (`facture/creer`) | **School > Billing**, and the MCP tool that creates invoices. Together with the School `invoice` right and the Invoices module. |
+| Orders: *Create and update orders* (`commande/creer`) | Draft orders on **School > Billing**, and the MCP tool that creates orders. Together with the School `invoice` right and the Orders module, which must be enabled for the right to exist. |
 | Emailing: *Create and update emailings* (`mailing/creer`) | Preparing the announcement to the parents. The Emailing module must be enabled: until it is, its rights do not exist in Dolibarr and nobody can be given them. Sending the campaign needs the Emailing rights too. |
 | Resources and Agenda | None for the module's screens: the room and the dates are created by the module itself. Users who open Dolibarr's own resource pages (the planning link of a room) need the Resources rights as usual. |
 | AI (module) | Not a right of the module, but the MCP server and the AI assistant need the AI module enabled (see "MCP tools"). |
@@ -67,7 +69,7 @@ Assign them in **Home > Setup > Users and groups** (a user or a group, tab *Perm
 | Teachers: **Enable on Chamilo**, **Send again** | `read` | `teacher` (and `sync` for **Synchronize now**) |
 | Students and their cards: create, edit, parents, enrol | `read` | `write` |
 | Classes: **New class**, card, members, sessions, announcement, activities | `read` | `class` |
-| Billing | `invoice` + `facture/creer` | the same |
+| Billing | `invoice` + `facture/creer` (invoices) or `commande/creer` (orders) | the same |
 | Rooms: adopt, edit capacity and floor | `read` | `write`; **Import the rooms of Chamilo** needs `sync` |
 | Schedule: add, change, cancel dates | `read` | `write` |
 | Synchronization log, **Synchronize now** | `read` | `sync` |
@@ -152,7 +154,7 @@ Created by the module and kept when it is disabled:
 | `llx_chamilo_class`, `llx_chamilo_class_student`, `llx_chamilo_class_session` | Classes, their members and the sessions they follow |
 | `llx_chamilo_class_activity`, `llx_chamilo_class_activity_invoice` | Extra activities of a class and what was invoiced to which parent |
 | `llx_chamilo_guardian` | The Chamilo account of a parent who follows children (one per contact) |
-| `llx_chamilo_enrolment_invoice` | What was invoiced for each enrolment, to which third party and in which share |
+| `llx_chamilo_enrolment_invoice` | What was invoiced or ordered for each enrolment, to which third party and in which share (the invoice in `fk_facture`, or the order in `fk_commande`) |
 | `llx_chamilo_room` | The resources used as rooms: floor and Chamilo room id (the capacity is the resource's `max_users`) |
 | `llx_chamilo_occurrence`, `llx_chamilo_attendance` | The dates of the schedule (linked to an agenda event and a room) and the Chamilo attendance sheet of each course and session |
 | `llx_chamilo_presence` | The presences read back from Chamilo, by date and student |
@@ -166,21 +168,22 @@ A class is mirrored in Chamilo as a class (user group). Chamilo itself enrols th
 
 ## Billing
 
-**School > Billing** turns enrolments and class activities into **draft invoices** in Dolibarr's Invoices module (which the module needs and enables). Nothing is validated or sent: the drafts are reviewed and validated in Dolibarr.
+**School > Billing** turns enrolments and class activities into **draft invoices**, or into **draft orders**, in Dolibarr's Invoices module (which the module needs and enables) or Orders module (optional: enable it to be offered orders). Nothing is validated or sent: the drafts are reviewed and validated in Dolibarr.
 
 - **What is invoiced.** Enrolments that are not being removed, in a session or course whose product has a price, and the participants of a class activity. The amount excl. tax is the price of the product (a price kept with tax is brought back to excl. tax), or, for an activity, its own price per student, or the price of the service chosen.
 - **Who is invoiced.** The parents ticked **Payer** on the student's card. A student with no payer cannot be invoiced and is listed with a warning. Each paying third party gets **one invoice per run** with one line per child, whatever the number of children.
 - **The shares.** A child with several payers is invoiced to each in proportion to their share. The shares are asked for when invoicing, must add up to 100, and are then kept on the student's parent link and proposed again next time. They are split to the cent so that the parts add up exactly.
 - **Lines.** A line is a service line linked to the product, with the date of the session (start and end) for an enrolment and the day of the activity for an activity; the description names the child and, when several parents pay, the share.
 - **VAT and terms.** The VAT rate is Dolibarr's default for the product, the seller company and the third party, and the payment terms and mode are those of the third party. Set up your company in Dolibarr first (see INSTALL.md).
-- **Nothing is invoiced twice.** What was invoiced is recorded. A recorded invoice that has been **deleted** or **abandoned** no longer counts, so its items can be invoiced again. If only one of two payers' invoices is deleted, only that payer's part is offered again, and the other is not invoiced twice.
-- **Not done.** Orders are not created, only invoices; multi-currency and per-customer prices are not handled; a price discount is entered by editing the draft.
+- **Invoice or order.** The same plan (lines, shares, grouping by third party) creates either. An order records the commitment of the family; the invoice is then made from the order with Dolibarr's own **Create invoice** button, for the whole amount or for an instalment, so the module does not create invoices from orders itself. A user is offered the documents whose module is enabled and whose *create* right (Invoices `facture/creer`, Orders `commande/creer`) they hold, together with the School `invoice` right.
+- **Nothing is invoiced twice.** What was billed is recorded, in `fk_facture` or in `fk_commande` of the link row. A recorded invoice that has been **deleted** or **abandoned**, or an order that has been **deleted** or **cancelled**, no longer counts, so its items can be invoiced or ordered again. A validated order counts, whether or not it was invoiced afterwards. The module does not follow the invoices made from an order: invoicing an order twice is Dolibarr's business. If only one of two payers' invoices is deleted, only that payer's part is offered again, and the other is not invoiced twice.
+- **Not done.** Invoices made from an order are not followed by the module; multi-currency and per-customer prices are not handled; a price discount is entered by editing the draft.
 
 The activities of a class are kept in `llx_chamilo_class_activity` and what was invoiced for each in `llx_chamilo_class_activity_invoice`; for enrolments, in `llx_chamilo_enrolment_invoice`.
 
 ## MCP tools
 
-The module adds 43 tools to Dolibarr's MCP server, so that an AI assistant (an MCP client such as Claude, or Dolibarr's own AI assistant) can do what the screens do, with the same rules. The tools are listed in [MCP.md](MCP.md), and [USER_GUIDE.md](USER_GUIDE.md) shows how to use them. This section is about setting them up.
+The module adds 44 tools to Dolibarr's MCP server, so that an AI assistant (an MCP client such as Claude, or Dolibarr's own AI assistant) can do what the screens do, with the same rules. The tools are listed in [MCP.md](MCP.md), and [USER_GUIDE.md](USER_GUIDE.md) shows how to use them. This section is about setting them up.
 
 ### What you need
 
@@ -218,6 +221,7 @@ Every tool checks the rights it declares, from inside the tool, whatever the ver
 | Enable teachers, choose teachers and coaches | `teacher` |
 | Manage classes and activities, and prepare announcements | `class` (+ Emailing *create* for the announcement) |
 | Create draft invoices | `invoice` + Invoices *create* |
+| Create draft orders | `invoice` + Orders *create* |
 | Import from Chamilo, run the synchronization, retry or forget jobs, check and fix with the reconciliation | `sync` |
 
 No tool needs `setup` or `delete`: do not give them.
@@ -244,7 +248,7 @@ Dolibarr reads the hooks of a module when it is enabled. After installing or upd
 - **Writes are confirmed.** On Dolibarr 25 a tool that writes does not run at the first call: the client gets a sentence such as "Create the student Ana Doe." and has to confirm. On Dolibarr 24.0 there is no such step: grant the rights with that in mind.
 - **Same rules as the screens.** The tools call the same classes: a share that does not add up to 100, a busy room, a date whose attendance was taken, a deleted Chamilo account, a missing price, all are refused or reported exactly as on the screens.
 - **Chamilo changes are queued**, not instant, and appear in the synchronization log. `send_school_changes_to_chamilo` runs the queue at once.
-- **Drafts only.** Invoices are created as drafts, never validated; the announcement is a draft campaign, never sent.
+- **Drafts only.** Invoices and orders are created as drafts, never validated; the announcement is a draft campaign, never sent.
 - **Nothing is deleted in Chamilo**, no role is changed, and nobody can be made an administrator.
 - **Language.** Errors come back in the language of the user the assistant acts as; the details of the reconciliation are in English.
 - **Size.** A list returns 200 rows at most; the reconciliation looks at 300 objects per area and asks Chamilo once per object, so ask for one area at a time on a large school.
@@ -252,7 +256,7 @@ Dolibarr reads the hooks of a module when it is enabled. After installing or upd
 ### Checking the setup
 
 1. As the assistant's user, ask for the synchronization status (`get_school_sync_status`): it answers whether the connection is configured and how many jobs wait.
-2. On the server, run `php test/cli/mcp_tools_check.php /path/to/dolibarr/htdocs` (`DOLIBARR_HOST` sets the host name). It checks that the 43 tools are registered by that Dolibarr, declare rights and have the right names, that each answers without arguments with its own error, and that a user without rights is refused by all of them. It does not call Chamilo and changes nothing. Run it against every Dolibarr you support: it was run on 25.0.0-alpha and on a snapshot of the code just before the per-tool rights were added to the server (the closest thing to 24.0.0 that was available), not on a release of 24.0.
+2. On the server, run `php test/cli/mcp_tools_check.php /path/to/dolibarr/htdocs` (`DOLIBARR_HOST` sets the host name). It checks that the 44 tools are registered by that Dolibarr, declare rights and have the right names, that each answers without arguments with its own error, and that a user without rights is refused by all of them. It does not call Chamilo and changes nothing. Run it against every Dolibarr you support: it was run on 25.0.0-alpha and on a snapshot of the code just before the per-tool rights were added to the server (the closest thing to 24.0.0 that was available), not on a release of 24.0.
 3. The AI module keeps a log of the requests: it shows the tool, the arguments and who called.
 
 ### Troubleshooting the assistant
@@ -262,7 +266,7 @@ Dolibarr reads the hooks of a module when it is enabled. After installing or upd
 | No School tool is listed | The Chamilo module was not disabled and enabled since the tools were added; or the AI module or the MCP server is off; or the tool access page was saved before and does not list the School tools |
 | "Tool ... is not available in this tool context" | The tool is not ticked in the tool access page |
 | "Permission denied: the right school/x is required" | The assistant's user lacks that right (see the table above) |
-| "Permission denied: the right facture/creer is required" or "mailing/creer" | The Invoices or Emailing right is missing; for Emailing, the module is probably off |
+| "Permission denied: the right facture/creer is required" or "mailing/creer" | The Invoices, Orders or Emailing right is missing; for Emailing, the module is probably off |
 | The assistant gets `input_required` and nothing happens | Dolibarr 25 asks for a confirmation of a write: the client must confirm, or the person must answer yes |
 | "An internal error occurred while executing the tool" | An exception; the real message is in Dolibarr's log (`documents/dolibarr.log`, search for `McpHandler`) |
 | "Nothing was invoiced: ..." | A student has no paying parent, no price, or shares that do not add up to 100: the message names the child |

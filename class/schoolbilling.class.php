@@ -23,15 +23,17 @@ declare(strict_types=1);
  */
 
 require_once DOL_DOCUMENT_ROOT.'/compta/facture/class/facture.class.php';
+require_once DOL_DOCUMENT_ROOT.'/commande/class/commande.class.php';
 require_once DOL_DOCUMENT_ROOT.'/societe/class/societe.class.php';
 require_once __DIR__.'/schoolstudent.class.php';
 require_once __DIR__.'/../lib/schoollogic.lib.php';
 
 /**
- * Turns what is owed into draft invoices. A set of items (enrolments, or the participants of an activity) is planned first:
+ * Turns what is owed into draft invoices, or into draft orders. A set of items (enrolments, or the participants of an activity) is planned first:
  * each item is split between the paying parents of the student by their share, and the lines are grouped by third party,
- * so a family with two children gets one invoice with one line per child. Invoices are only ever created as drafts: they
- * are reviewed and validated in Dolibarr.
+ * so a family with two children gets one invoice with one line per child. Invoices and orders are only ever created as
+ * drafts: they are reviewed and validated in Dolibarr. An order records what the family committed to; the invoice is then
+ * made from the order in Dolibarr (once, or in instalments), so the order is the document the module follows.
  *
  * The share of each payer is decided when invoicing, then kept on the link between the student and the parent
  * (payer_share) and proposed again the next time.
@@ -42,6 +44,10 @@ class SchoolBilling
 	public const KIND_ENROLMENT = 'enrolment';
 	public const KIND_ACTIVITY = 'activity';
 
+	/** The documents the module can create. */
+	public const DOC_INVOICE = 'invoice';
+	public const DOC_ORDER = 'order';
+
 	/** @var DoliDB */
 	private $db;
 
@@ -51,6 +57,36 @@ class SchoolBilling
 	public function __construct($db)
 	{
 		$this->db = $db;
+	}
+
+	/**
+	 * The documents the user can create now: each needs its Dolibarr module and the right to create it.
+	 *
+	 * @param User $user User
+	 * @return list<string> DOC_INVOICE and/or DOC_ORDER
+	 */
+	public static function availableDocuments(User $user): array
+	{
+		$out = array();
+		if ($user->hasRight('chamilo', 'invoice') && isModEnabled('invoice') && $user->hasRight('facture', 'creer')) {
+			$out[] = self::DOC_INVOICE;
+		}
+		if ($user->hasRight('chamilo', 'invoice') && isModEnabled('order') && $user->hasRight('commande', 'creer')) {
+			$out[] = self::DOC_ORDER;
+		}
+		return $out;
+	}
+
+	/**
+	 * The document to propose first: the one of the setup, when the user can create it, else the first available.
+	 *
+	 * @param list<string> $available As availableDocuments() gives them
+	 * @return string '' when none is available
+	 */
+	public static function defaultDocument(array $available): string
+	{
+		$wanted = getDolGlobalString('SCHOOL_BILLING_DOCUMENT') === self::DOC_ORDER ? self::DOC_ORDER : self::DOC_INVOICE;
+		return in_array($wanted, $available, true) ? $wanted : (string) ($available[0] ?? '');
 	}
 
 	/**
@@ -293,9 +329,10 @@ class SchoolBilling
 	 * @param list<array<string,mixed>>   $items     Items chosen, as billableEnrolments() or activityItems() give them
 	 * @param array<int,array<int,float>> $overrides Shares typed by the user, by student then third party
 	 * @param User                        $user      Who invoices
-	 * @return array{planErrors:list<array<string,mixed>>,created:array<int,int>,errors:list<string>} Invoice id by third party id
+	 * @param string                      $document  DOC_INVOICE or DOC_ORDER
+	 * @return array{planErrors:list<array<string,mixed>>,created:array<int,int>,errors:list<string>} Invoice (or order) id by third party id
 	 */
-	public function invoice(array $items, array $overrides, User $user): array
+	public function invoice(array $items, array $overrides, User $user, string $document = self::DOC_INVOICE): array
 	{
 		$plan = $this->plan($items, $overrides);
 		if ($plan['errors']) {
@@ -304,24 +341,29 @@ class SchoolBilling
 		foreach ($plan['shares'] as $studentId => $shares) {
 			$this->saveShares((int) $studentId, $shares);
 		}
-		$result = $this->createInvoices($plan, $user);
+		$result = $this->createInvoices($plan, $user, $document);
 		return array('planErrors' => array(), 'created' => $result['created'], 'errors' => $result['errors']);
 	}
 
 	/**
-	 * Create one draft invoice per third party of the plan, with one line per child, and record what was invoiced. Each
-	 * invoice is created or not at all. Items invoiced meanwhile are skipped.
+	 * Create one draft invoice (or draft order) per third party of the plan, with one line per child, and record what was
+	 * billed. Each document is created or not at all. Items billed meanwhile are skipped.
 	 *
 	 * @param array{invoices:array<int,array<string,mixed>>,errors:list<mixed>,shares:array<int,array<int,float>>} $plan Plan
-	 * @param User $user User creating the invoices
-	 * @return array{created:array<int,int>,errors:list<string>} Invoice id by third party id
+	 * @param User   $user     User creating the documents
+	 * @param string $document DOC_INVOICE or DOC_ORDER
+	 * @return array{created:array<int,int>,errors:list<string>} Invoice (or order) id by third party id
 	 */
-	public function createInvoices(array $plan, User $user): array
+	public function createInvoices(array $plan, User $user, string $document = self::DOC_INVOICE): array
 	{
 		global $mysoc;
 		$P = MAIN_DB_PREFIX;
 		$created = array();
 		$errors = array();
+		$order = $document === self::DOC_ORDER;
+		if (!in_array($document, self::availableDocuments($user), true)) {
+			return array('created' => array(), 'errors' => array($document === self::DOC_ORDER ? 'Orders are not available (module or right missing).' : 'Invoices are not available (module or right missing).'));
+		}
 
 		// What is invoiced is read once, before the first invoice is created: an item split between two payers would
 		// otherwise look invoiced as soon as the first payer's invoice is recorded, and the second would be skipped.
@@ -353,13 +395,20 @@ class SchoolBilling
 			}
 
 			$this->db->begin();
-			$f = new Facture($this->db);
-			$f->socid = (int) $socId;
-			$f->type = Facture::TYPE_STANDARD;
-			$f->date = dol_now();
+			if ($order) {
+				$f = new Commande($this->db);
+				$f->socid = (int) $socId;
+				$f->date_commande = dol_now();
+				$f->date = dol_now();
+			} else {
+				$f = new Facture($this->db);
+				$f->socid = (int) $socId;
+				$f->type = Facture::TYPE_STANDARD;
+				$f->date = dol_now();
+			}
 			$f->cond_reglement_id = (int) $soc->cond_reglement_id;
 			$f->mode_reglement_id = (int) $soc->mode_reglement_id;
-			$f->note_private = 'Created by the School module.';
+			$f->note_private = 'Created by the Chamilo module.';
 			$id = $f->create($user);
 			if ($id <= 0) {
 				$this->db->rollback();
@@ -373,7 +422,11 @@ class SchoolBilling
 			foreach ($lines as $line) {
 				$i = $line['item'];
 				$tva = get_default_tva($mysoc, $soc, (int) $i['fk_product']);
-				$res = $f->addline($line['desc'], (float) $line['amount'], 1, (float) $tva, 0, 0, (int) $i['fk_product'], 0, $i['date_start'] ?: '', $i['date_end'] ?: '', 0, 0, 0, 'HT', 0, 1);
+				if ($order) {
+					$res = $f->addline($line['desc'], (float) $line['amount'], 1, (float) $tva, 0, 0, (int) $i['fk_product'], 0, 0, 0, 'HT', 0, $i['date_start'] ?: '', $i['date_end'] ?: '', 1);
+				} else {
+					$res = $f->addline($line['desc'], (float) $line['amount'], 1, (float) $tva, 0, 0, (int) $i['fk_product'], 0, $i['date_start'] ?: '', $i['date_end'] ?: '', 0, 0, 0, 'HT', 0, 1);
+				}
 				if ($res <= 0) {
 					$failed = $f->error ?: implode(', ', $f->errors);
 					break;
@@ -385,13 +438,14 @@ class SchoolBilling
 				continue;
 			}
 
+			$column = $order ? 'fk_commande' : 'fk_facture';
 			foreach ($lines as $line) {
 				$i = $line['item'];
 				if ($i['kind'] === self::KIND_ACTIVITY) {
-					$sql = "INSERT INTO {$P}chamilo_class_activity_invoice (fk_activity, fk_student, fk_soc, share, amount, fk_facture) VALUES ("
+					$sql = "INSERT INTO {$P}chamilo_class_activity_invoice (fk_activity, fk_student, fk_soc, share, amount, {$column}) VALUES ("
 						.((int) $i['fk_activity']).", ".((int) $i['student']).", ".((int) $socId).", ".((float) $line['share']).", ".((float) $line['amount']).", ".((int) $id).")";
 				} else {
-					$sql = "INSERT INTO {$P}chamilo_enrolment_invoice (fk_student, fk_session, fk_course, fk_soc, share, amount, fk_facture, datec) VALUES ("
+					$sql = "INSERT INTO {$P}chamilo_enrolment_invoice (fk_student, fk_session, fk_course, fk_soc, share, amount, {$column}, datec) VALUES ("
 						.((int) $i['student']).", ".($i['fk_session'] ? (int) $i['fk_session'] : 'NULL').", ".($i['fk_course'] ? (int) $i['fk_course'] : 'NULL').", ".((int) $socId).", ".((float) $line['share']).", ".((float) $line['amount']).", ".((int) $id).", '".$this->db->idate(dol_now())."')";
 				}
 				if (!$this->db->query($sql)) {
@@ -466,7 +520,8 @@ class SchoolBilling
 	public function deleteActivity(int $activityId): string
 	{
 		$P = MAIN_DB_PREFIX;
-		$q = $this->db->query("SELECT COUNT(*) AS n FROM {$P}chamilo_class_activity_invoice AS ai INNER JOIN {$P}facture AS f ON f.rowid = ai.fk_facture WHERE ai.fk_activity = ".$activityId." AND f.fk_statut <> 3");
+		$q = $this->db->query("SELECT COUNT(*) AS n FROM {$P}chamilo_class_activity_invoice AS ai LEFT JOIN {$P}facture AS f ON f.rowid = ai.fk_facture LEFT JOIN {$P}commande AS c ON c.rowid = ai.fk_commande"
+			." WHERE ai.fk_activity = ".$activityId." AND ((f.rowid IS NOT NULL AND f.fk_statut <> ".Facture::STATUS_ABANDONED.") OR (c.rowid IS NOT NULL AND c.fk_statut <> ".Commande::STATUS_CANCELED."))");
 		$o = $q ? $this->db->fetch_object($q) : null;
 		if ($o && (int) $o->n > 0) {
 			return 'SchoolErrActivityInvoiced';
@@ -501,8 +556,9 @@ class SchoolBilling
 	}
 
 	/**
-	 * The payers who already have their part of an item invoiced, with the share that was invoiced: a recorded invoice that
-	 * still exists and is not abandoned. A deleted or abandoned invoice does not count.
+	 * The payers who already have their part of an item billed, with the share that was billed: a recorded invoice that
+	 * still exists and is not abandoned, or a recorded order that exists and is not cancelled. A deleted or abandoned
+	 * invoice, or a deleted or cancelled order, does not count.
 	 *
 	 * @param string $kind       KIND_ENROLMENT or KIND_ACTIVITY
 	 * @param int    $studentId  School student id
@@ -515,12 +571,12 @@ class SchoolBilling
 	{
 		$P = MAIN_DB_PREFIX;
 		if ($kind === self::KIND_ACTIVITY) {
-			$sql = "SELECT ai.fk_soc, SUM(ai.share) AS share FROM {$P}chamilo_class_activity_invoice AS ai INNER JOIN {$P}facture AS f ON f.rowid = ai.fk_facture"
-				." WHERE ai.fk_activity = ".$activityId." AND ai.fk_student = ".$studentId." AND f.fk_statut <> 3 GROUP BY ai.fk_soc";
+			$sql = "SELECT ai.fk_soc, SUM(ai.share) AS share FROM {$P}chamilo_class_activity_invoice AS ai LEFT JOIN {$P}facture AS f ON f.rowid = ai.fk_facture LEFT JOIN {$P}commande AS c ON c.rowid = ai.fk_commande"
+				." WHERE ai.fk_activity = ".$activityId." AND ai.fk_student = ".$studentId." AND ".$this->liveDocument()." GROUP BY ai.fk_soc";
 		} else {
 			$target = $sessionId > 0 ? "ei.fk_session = ".$sessionId : "ei.fk_course = ".$courseId;
-			$sql = "SELECT ei.fk_soc, SUM(ei.share) AS share FROM {$P}chamilo_enrolment_invoice AS ei INNER JOIN {$P}facture AS f ON f.rowid = ei.fk_facture"
-				." WHERE ei.fk_student = ".$studentId." AND ".$target." AND f.fk_statut <> 3 GROUP BY ei.fk_soc";
+			$sql = "SELECT ei.fk_soc, SUM(ei.share) AS share FROM {$P}chamilo_enrolment_invoice AS ei LEFT JOIN {$P}facture AS f ON f.rowid = ei.fk_facture LEFT JOIN {$P}commande AS c ON c.rowid = ei.fk_commande"
+				." WHERE ei.fk_student = ".$studentId." AND ".$target." AND ".$this->liveDocument()." GROUP BY ei.fk_soc";
 		}
 		$out = array();
 		$q = $this->db->query($sql);
@@ -528,6 +584,17 @@ class SchoolBilling
 			$out[(int) $o->fk_soc] = (float) $o->share;
 		}
 		return $out;
+	}
+
+	/**
+	 * SQL condition (tables aliased f and c) that keeps the rows whose document still counts: an invoice that exists and is
+	 * not abandoned, or an order that exists and is not cancelled. A deleted document leaves no row to join, so it does not count.
+	 *
+	 * @return string
+	 */
+	private function liveDocument(): string
+	{
+		return "((f.rowid IS NOT NULL AND f.fk_statut <> ".Facture::STATUS_ABANDONED.") OR (c.rowid IS NOT NULL AND c.fk_statut <> ".Commande::STATUS_CANCELED."))";
 	}
 
 	/**

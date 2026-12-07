@@ -11,7 +11,7 @@ Setting the MCP server up (modules, the user the assistant acts as, its rights, 
 - **Names.** Verb first with `school` after it (`create_school_student`). A tool that writes starts with `create`, `update`, `delete`, `add`, `remove`, `change` or `send`, and a tool that only reads does not: Dolibarr's tool access screen uses that to tell "Modify" from "View only". `test/cli/mcp_tools_check.php` checks it.
 - **Confirmation.** On Dolibarr 25 a tool that writes does not run at the first call: the client gets a sentence saying what would be done and must confirm. On 24.0 there is no such step.
 - **Queued, not instant.** What changes Chamilo is queued as in the screens (see the synchronization log); the tool answers `queued: true`. `send_school_changes_to_chamilo` runs the queue at once.
-- **Nothing is sent by e-mail.** The announcement tool only prepares a draft campaign in the Emailing module. Invoices are drafts, never validated.
+- **Nothing is sent by e-mail.** The announcement tool only prepares a draft campaign in the Emailing module. Invoices and orders are drafts, never validated.
 - **What is deleted in Chamilo is not recreated** by a tool, as in the screens; the reconciliation tools only report it.
 - **Errors** come back as `{"error": "..."}` in the language of the user, never as an exception.
 - **Lists** return at most 200 rows (`limit`), as arrays of plain values; ids are the School ids (not the Chamilo ones, which are shown beside them).
@@ -63,6 +63,7 @@ Setting the MCP server up (modules, the user the assistant acts as, its rights, 
 |---|---|---|---|
 | `list_school_billable` | read | `school/invoice` | List what can be invoiced: enrolments that are not invoiced yet, or, with activity_id, the participants of a class activity who are not invoiced yet. |
 | `create_school_invoices` | write | `school/invoice` + `facture/creer` | Create DRAFT invoices (never validated) for the chosen items: one invoice per paying third party with a line per child. |
+| `create_school_orders` | write | `school/invoice` + `commande/creer` | Create DRAFT orders (never validated) instead of invoices: the same plan, one order per paying third party. The order records the family's commitment; the invoice is made from it in Dolibarr. Needs the Orders module. |
 
 ### Rooms and schedule
 

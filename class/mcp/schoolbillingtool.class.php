@@ -18,7 +18,7 @@
 /**
  * \file    class/mcp/schoolbillingtool.class.php
  * \ingroup chamilo
- * \brief   MCP tools for billing: what can be invoiced, and draft invoices to the paying parents.
+ * \brief   MCP tools for billing: what can be invoiced, and draft invoices or draft orders to the paying parents.
  */
 
 require_once __DIR__.'/schoolmcptool.class.php';
@@ -33,7 +33,7 @@ class SchoolBillingTool extends SchoolMcpTool
 	{
 		return array(
 			'list_school_billable' => array(
-				'desc' => 'List what can be invoiced: enrolments that are not invoiced yet, or, with activity_id, the participants of a class activity who are not invoiced yet. Each item has a key, the amount excl. tax, the paying parents with their share and the shares that would be proposed. Use the keys with create_school_invoices.',
+				'desc' => 'List what can be invoiced or ordered: enrolments that are not billed yet, or, with activity_id, the participants of a class activity who are not billed yet (an item with a draft invoice, or an order that is not cancelled, counts as billed). Each item has a key, the amount excl. tax, the paying parents with their share and the shares that would be proposed. Use the keys with create_school_invoices or create_school_orders.',
 				'props' => array('activity_id' => array('type' => 'integer')),
 				'right' => 'invoice',
 			),
@@ -51,6 +51,21 @@ class SchoolBillingTool extends SchoolMcpTool
 				'required' => array('keys'),
 				'right' => array('invoice', 'facture:creer'), 'write' => true,
 				'preview' => 'Create draft invoices for the chosen school items. Nothing is validated or sent.',
+			),
+			'create_school_orders' => array(
+				'desc' => 'Create DRAFT orders (never validated) for the chosen items, instead of invoices: one order per paying third party with a line per child. The order records the commitment of the family; the invoice is made from the order in Dolibarr, once or in instalments. Each item is split between the paying parents; the shares, which must add up to 100 per student, are proposed from what was kept last time, or given in shares, and are kept for next time. Nothing is created if any item cannot be planned (no payer, no price, shares not 100).',
+				'props' => array(
+					'keys' => array('type' => 'array', 'items' => array('type' => 'string'), 'description' => 'Item keys from list_school_billable'),
+					'activity_id' => array('type' => 'integer', 'description' => 'Give it when the keys are those of a class activity'),
+					'shares' => array('type' => 'array', 'description' => 'Optional split chosen now', 'items' => array(
+						'type' => 'object',
+						'properties' => array('student_id' => array('type' => 'integer'), 'third_party_id' => array('type' => 'integer'), 'share' => array('type' => 'number', 'description' => 'Percentage')),
+						'required' => array('student_id', 'third_party_id', 'share'),
+					)),
+				),
+				'required' => array('keys'),
+				'right' => array('invoice', 'commande:creer'), 'write' => true,
+				'preview' => 'Create draft orders for the chosen school items. Nothing is validated or sent.',
 			),
 		);
 	}
@@ -114,6 +129,29 @@ class SchoolBillingTool extends SchoolMcpTool
 		if (!isModEnabled('invoice')) {
 			return $this->fail('SchoolInvoiceModuleOff');
 		}
+		return $this->createDocuments($args, SchoolBilling::DOC_INVOICE);
+	}
+
+	/**
+	 * @param array<string,mixed> $args Arguments
+	 * @return array<int|string,mixed>
+	 */
+	protected function run_create_school_orders(array $args): array
+	{
+		if (!isModEnabled('order')) {
+			return $this->fail('SchoolOrderModuleOff');
+		}
+		return $this->createDocuments($args, SchoolBilling::DOC_ORDER);
+	}
+
+	/**
+	 * @param array<string,mixed> $args     Arguments
+	 * @param string              $document SchoolBilling::DOC_INVOICE or DOC_ORDER
+	 * @return array<int|string,mixed>
+	 */
+	private function createDocuments(array $args, string $document): array
+	{
+		$order = $document === SchoolBilling::DOC_ORDER;
 		$billing = new SchoolBilling($this->db);
 		$byKey = $this->items($billing, $this->argInt($args, 'activity_id'));
 		if ($byKey === null) {
@@ -133,7 +171,7 @@ class SchoolBillingTool extends SchoolMcpTool
 			$row = (array) $row;
 			$overrides[$this->argInt($row, 'student_id')][$this->argInt($row, 'third_party_id')] = $this->argFloat($row, 'share');
 		}
-		$done = $billing->invoice(array_values($selected), $overrides, $this->user);
+		$done = $billing->invoice(array_values($selected), $overrides, $this->user, $document);
 		if ($done['planErrors']) {
 			global $langs;
 			$lines = array();
@@ -143,11 +181,11 @@ class SchoolBillingTool extends SchoolMcpTool
 			return array('error' => 'Nothing was invoiced: '.implode(' | ', $lines));
 		}
 		$invoices = array();
-		foreach ($done['created'] as $socId => $factureId) {
-			$f = new Facture($this->db);
-			$f->fetch((int) $factureId);
-			$invoices[] = array('third_party_id' => (int) $socId, 'invoice_id' => (int) $factureId, 'ref' => (string) $f->ref, 'total_ht' => (float) $f->total_ht, 'status' => 'draft');
+		foreach ($done['created'] as $socId => $documentId) {
+			$f = $order ? new Commande($this->db) : new Facture($this->db);
+			$f->fetch((int) $documentId);
+			$invoices[] = array('third_party_id' => (int) $socId, ($order ? 'order_id' : 'invoice_id') => (int) $documentId, 'ref' => (string) $f->ref, 'total_ht' => (float) $f->total_ht, 'status' => 'draft');
 		}
-		return array(array('invoices' => $invoices, 'errors' => $done['errors']));
+		return array(array($order ? 'orders' : 'invoices' => $invoices, 'errors' => $done['errors']));
 	}
 }

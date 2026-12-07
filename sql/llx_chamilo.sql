@@ -130,9 +130,10 @@ CREATE TABLE llx_chamilo_enrolment (
 	KEY idx_chamilo_enrolment_course (fk_course)
 ) ENGINE=innodb;
 
--- What was invoiced for an enrolment: one row per paying parent, with the share applied and the draft invoice. The
--- target is copied (not the enrolment id) so that the history stays when the enrolment is removed. An enrolment counts as
--- invoiced while a row points to an invoice that exists and is not abandoned.
+-- What was invoiced or ordered for an enrolment: one row per paying parent, with the share applied and the draft invoice
+-- (fk_facture) or the draft order (fk_commande), one of the two. The target is copied (not the enrolment id) so that the
+-- history stays when the enrolment is removed. An enrolment counts as billed while a row points to an invoice that exists
+-- and is not abandoned, or to an order that exists and is not cancelled.
 CREATE TABLE llx_chamilo_enrolment_invoice (
 	rowid integer AUTO_INCREMENT PRIMARY KEY,
 	fk_student integer NOT NULL,
@@ -141,10 +142,12 @@ CREATE TABLE llx_chamilo_enrolment_invoice (
 	fk_soc integer NOT NULL,
 	share double(5,2) NOT NULL,
 	amount double(24,8) NOT NULL,
-	fk_facture integer NOT NULL,
+	fk_facture integer,
+	fk_commande integer,
 	datec datetime NOT NULL,
 	KEY idx_chamilo_enrolment_invoice_student (fk_student),
-	KEY idx_chamilo_enrolment_invoice_facture (fk_facture)
+	KEY idx_chamilo_enrolment_invoice_facture (fk_facture),
+	KEY idx_chamilo_enrolment_invoice_commande (fk_commande)
 ) ENGINE=innodb;
 
 -- A branch (a site or campus of the school). It is a branch in Chamilo, the parent of the rooms. A room without a branch
@@ -348,7 +351,8 @@ CREATE TABLE llx_chamilo_class_activity (
 	KEY idx_chamilo_class_activity_class (fk_class)
 ) ENGINE=innodb;
 
--- Who was invoiced what for an activity: one row per child and paying parent, with the share applied.
+-- Who was invoiced or ordered what for an activity: one row per child and paying parent, with the share applied and the
+-- invoice or the order.
 CREATE TABLE llx_chamilo_class_activity_invoice (
 	rowid integer AUTO_INCREMENT PRIMARY KEY,
 	fk_activity integer NOT NULL,
@@ -357,8 +361,10 @@ CREATE TABLE llx_chamilo_class_activity_invoice (
 	share double(5,2) NOT NULL,
 	amount double(24,8) NOT NULL,
 	fk_facture integer,
+	fk_commande integer,
 	KEY idx_chamilo_activity_invoice_activity (fk_activity),
-	KEY idx_chamilo_activity_invoice_facture (fk_facture)
+	KEY idx_chamilo_activity_invoice_facture (fk_facture),
+	KEY idx_chamilo_activity_invoice_commande (fk_commande)
 ) ENGINE=innodb;
 
 -- One row per month with the figures of the Home page, kept so that the evolution can be drawn. The row of the current

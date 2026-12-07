@@ -264,7 +264,7 @@ while ($aq && ($o = $db->fetch_object($aq))) {
 	$nba++;
 	print '<tr class="oddeven"><td>'.dol_escape_htmltag($o->label).($o->product_label ? ' <span class="opacitymedium">('.dol_escape_htmltag($o->product_label).')</span>' : '').'</td><td>'.($o->date_activity ? dol_print_date($db->jdate($o->date_activity), 'day') : '').'</td>';
 	print '<td class="right">'.((float) $o->unit_price > 0 ? price((float) $o->unit_price, 0, $langs, 1, -1, -1, $conf->currency) : '<span class="opacitymedium">'.$langs->trans('SchoolProductPrice').'</span>').'</td>';
-	print '<td>'.((int) $o->status === 1 ? $langs->trans('SchoolInvoiced') : $langs->trans('SchoolToInvoice')).'</td><td class="right nowraponall">';
+	print '<td>'.((int) $o->status === 1 ? $langs->trans('SchoolBilled') : $langs->trans('SchoolToInvoice')).'</td><td class="right nowraponall">';
 	if ($user->hasRight('chamilo', 'invoice')) {
 		print '<a class="button smallpaddingimp" href="'.dol_buildpath('/chamilo/billing.php', 1).'?activity='.((int) $o->rowid).'&mainmenu=chamilo&leftmenu=schoolbilling">'.$langs->trans('SchoolInvoice').'</a> ';
 	}
